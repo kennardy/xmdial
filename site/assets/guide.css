@@ -1,0 +1,38 @@
+/* Инструкция по диагностике для тех, у кого не срабатывают жесты. */
+.guide-link { margin: 12px 0 0 18px; }
+.guide {
+  max-width: 1152px;
+  padding-block: clamp(28px, 5vw, 78px) var(--space);
+  font-size: clamp(16px, 1.3vw, 19px);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.guide-back svg { transform: rotate(180deg); }
+.guide header { max-width: 940px; margin-bottom: clamp(36px, 4vw, 64px); }
+html[lang] .guide h1 {
+  margin-block: 18px 24px;
+  font-size: clamp(36px, 5.4vw, 78px);
+  color: var(--ink);
+  line-height: 1.12;
+}
+.guide header p { max-width: 780px; font-size: clamp(18px, 1.6vw, 24px); text-wrap: pretty; }
+.guide-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 7%; align-items: start; }
+.guide h2 { font-size: clamp(26px, 2.5vw, 38px); line-height: 1.18; margin-bottom: 20px; color: var(--ink); }
+.guide section + section { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 40px; }
+.guide ol { padding-left: 1.4em; }
+.guide li { padding-left: .5em; }
+.guide li + li { margin-top: 16px; }
+.guide li::marker, .guide dt { color: var(--accent); font-weight: 800; }
+.guide dl { margin-block: 22px; border-left: 3px solid var(--stroke); padding-left: 1.2em; }
+.guide dd { margin: .25em 0 1.1em; }
+.guide section a { margin-top: 16px; }
+.guide aside { position: sticky; top: 24px; }
+.guide .stage { min-height: 0; padding-block: clamp(24px, 4vw, 50px); }
+.guide .button { margin: 20px auto 0; max-width: 100%; }
+@media (max-width: 767px) {
+  .guide-link { margin-left: 0; }
+  .guide-layout { display: block; }
+  .guide aside { margin-top: 46px; position: static; }
+  .guide .slide { width: min(86%, 336px); }
+  .guide section + section { margin-top: 28px; padding-top: 28px; }
+}

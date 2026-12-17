@@ -1,0 +1,81 @@
+{
+  "title": "Sony WH-1000XM6 am Mac steuern | XMDial",
+  "description": "Mit XMDial steuerst du die Sony WH-1000XM6 kostenlos am Mac. Wechsle die Geräuschunterdrückung, passe den Equalizer an und wähle die Multipoint-Quelle.",
+  "first": "Deine XM6",
+  "second": "am Mac.",
+  "intro": "Stelle die Geräuschunterdrückung und den Equalizer deiner Sony WH-1000XM6 ein und prüfe den Akkustand direkt in der Menüleiste. Dein Smartphone bleibt in der Tasche.",
+  "showcase": "Was du direkt am Mac einstellen kannst",
+  "action": "Für Mac laden",
+  "how": "So geht’s",
+  "features": "Funktionen",
+  "install": "Installation",
+  "faq": "Häufige Fragen",
+  "menu": "Menü",
+  "skip": "Zum Inhalt",
+  "demo": "XMDial-Demo",
+  "samples": "XMDial mit Beispieldaten. Zum Vergrößern das Bild auswählen.",
+  "gestures": "Wenn dein Mac eine Pause oder einen Titelwechsel verpasst, kann XMDial den Befehl ohne erneute Bluetooth-Verbindung nachholen. Auch die Pause beim Absetzen ist einstellbar.",
+  "home": "Wechsle zwischen Geräuschunterdrückung und Umgebungsgeräuschen. Bei Multipoint kannst du die Wiedergabequelle wählen.",
+  "eq": "Passe zehn Frequenzbänder und den Bass an. Beim Speichern wird der gewählte benutzerdefinierte Speicherplatz im Kopfhörer überschrieben.",
+  "stats": "Prüfe die geschätzte Restlaufzeit und deine Hörzeit für heute sowie die letzten 7 und 30 Tage.",
+  "free": "Privat und beruflich kostenlos. Ohne Konto, Werbung oder Abo.",
+  "public": "Nach der Veröffentlichung findest du die ZIP-Datei und die Prüfsumme unter GitHub Releases.",
+  "download": "Für Mac laden",
+  "extract": "Beende die bisherige Version, entpacke die ZIP-Datei und verschiebe XMDial in den Ordner „Programme“.",
+  "launch": "Öffne die App und erlaube den Bluetooth-Zugriff.",
+  "connect": "Verbinde deine WH-1000XM6, wähle sie am Mac als Stereoausgabe und klick in der Menüleiste auf das Kopfhörersymbol.",
+  "signature": "Diese Version ist ad hoc signiert und von Apple nicht notarisiert. Ignoriere keine Warnungen vor Schadsoftware oder einer beschädigten App.",
+  "check_title": "SHA-256 prüfen",
+  "check_download": "Prüfsumme laden",
+  "source": "Quellcode",
+  "verify": "Speichere die ZIP- und die .sha256-Datei im selben Ordner. Führe dort diesen Befehl aus. Brich ab, falls die Prüfung fehlschlägt.",
+  "apple": "Anleitung von Apple",
+  "copy": "Befehl kopieren",
+  "qa": [
+    [
+      "Wie steuere ich meine Sony-Kopfhörer am Mac ohne Smartphone?",
+      "Verbinde deine WH-1000XM6 per Bluetooth mit dem Mac und öffne XMDial. Klick in der Menüleiste auf das Kopfhörersymbol. Im Hauptfenster kannst du den Hörmodus wechseln. Unter „Equalizer“ wählst du ein Profil oder passt einzelne Frequenzen an."
+    ],
+    [
+      "Gibt es Sony | Sound Connect für den Mac?",
+      "Sony bietet Sound Connect für Smartphones an. Mit der unabhängigen Mac-App XMDial steuerst du Geräuschunterdrückung, Equalizer und Audioquelle. Auch BGM, Cinema, DSEE Extreme und Speak-to-Chat werden unterstützt. Für Firmware-Updates brauchst du Sound Connect auf dem Smartphone."
+    ],
+    [
+      "Wie aktiviere ich die Geräuschunterdrückung der Sony WH-1000XM6 am Mac?",
+      "Setz die Kopfhörer auf, klick in der Menüleiste auf XMDial und wähle „ANC“. Die Stärke regeln die Kopfhörer automatisch. Wenn du mehr von deiner Umgebung hören möchtest, wähle „Umgebung“ und stelle eine Stufe von 1 bis 20 ein."
+    ],
+    [
+      "Warum funktioniert die Lautstärke, aber Doppeltippen pausiert die Musik nicht?",
+      "Teste die Wiedergabetaste am Mac. Wenn sie funktioniert und der rechte Hörer beim Antippen piept, öffne „Gesten“ in XMDial. Prüfe die aktive Multipoint-Quelle und die Touchsteuerung in Sony | Sound Connect."
+    ],
+    [
+      "Kann ein Befehl zweimal ankommen?",
+      "XMDial empfängt Gesten über einen separaten Sony-Kanal. Scheint die Bluetooth-Mediensteuerung (AVRCP) ausgefallen zu sein, wartet XMDial kurz auf macOS. Das verringert das Risiko doppelter Befehle, schließt sie aber nicht aus. Während eines Anrufs ruht die Steuerung."
+    ],
+    [
+      "Läuft die Musik beim Aufsetzen weiter?",
+      "Wenn du die Funktion einschaltest, setzt XMDial nur selbst ausgelöste Pausen innerhalb von zwei Minuten fort. Aktiviere die Pause beim Absetzen auch in Sound Connect."
+    ],
+    [
+      "Funktioniert XMDial mit anderen Modellen?",
+      "Nur das WH-1000XM6 hat ein Steuerprofil. Behalte den ursprünglichen Bluetooth-Namen bei. Für andere erkannte Audiogeräte gibt es nur eine passive Diagnose."
+    ],
+    [
+      "Was bleibt auf meinem Mac?",
+      "XMDial liest ausgewählte Bluetooth-Ereignisse und nutzt die private MediaRemote-API. Hörzeiten bleiben 30 Tage lokal gespeichert, ohne Songtitel. Kein Mikrofonzugriff, keine Telemetrie. XMDial sucht nur auf Wunsch bei GitHub nach Updates."
+    ]
+  ],
+  "manual": "Anleitung",
+  "issues": "Problem melden",
+  "notices": "Hinweise zu Drittanbietern",
+  "join_title": "Hilf mit bei XMDial",
+  "join_owner": "Du hast ein anderes Kopfhörermodell von Sony? Nenne uns das Modell, die Firmware-Version und die Funktionen, die du testen kannst. Dafür brauchst du keine Programmierkenntnisse.",
+  "join_code": "Wir freuen uns über Pull Requests für weitere Modelle, Fehlerbehebungen und Verbesserungen an der Oberfläche, den Übersetzungen oder der Dokumentation.",
+  "join_request": "Modell vorschlagen",
+  "join_guide": "So kannst du mithelfen",
+  "license_heading": "Lizenz und Bedingungen für Beiträge",
+  "license_summary": "Diese Version ist privat und beruflich kostenlos nutzbar. Forks dürfen unter denselben Bedingungen kostenlos mit vollständigem Quellcode und Urheberangaben weitergegeben werden. Verkauf, kostenpflichtiger Zugang, Einbindung in andere Produkte und geschlossene Versionen erfordern eine gesonderte schriftliche Erlaubnis.",
+  "license_contributions": "Mit dem CLA behalten Mitwirkende ihre Urheberrechte. Sie erlauben dem Entwickler von XMDial, ihre Beiträge auch für proprietäre Versionen, kostenpflichtige Funktionen und Abos zu nutzen. Das CLA sieht weder Lizenzgebühren noch eine Umsatzbeteiligung vor.",
+  "license_language": "Dies ist eine Zusammenfassung. Maßgeblich sind die englischen Originaltexte.",
+  "join_terms": "Bevor wir deinen Beitrag übernehmen, musst du der kommerziellen Nutzung ohne Umsatzbeteiligung zustimmen."
+}

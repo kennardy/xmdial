@@ -1,0 +1,21 @@
+{
+  "link": "Como testar a pausa e a troca de faixa",
+  "back": "Configurar o Sony WH-1000XM6 no Mac",
+  "title": "Sony WH-1000XM6 no Mac | Controles de toque sem resposta",
+  "description": "O volume muda, mas dois toques não pausam a música no Mac? Verifique o player, a fonte de áudio no Multipoint e os gestos registrados pelo XMDial.",
+  "heading": "O volume funciona, mas a pausa não?",
+  "intro": "Você toca duas vezes no lado direito do Sony WH-1000XM6 e ouve um bipe, mas o Mac continua tocando a música. Antes de reconectar o fone por Bluetooth, veja onde o comando se perde.",
+  "before": "Três verificações rápidas",
+  "output": "Coloque o fone, encerre qualquer chamada e selecione WH-1000XM6 como saída estéreo principal do Mac. Se usar o Multipoint, confira se a música está vindo do Mac.",
+  "keyboard": "Pressione a tecla de reprodução e pausa no teclado. Se a música continuar ou outro app responder, veja primeiro qual player o macOS está controlando.",
+  "touch": "Volte a tocar a música. Toque duas vezes rapidamente no lado direito do fone e deslize o dedo para a frente. Se não ouvir nem um bipe, confira se o painel de toque está ativado no Sony | Sound Connect.",
+  "results": "Como ler o histórico de gestos",
+  "history": "Abra “Gestos” no XMDial e repita o toque duplo. O XMDial detecta o gesto por uma conexão separada da Sony. Se o comando Bluetooth padrão (AVRCP) se perder, o XMDial pode enviá-lo ao player.",
+  "native": "O XMDial detectou o comando padrão e não o repetiu.",
+  "relayed": "O XMDial enviou o comando. Confira se o player respondeu.",
+  "skipped": "O XMDial ignorou o gesto. Isso pode acontecer se o estado do player for incerto ou se outro comando tiver acabado de chegar.",
+  "wear": "A música continua quando você tira o fone?",
+  "after": "Ative a pausa automática no Sony | Sound Connect e no XMDial. Para continuar a ouvir a música, ative também a retomada automática no XMDial e coloque o fone de volta em até dois minutos. Isso só funciona se o próprio XMDial tiver pausado a música e recebido a confirmação.",
+  "diagnostics": "Se o histórico estiver vazio, abra “Ajustes → Diagnóstico” e confira a permissão de Bluetooth, a conexão com a Sony e o estado do AVRCP.",
+  "reference": "Guia da Sony para controlar a reprodução"
+}

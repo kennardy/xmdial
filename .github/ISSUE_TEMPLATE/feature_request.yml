@@ -1,0 +1,15 @@
+name: Предложение
+description: Предложить изменение поведения или интерфейса
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: В какой ситуации нужна функция
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Какой результат вы хотите получить
+    validations:
+      required: true

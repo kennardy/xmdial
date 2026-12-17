@@ -1,0 +1,12 @@
+{
+  "profile": "WH-1000XM6",
+  "frames": [
+    {"kind":12,"body":[35,0,62,0],"expect":"battery"},
+    {"kind":12,"body":[5,2,5,51,46,49,46,53],"expect":"firmware"},
+    {"kind":12,"body":[103,25,1,1,0,0,14,1,0],"expect":"anc"},
+    {"kind":12,"body":[231,9,0,1],"expect":"lounge"},
+    {"kind":12,"body":[231,4,1],"expect":"bgm"},
+    {"kind":12,"body":[39,5,16,0],"expect":"timer"},
+    {"kind":12,"body":[201,1,13,107,101,121,82,68,111,117,98,108,101,84,97,112,0,0],"expect":"toggle"}
+  ]
+}

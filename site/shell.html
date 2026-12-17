@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4faf9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#091211">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="$canonical">
+  $alternate
+  <meta property="og:site_name" content="XMDial">
+  <meta property="og:type" content="$kind">
+  <meta property="og:locale" content="$og">
+  $other_og
+  <meta property="og:url" content="$canonical">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:image" content="${host}assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="XMDial · Sony WH-1000XM6 · macOS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$title">
+  <meta name="twitter:description" content="$description">
+  <meta name="twitter:image" content="${host}assets/social.png">
+  <meta name="twitter:image:alt" content="XMDial · Sony WH-1000XM6 · macOS">
+  <link rel="icon" type="image/png" href="${assets}xmdial.png">
+  <link rel="apple-touch-icon" href="${assets}xmdial.png">
+  <link rel="preload" href="$preload" as="image" type="image/webp">
+  <link rel="preload" href="${assets}fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${assets}site.css">
+  <link rel="stylesheet" href="${assets}guide.css">
+  <script type="application/ld+json">$schema</script>
+  <script src="${assets}site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">$skip</a>
+  <header class="masthead wrap">
+    <a class="brand" href="${home_url}#top"><img src="${assets}xmdial.png" alt="" width="52" height="52">XMDial</a>
+    <nav class="desktop">
+      <a href="${home_url}#features">$features</a><a href="${home_url}#install">$install</a><a href="${home_url}#faq">$faq</a>
+    </nav>
+    <div class="tools">
+      <details class="menu languages">
+        <summary aria-label="$language · $current_locale">{icon:world}$code{icon:chevron-down}</summary>
+        <nav class="popup" aria-label="$language">$languages</nav>
+      </details>
+      <a class="github" href="$github">{icon:brand-github}<span>GitHub</span></a>
+      <details class="menu mobile">
+        <summary aria-label="$menu">{icon:menu-2}{icon:x}</summary>
+        <nav class="popup" aria-label="$menu">
+          <a href="${home_url}#features">$features</a><a href="${home_url}#install">$install</a><a href="${home_url}#faq">$faq</a>
+          <a href="$github">GitHub {icon:arrow-up-right}</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+$content
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="resources">
+        <a class="brand" href="${home_url}#top"><img src="${assets}xmdial.png" alt="" width="52" height="52" loading="lazy">XMDial</a>
+        <a href="$readme">$manual</a><a href="$github/issues">$issues</a>
+        <a href="${home_url}#contribute">$join_title</a>
+        <a href="$github/releases">GitHub Releases {icon:arrow-up-right}</a>
+      </div>
+      <details class="terms" id="license">
+        <summary>$license_heading {icon:chevron-down}</summary>
+        <p>$license_summary</p>
+        <p>$license_contributions</p>
+        <p>$license_language</p>
+        <div>
+          <a href="${assets}notices/license.txt" hreflang="en" lang="en" rel="license">XMDial Community License 1.1 (EN)</a>
+          <a href="${assets}notices/cla.txt" hreflang="en" lang="en">CLA 1.0 (EN)</a>
+          <a href="mailto:xmdial@icloud.com">xmdial@icloud.com</a>
+        </div>
+      </details>
+      <div class="credits">
+        <p>$disclaimer</p>
+        <nav aria-label="$notices">
+          <a href="${assets}notices/notices.txt" hreflang="ru">$notices</a>
+          <a href="${assets}notices/manrope.txt" hreflang="en">Manrope</a>
+          <a href="${assets}notices/tabler.txt" hreflang="en">Tabler Icons</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

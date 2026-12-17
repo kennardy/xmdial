@@ -1,0 +1,81 @@
+{
+  "title": "App para controlar los Sony WH-1000XM6 en Mac | XMDial",
+  "description": "XMDial es una app gratuita para Mac. Ajusta la cancelación de ruido y el ecualizador de tus Sony WH-1000XM6 y cambia de fuente Multipoint sin usar el móvil.",
+  "first": "Tus XM6",
+  "second": "en tu Mac.",
+  "intro": "Ajusta la cancelación de ruido y el ecualizador y consulta la batería de tus Sony WH-1000XM6 desde la barra de menús. Sin sacar el móvil.",
+  "showcase": "Qué puedes ajustar desde el Mac",
+  "action": "Descargar para Mac",
+  "how": "Cómo funciona",
+  "features": "Funciones",
+  "install": "Instalación",
+  "faq": "Preguntas frecuentes",
+  "menu": "Menú",
+  "skip": "Ir al contenido",
+  "demo": "Demo de XMDial",
+  "samples": "XMDial con datos de ejemplo. Selecciona una captura para ampliarla.",
+  "gestures": "Si el Mac omite una pausa o un cambio de pista, XMDial puede enviar la orden sin reconectar el Bluetooth. También permite pausar al quitarte los auriculares.",
+  "home": "Alterna entre cancelación de ruido y sonido ambiente. Con Multipoint puedes elegir el dispositivo que reproduce el audio.",
+  "eq": "Ajusta diez bandas y los graves. Al guardar se reemplaza el perfil personalizado seleccionado en los auriculares.",
+  "stats": "Consulta la autonomía estimada y cuánto tiempo has escuchado música hoy y en los últimos 7 y 30 días.",
+  "free": "Gratis para uso personal y profesional. Sin cuenta, anuncios ni suscripciones.",
+  "public": "Tras la publicación, encontrarás el ZIP y la suma de verificación en GitHub Releases.",
+  "download": "Descargar para Mac",
+  "extract": "Cierra la versión anterior, descomprime el ZIP y mueve XMDial a Aplicaciones.",
+  "launch": "Abre la app y permite el acceso a Bluetooth.",
+  "connect": "Conecta los WH-1000XM6, selecciónalos como salida estéreo del Mac y haz clic en el icono de los auriculares en la barra de menús.",
+  "signature": "Esta versión lleva una firma ad hoc y no está notarizada por Apple. No ignores los avisos de software malicioso o de aplicaciones dañadas.",
+  "check_title": "Verificar SHA-256",
+  "check_download": "Descargar la suma de verificación",
+  "source": "Código fuente",
+  "verify": "Guarda el ZIP y su archivo .sha256 en la misma carpeta. Ejecuta este comando allí. Si falla la comprobación, detén la instalación.",
+  "apple": "Guía de Apple",
+  "copy": "Copiar comando",
+  "qa": [
+    [
+      "¿Cómo controlo mis auriculares Sony desde el ordenador sin usar el móvil?",
+      "Conecta los WH-1000XM6 al Mac por Bluetooth y abre XMDial. Haz clic en el icono de los auriculares en la barra de menús. En el panel principal puedes cambiar el modo de escucha. En «Ecualizador» puedes elegir un perfil o ajustar cada frecuencia."
+    ],
+    [
+      "¿Está disponible Sony | Sound Connect para Mac?",
+      "Sony ofrece Sound Connect para teléfonos móviles. XMDial es una app independiente para Mac que controla la cancelación de ruido, el ecualizador y la fuente de audio. También admite BGM, Cinema, DSEE Extreme y Speak-to-Chat. Para actualizar el firmware, usa Sound Connect en el móvil."
+    ],
+    [
+      "¿Cómo activo la cancelación de ruido de los Sony WH-1000XM6 desde el Mac?",
+      "Ponte los auriculares, haz clic en el icono de XMDial en la barra de menús y elige ANC. Los auriculares regulan la intensidad automáticamente. Para oír lo que te rodea, selecciona «Ambiente» y ajusta el nivel del 1 al 20."
+    ],
+    [
+      "¿Por qué puedo cambiar el volumen pero el doble toque no pausa la música?",
+      "Prueba la tecla de pausa del Mac. Si funciona y el auricular derecho emite un pitido al tocarlo, abre Gestos en XMDial. Revisa la fuente activa de Multipoint y el control táctil en Sony | Sound Connect."
+    ],
+    [
+      "¿Se puede enviar una orden dos veces?",
+      "XMDial detecta gestos por un canal independiente de Sony. Si parece que falla el control multimedia Bluetooth (AVRCP), espera brevemente a macOS. Esto reduce los duplicados, aunque no los elimina por completo. Los controles se suspenden durante las llamadas."
+    ],
+    [
+      "¿Se reanuda la música al volver a ponerme los auriculares?",
+      "Si activas esta función, XMDial solo reanuda la reproducción durante los dos minutos posteriores a una pausa que haya enviado la propia app. Activa también la pausa al quitarte los auriculares en Sound Connect."
+    ],
+    [
+      "¿Sirve para otros modelos?",
+      "Solo los WH-1000XM6 tienen un perfil de control. Conserva el nombre Bluetooth de fábrica. Para otros dispositivos de audio detectados solo hay diagnóstico pasivo."
+    ],
+    [
+      "¿Qué datos se guardan en mi Mac?",
+      "XMDial lee ciertos eventos Bluetooth y utiliza la API privada MediaRemote. Conserva localmente 30 días de sesiones sin títulos de canciones. No accede al micrófono ni envía telemetría. Solo busca actualizaciones en GitHub cuando lo solicitas."
+    ]
+  ],
+  "manual": "Guía de uso",
+  "issues": "Informar de un problema",
+  "notices": "Avisos de terceros",
+  "join_title": "Ayuda a mejorar XMDial",
+  "join_owner": "¿Tienes otro modelo de auriculares Sony? Indica el modelo, la versión del firmware y las funciones que puedes probar. No hace falta saber programar.",
+  "join_code": "Aceptamos pull requests para añadir compatibilidad con otros modelos, corregir errores y mejorar la interfaz, las traducciones o la documentación.",
+  "join_request": "Proponer un modelo",
+  "join_guide": "Cómo colaborar",
+  "license_heading": "Licencia y condiciones de colaboración",
+  "license_summary": "Esta versión es gratuita para uso personal y profesional. Puedes distribuir versiones modificadas sin cobrar, con el código fuente completo, los créditos y las mismas condiciones. La venta, el acceso de pago, la integración en otros productos y las versiones de código cerrado requieren autorización expresa por escrito.",
+  "license_contributions": "Con el CLA conservas tus derechos de autor y permites al creador de XMDial usar tu trabajo en versiones de código cerrado, funciones de pago y suscripciones. El acuerdo no prevé regalías ni participación en los ingresos.",
+  "license_language": "Este es un resumen. Prevalecen los textos íntegros en inglés.",
+  "join_terms": "Para incorporar tus cambios necesitamos tu consentimiento para su uso comercial sin participación en los ingresos."
+}

@@ -1,0 +1,21 @@
+{
+  "link": "Troubleshoot play, pause and track skipping",
+  "back": "Set up your Sony WH-1000XM6 on Mac",
+  "title": "Sony WH-1000XM6 touch controls not working on Mac | XMDial",
+  "description": "Volume works but double-tap won’t pause music on your Mac? Check your player, Multipoint source and the commands macOS receives from your Sony WH-1000XM6.",
+  "heading": "Volume works, but double-tap won’t pause?",
+  "intro": "You hear a beep when you tap the right ear cup of your Sony WH-1000XM6 twice, but your Mac keeps playing. Before reconnecting Bluetooth, check where the command gets lost.",
+  "before": "Three checks before reconnecting",
+  "output": "Put on the headphones, end any call and select WH-1000XM6 as your Mac’s main stereo output. If you use Multipoint, make sure your Mac is playing the music.",
+  "keyboard": "Press the play/pause key on your Mac. If the track keeps playing or a different app responds, check which player macOS is controlling first.",
+  "touch": "Restart playback. Quickly double-tap the right ear cup, then swipe forward. If you hear no feedback at all, check that the touch panel is enabled in Sony | Sound Connect.",
+  "results": "Which command went through?",
+  "history": "Open Gestures in XMDial and double-tap again. XMDial detects the gesture through a separate Sony connection. If the usual Bluetooth command (AVRCP) goes missing, XMDial can send it to the player.",
+  "native": "XMDial saw the standard command and avoided sending a duplicate.",
+  "relayed": "XMDial sent the command. Check whether your player responded.",
+  "skipped": "XMDial skipped the gesture. This can happen when playback status is unclear or a command just came through.",
+  "wear": "Music keeps playing when you take off the headphones?",
+  "after": "Enable auto-pause in both Sony | Sound Connect and XMDial. For automatic playback, enable resume in XMDial and put the headphones back on within two minutes. This only works if XMDial paused the music itself and confirmed the pause.",
+  "diagnostics": "If the history is empty, open Settings → Diagnostics to check Bluetooth access, the Sony connection and AVRCP status.",
+  "reference": "Sony’s guide to playback controls"
+}

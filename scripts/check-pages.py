@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Проверка сгенерированных страниц в подкаталоге GitHub Pages, включая локальное превью."""
+
+import argparse
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
+
+PROJECT = Path(__file__).resolve().parents[1]
+BASE = "https://kennardy.github.io/xmdial/"
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.tags = []
+        self.title = ""
+        self.in_title = False
+        self.in_schema = False
+        self.schema = ""
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+        if tag == "title":
+            self.in_title = True
+        if tag == "script" and dict(attrs).get("type") == "application/ld+json":
+            self.in_schema = True
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        if self.in_schema:
+            self.schema += data
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+        if tag == "script":
+            self.in_schema = False
+
+    def find(self, tag, **filters):
+        return [attrs for name, attrs in self.tags
+                if name == tag and all(attrs.get(k) == v for k, v in filters.items())]
+
+    def one(self, tag, **filters):
+        matches = self.find(tag, **filters)
+        require(len(matches) == 1, f"{self.path}: ожидается один элемент {tag} {filters}")
+        return matches[0]
+
+    def validate_links(self, root, translations, pages):
+        destinations = set()
+        for tag, attrs in self.tags:
+            if tag not in ("a", "link", "img", "source", "script", "video"):
+                continue
+            url = attrs.get("src") or attrs.get("href")
+            if not url:
+                continue
+            link = urlsplit(url)
+            if link.scheme in ("https", "mailto", "data"):
+                continue
+            require(not link.scheme and not url.startswith("/"),
+                    f"{self.path}: адрес не работает в подкаталоге проекта: {url}")
+            target = self.path if not link.path else (self.path.parent / unquote(link.path)).resolve()
+            if target.is_dir():
+                target = target / "index.html"
+            require(root in target.parents and target.is_file(), f"{self.path}: неверная ссылка {url}")
+            if link.fragment and target in pages:
+                require(any(attr.get("id") == unquote(link.fragment) for _, attr in pages[target].tags), f"{self.path}: отсутствует якорь {url}")
+            if tag == "a":
+                destinations.add(target)
+        missing = translations - destinations - {self.path}
+        require(not missing, f"{self.path}: нет обычных ссылок на страницы {missing}")
+
+
+def check(root):
+    notices = root / "assets/notices"
+    for source, dest in (("LICENSE", "license.txt"), ("CLA.md", "cla.txt")):
+        require((notices / dest).read_bytes() == (PROJECT / source).read_bytes(),
+                f"На сайте другая редакция документа {source}")
+    locales = {path.stem for path in (PROJECT / "Sources/Resources").glob("*.lproj")}
+    require("en" in locales, "Не найдены локализации приложения")
+    paths = {code: ("" if code == "en" else f"{code}/") for code in sorted(locales)}
+    groups = {}
+    files = {}
+    for suffix in ("", "touch-controls/"):
+        urls = {lang: BASE + path + suffix for lang, path in paths.items()}
+        expected = {**urls, "x-default": urls["en"]}
+        targets = {lang: root / path / suffix / "index.html" for lang, path in paths.items()}
+        for lang, url in urls.items():
+            groups[url] = expected
+            files[targets[lang]] = (lang, url, set(targets.values()))
+    entries = ElementTree.parse(root / "sitemap.xml").findall("{*}url")
+    locations = [item.findtext("{*}loc") for item in entries]
+    require(sorted(locations) == sorted(groups), "Карта сайта не совпадает с локализациями")
+    for item in entries:
+        url = item.findtext("{*}loc")
+        pairs = [(link.get("hreflang"), link.get("href")) for link in item.findall("{*}link")]
+        require(len(pairs) == len(groups[url]) and dict(pairs) == groups[url],
+                f"Неверные переводы в карте сайта: {url}")
+    titles, descriptions = set(), set()
+    pages = {file: Page(file) for file in files}
+    for file, (lang, url, translations) in files.items():
+        page = pages[file]
+        expected = groups[url]
+        require(page.one("html").get("lang") == lang, f"{file}: неверный lang")
+        page.one("h1")
+        license_link = page.one("a", rel="license", hreflang="en")
+        require((file.parent / license_link["href"]).resolve() == notices / "license.txt",
+                f"{file}: ссылка ведёт не к лицензии проекта")
+        require(any((file.parent / link["href"]).resolve() == notices / "cla.txt"
+                    for link in page.find("a", hreflang="en") if link.get("href", "").endswith("cla.txt")),
+                f"{file}: нет ссылки на соглашение с авторами изменений")
+        page.one("title")
+        page.one("meta", name="viewport")
+        require(page.one("link", rel="canonical").get("href") == url,
+                f"{file}: неверный canonical")
+        links = [(a["hreflang"], a.get("href")) for a in page.find("link", rel="alternate")
+                 if "hreflang" in a]
+        require(len(links) == len(expected) and dict(links) == expected,
+                f"{file}: неполный или противоречивый набор hreflang")
+        desc = page.one("meta", name="description").get("content", "").strip()
+        require(page.title.strip() and page.title not in titles, f"{file}: нет уникального title")
+        require(desc and desc not in descriptions, f"{file}: нет уникального description")
+        titles.add(page.title)
+        descriptions.add(desc)
+        require(page.one("meta", property="og:url").get("content") == url,
+                f"{file}: og:url не совпадает с canonical")
+        image = page.one("meta", property="og:image").get("content", "")
+        require(image.startswith(BASE) and (root / image[len(BASE):]).is_file(),
+                f"{file}: отсутствует изображение для ссылки {image}")
+        page.one("script", type="application/ld+json")
+        schema = json.loads(page.schema)
+        kind = "TechArticle" if url.endswith("/touch-controls/") else "SoftwareApplication"
+        require(schema.get("@type") == kind and schema.get("url") == url and schema.get("description") == desc,
+                f"{file}: JSON-LD не совпадает со страницей")
+        related = {path for path, (code, _, _) in files.items() if code == lang}
+        page.validate_links(root, translations | related, pages)
+    print(f"Проверено страниц: {len(files)}. Языки, ссылки, Open Graph и sitemap.xml согласованы.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    check(parser.parse_args().directory.resolve())

@@ -1,0 +1,25 @@
+name: Ошибка
+description: Сообщить о сбое XMDial
+body:
+  - type: markdown
+    attributes:
+      value: "Не прикладывайте адреса устройств, имена, системные логи или пути. Просмотрите диагностику перед публикацией."
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести
+      description: Укажите действие, ожидаемое поведение и фактический результат.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Окружение
+      description: Модель, прошивка, версии macOS и XMDial, плеер, режим Multipoint.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Проверенный отчёт XMDial
+      render: text

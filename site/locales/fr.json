@@ -1,0 +1,81 @@
+{
+  "title": "Régler son casque Sony WH-1000XM6 sur Mac | XMDial",
+  "description": "Avec XMDial, réglez gratuitement la réduction de bruit et l’égaliseur du Sony WH-1000XM6 sur Mac. Changez de source Multipoint sans sortir votre téléphone.",
+  "first": "Votre XM6",
+  "second": "sur Mac.",
+  "intro": "Réglez la réduction de bruit et l’égaliseur du Sony WH-1000XM6 et vérifiez la batterie depuis la barre des menus, sans sortir votre téléphone.",
+  "showcase": "Les réglages accessibles depuis le Mac",
+  "action": "Télécharger pour Mac",
+  "how": "Fonctionnement",
+  "features": "Fonctions",
+  "install": "Installation",
+  "faq": "Questions fréquentes",
+  "menu": "Menu",
+  "skip": "Aller au contenu",
+  "demo": "Démo de XMDial",
+  "samples": "XMDial avec des données d’exemple. Sélectionnez une capture pour l’agrandir.",
+  "gestures": "Si le Mac manque une pause ou un changement de piste, XMDial peut relayer la commande sans reconnecter le Bluetooth. La pause au retrait est aussi disponible.",
+  "home": "Passez de la réduction du bruit au son ambiant. Choisissez la source de lecture en mode Multipoint.",
+  "eq": "Réglez les dix bandes et les basses. L’enregistrement remplace le profil personnalisé sélectionné sur le casque.",
+  "stats": "Consultez l’autonomie estimée et le temps d’écoute du jour, des 7 et des 30 derniers jours.",
+  "free": "Gratuit pour un usage personnel et professionnel. Sans compte, publicité ni abonnement.",
+  "public": "Après publication, le ZIP et sa somme de contrôle seront disponibles dans GitHub Releases.",
+  "download": "Télécharger pour Mac",
+  "extract": "Quittez la version précédente, décompressez l’archive ZIP et placez XMDial dans Applications.",
+  "launch": "Ouvrez l’app et autorisez l’accès au Bluetooth.",
+  "connect": "Connectez le WH-1000XM6, sélectionnez-le comme sortie stéréo du Mac et cliquez sur l’icône du casque dans la barre des menus.",
+  "signature": "Cette version porte une signature ad hoc, sans notarisation d’Apple. Tenez compte des alertes signalant un logiciel malveillant ou une app endommagée.",
+  "check_title": "Vérifier le SHA-256",
+  "check_download": "Télécharger la somme de contrôle",
+  "source": "Code source",
+  "verify": "Placez le ZIP et son fichier .sha256 dans le même dossier. Exécutez cette commande dans ce dossier. Si la vérification échoue, arrêtez l’installation.",
+  "apple": "Instructions d’Apple",
+  "copy": "Copier la commande",
+  "qa": [
+    [
+      "Comment régler mon casque Sony depuis mon ordinateur sans téléphone ?",
+      "Connectez le WH-1000XM6 au Mac en Bluetooth et ouvrez XMDial. Cliquez sur l’icône du casque dans la barre des menus. Changez de mode d’écoute dans le panneau principal ou ouvrez « Égaliseur » pour choisir un préréglage ou ajuster les fréquences."
+    ],
+    [
+      "Sony | Sound Connect existe-t-il sur Mac ?",
+      "Sony propose Sound Connect pour les smartphones. XMDial est une app indépendante pour Mac qui permet de régler la réduction de bruit, l’égaliseur et la source audio. Elle gère aussi BGM, Cinema, DSEE Extreme et Speak-to-Chat. Pour les mises à jour du micrologiciel, gardez Sound Connect sur votre téléphone."
+    ],
+    [
+      "Comment activer la réduction de bruit du Sony WH-1000XM6 sur Mac ?",
+      "Mettez le casque, cliquez sur l’icône XMDial dans la barre des menus et choisissez « ANC ». Le casque règle automatiquement l’intensité de la réduction de bruit. Pour entendre votre entourage, choisissez « Son ambiant » et réglez le niveau entre 1 et 20."
+    ],
+    [
+      "Le volume fonctionne. Pourquoi le double appui ne met-il pas la musique en pause ?",
+      "Essayez la touche de pause du Mac. Si elle fonctionne et que l’écouteur droit émet un bip au toucher, ouvrez Gestes dans XMDial. Vérifiez la source Multipoint et les commandes tactiles dans Sony | Sound Connect."
+    ],
+    [
+      "Une commande peut-elle être envoyée deux fois ?",
+      "XMDial détecte les gestes sur un canal Sony distinct. Si les commandes Bluetooth (AVRCP) semblent interrompues, XMDial attend brièvement une réponse de macOS. Cela limite les doublons sans les exclure. Les commandes sont suspendues pendant les appels."
+    ],
+    [
+      "La lecture reprend-elle quand je remets le casque ?",
+      "Si cette option est activée, XMDial reprend la lecture uniquement dans les deux minutes suivant une pause déclenchée par l’app. Activez aussi la pause au retrait dans Sound Connect."
+    ],
+    [
+      "Puis-je utiliser un autre casque ?",
+      "Seul le WH-1000XM6 possède un profil de commande. Conservez le nom Bluetooth d’origine. Les autres appareils audio détectés bénéficient uniquement du diagnostic passif."
+    ],
+    [
+      "Que conserve XMDial sur mon Mac ?",
+      "XMDial lit certains événements Bluetooth et utilise l’API privée MediaRemote. Il conserve 30 jours de sessions en local sans le titre des morceaux. Aucun accès au micro, aucune télémétrie. L’app consulte GitHub sur demande pour les mises à jour."
+    ]
+  ],
+  "manual": "Guide d’utilisation",
+  "issues": "Signaler un problème",
+  "notices": "Mentions relatives aux tiers",
+  "join_title": "Contribuez à XMDial",
+  "join_owner": "Vous avez un autre casque Sony ? Indiquez son modèle, la version du micrologiciel et les fonctions que vous pouvez tester. Aucune connaissance en programmation n’est nécessaire.",
+  "join_code": "Vos pull requests sont les bienvenues pour prendre en charge d’autres modèles, corriger des bugs ou améliorer l’interface, les traductions et la documentation.",
+  "join_request": "Proposer un modèle",
+  "join_guide": "Comment contribuer",
+  "license_heading": "Licence et conditions de contribution",
+  "license_summary": "Cette version est gratuite à titre personnel et professionnel. Vous pouvez distribuer gratuitement des versions modifiées avec le code source complet et les mentions d’auteur, aux mêmes conditions. La vente, l’accès payant, l’intégration à d’autres produits et les versions à code fermé exigent une autorisation écrite distincte.",
+  "license_contributions": "Avec le CLA, vous conservez vos droits d’auteur et autorisez le créateur de XMDial à utiliser vos contributions pour des versions propriétaires, des fonctions payantes et des abonnements. L’accord ne prévoit ni redevances ni partage des revenus.",
+  "license_language": "Ceci est un résumé. Les textes complets en anglais font foi.",
+  "join_terms": "Avant d’intégrer vos modifications, nous vous demandons d’accepter leur utilisation commerciale sans partage des revenus."
+}

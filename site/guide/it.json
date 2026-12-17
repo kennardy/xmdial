@@ -1,0 +1,21 @@
+{
+  "link": "Verifica la pausa e il cambio di brano",
+  "back": "Configura le Sony WH-1000XM6 sul Mac",
+  "title": "Sony WH-1000XM6 su Mac | I comandi touch non funzionano",
+  "description": "Il volume cambia ma il doppio tocco non mette in pausa la musica sul Mac? Controlla il lettore, la sorgente Multipoint e la cronologia dei gesti in XMDial.",
+  "heading": "Il volume funziona, ma la pausa no?",
+  "intro": "Tocchi due volte il padiglione destro delle Sony WH-1000XM6 e senti un segnale acustico, ma la musica sul Mac continua. Prima di riconnettere le cuffie via Bluetooth, verifica dove si perde il comando.",
+  "before": "Tre controlli rapidi",
+  "output": "Indossa le cuffie, termina le chiamate in corso e scegli WH-1000XM6 come uscita stereo principale del Mac. Se usi Multipoint, verifica che la musica provenga dal Mac.",
+  "keyboard": "Premi il tasto di riproduzione e pausa sulla tastiera. Se il brano continua o risponde un’altra app, controlla prima quale lettore sta gestendo macOS.",
+  "touch": "Riavvia la riproduzione. Tocca due volte rapidamente il padiglione destro, poi scorri in avanti. Se non senti nemmeno un segnale, verifica che il pannello touch sia attivo in Sony | Sound Connect.",
+  "results": "Come leggere la cronologia dei gesti",
+  "history": "Apri «Gesti» in XMDial e ripeti il doppio tocco. XMDial rileva il gesto tramite una connessione Sony separata. Se il normale comando Bluetooth (AVRCP) va perso, XMDial può inviarlo al lettore.",
+  "native": "XMDial ha rilevato il comando normale e ha evitato di inviarlo di nuovo.",
+  "relayed": "XMDial ha inviato il comando. Verifica che il lettore abbia risposto.",
+  "skipped": "XMDial ha ignorato il gesto. Può succedere se lo stato del lettore è incerto o se è appena arrivato un altro comando.",
+  "wear": "La musica continua quando togli le cuffie?",
+  "after": "Attiva la pausa automatica in Sony | Sound Connect e in XMDial. Per riprendere la musica, abilita anche la ripresa automatica in XMDial e rimetti le cuffie entro due minuti. Funziona solo se XMDial ha messo in pausa il brano e ha ricevuto conferma.",
+  "diagnostics": "Se la cronologia è vuota, apri «Impostazioni → Diagnostica» e controlla i permessi Bluetooth, la connessione Sony e lo stato di AVRCP.",
+  "reference": "Guida Sony ai comandi di riproduzione"
+}

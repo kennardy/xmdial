@@ -1,0 +1,21 @@
+{
+  "link": "Wiedergabe, Pause und Titelwechsel prüfen",
+  "back": "Sony WH-1000XM6 am Mac einrichten",
+  "title": "Sony WH-1000XM6 am Mac | Touch-Steuerung reagiert nicht",
+  "description": "Die Lautstärke lässt sich ändern, aber zweimaliges Tippen pausiert die Musik am Mac nicht? Prüfe den Player, die Multipoint-Quelle und die Gesten in XMDial.",
+  "heading": "Lautstärke geht, Pause nicht?",
+  "intro": "Du tippst zweimal auf die rechte Ohrmuschel deiner Sony WH-1000XM6 und hörst einen Signalton. Auf dem Mac läuft die Musik weiter. Prüfe vor dem erneuten Verbinden, wo der Befehl verloren geht.",
+  "before": "Drei schnelle Prüfungen",
+  "output": "Setz die Kopfhörer auf, beende laufende Anrufe und wähle WH-1000XM6 als primäre Stereoausgabe am Mac aus. Überprüfe bei Multipoint, ob der Mac die Musik abspielt.",
+  "keyboard": "Drück die Wiedergabe-/Pausentaste auf der Tastatur. Falls die Musik weiterläuft oder eine andere App reagiert, prüfe zuerst, welchen Player macOS steuert.",
+  "touch": "Starte die Wiedergabe erneut. Tipp zweimal schnell auf die rechte Ohrmuschel und wisch dann nach vorne. Bleibt auch der Signalton aus, prüfe in Sony | Sound Connect, ob das Touchpanel aktiviert ist.",
+  "results": "Was zeigt der Gestenverlauf?",
+  "history": "Öffne „Gesten“ in XMDial und tippe erneut zweimal. XMDial erkennt die Geste über eine separate Sony-Verbindung. Bleibt der übliche Bluetooth-Befehl (AVRCP) aus, kann XMDial ihn an den Player senden.",
+  "native": "XMDial hat einen regulären Befehl erkannt und ihn nicht erneut gesendet.",
+  "relayed": "XMDial hat den Befehl gesendet. Prüfe, ob der Player reagiert hat.",
+  "skipped": "XMDial hat die Geste übersprungen, etwa bei unklarem Wiedergabestatus oder kurz nach einem anderen Befehl.",
+  "wear": "Die Musik läuft beim Absetzen weiter?",
+  "after": "Aktiviere die automatische Pause in Sony | Sound Connect und in XMDial. Schalte in XMDial auch die automatische Fortsetzung ein und setz die Kopfhörer innerhalb von zwei Minuten wieder auf. Das funktioniert nur, wenn XMDial selbst die Wiedergabe pausiert und die Pause bestätigt bekommen hat.",
+  "diagnostics": "Fehlen Einträge, prüfe unter „Einstellungen → Diagnose“ den Bluetooth-Zugriff, die Sony-Verbindung und den AVRCP-Status.",
+  "reference": "Sony-Anleitung zur Wiedergabesteuerung"
+}

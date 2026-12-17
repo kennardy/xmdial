@@ -1,0 +1,75 @@
+# XMDial — control de los Sony WH-1000XM6 en Mac
+
+**Configura tus auriculares sin usar el móvil.** XMDial es una aplicación gratuita para la barra de menús de macOS. Activa la cancelación de ruido, regula el sonido ambiente, ajusta el ecualizador de diez bandas y elige qué dispositivo reproduce el audio con Multipoint.
+
+**¿Puedes cambiar el volumen, pero al tocar dos veces el auricular derecho la música no se pausa?** XMDial puede recuperar las órdenes de reproducción, pausa y cambio de pista que el Mac ha pasado por alto. También ayuda a pausar la música al quitarte los auriculares sin tener que volver a conectar el Bluetooth.
+
+[English](README.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+
+## Qué comprobar antes de instalar la app
+
+1. Ponte los auriculares, selecciona WH-1000XM6 como salida estéreo y reproduce una canción en el Mac. Si usas Multipoint, comprueba qué dispositivo está enviando el audio.
+2. Prueba la tecla de reproducción y pausa del Mac. Si tampoco funciona, comprueba qué reproductor controla macOS.
+3. Si no oyes ningún pitido, revisa el [panel táctil](https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001856848.html) en Sony | Sound Connect. Para la pausa automática, activa la opción de pausa al quitarte los auriculares y comprueba el [sensor de uso](https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001861255.html).
+
+XMDial detecta los gestos por un canal independiente de Sony. Si parece que el Mac ha dejado de recibir las órdenes Bluetooth del perfil AVRCP, espera un instante antes de enviarlas para evitar duplicados. Durante las llamadas se suspende el control. Los cortes de audio requieren un diagnóstico aparte.
+
+Abre **Gestos** y toca dos veces el auricular. **Vía macOS** indica que se ha detectado una orden del sistema. **XMDial** indica que la ha enviado la app. Si ves **Sin enviar comando**, es posible que no se haya podido determinar el estado del reproductor.
+
+<p align="center">
+  <img src="docs/screenshots/es-home.png" width="344" alt="Panel de sonido e historial de gestos con datos de ejemplo">
+  <img src="docs/screenshots/es-gestures.png" width="344" alt="Gestos · Sony WH-1000XM6">
+</p>
+
+*Panel de sonido e historial de gestos con datos de ejemplo*
+
+## Instalación en un Mac con chip de Apple y macOS 14 o posterior
+
+1. Cuando se publique la versión, descarga `XMDial-1.0.0-macOS-arm64.zip` y su archivo `.sha256` desde [Releases](https://github.com/kennardy/xmdial/releases). Comprueba la suma en la carpeta de descarga. Si falla, detén la instalación.
+
+   ```sh
+   shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256
+   ```
+
+2. Cierra la versión anterior, descomprime el ZIP y mueve la app a Aplicaciones. La firma es ad hoc y la app no está certificada por Apple. Consulta la [guía de Apple](https://support.apple.com/en-us/102445). No ignores avisos de software malicioso o archivos dañados.
+3. Permite el acceso a Bluetooth y pulsa el icono de los auriculares en la barra de menús. Conserva el nombre Bluetooth de fábrica. Solo los WH-1000XM6 admiten el control desde XMDial. Para otros modelos detectados se ofrece un diagnóstico pasivo.
+
+## Qué puedes ajustar
+
+- Cambia entre cancelación de ruido y sonido ambiente, destaca las voces o elige el modo estándar, BGM o cine. Controla Speak-to-Chat, DSEE Extreme y la fuente de audio de Multipoint.
+- Ajusta los graves y las diez bandas del ecualizador. Al guardar, se sobrescribe el perfil personalizado seleccionado en los auriculares.
+- Puedes programar el apagado entre 1 y 1440 minutos después de quitarte los auriculares. Un intervalo personalizado requiere que el Mac siga activo y XMDial conectado. Los 15 minutos de Sony funcionan sin el Mac. El botón ∞ desactiva el apagado automático en los propios auriculares.
+
+La estimación de batería se adapta al consumo. XMDial cuenta el tiempo de escucha en este Mac mientras llevas los auriculares puestos. Guarda 30 días de sesiones en local, sin títulos de canciones. Lee eventos filtrados de Bluetooth y usa la API privada MediaRemote. Revisa el informe en **Ajustes → Diagnóstico** antes de compartirlo. La búsqueda de actualizaciones en GitHub es manual.
+
+## Ayuda a mejorar XMDial
+
+¿Tienes otro modelo de auriculares Sony? Indica el modelo, la versión del firmware y las funciones que puedes probar. No hace falta saber programar.
+
+Aceptamos pull requests para añadir compatibilidad con otros modelos, corregir errores y mejorar la interfaz, las traducciones o la documentación.
+
+Para incorporar tus cambios necesitamos tu consentimiento para su uso comercial sin participación en los ingresos. [CLA 1.0 (EN)](CLA.md)
+
+[Proponer un modelo](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Añadir un perfil de dispositivo (RU)](docs/adding-device-support.md) · [Cómo colaborar (RU)](CONTRIBUTING.md)
+
+## Compilación con Xcode Command Line Tools, Swift 6.1 o posterior y Python 3
+
+```sh
+scripts/test.sh
+scripts/build.sh
+scripts/package.sh v1.0.0
+```
+
+Proyecto independiente de Sony, gratuito para uso personal y profesional. La
+
+## Licencia y condiciones de colaboración
+
+[XMDial Community License 1.1 (EN)](LICENSE) · [CLA 1.0 (EN)](CLA.md) · [xmdial@icloud.com](mailto:xmdial@icloud.com)
+
+Esta versión es gratuita para uso personal y profesional. Puedes distribuir versiones modificadas sin cobrar, con el código fuente completo, los créditos y las mismas condiciones. La venta, el acceso de pago, la integración en otros productos y las versiones de código cerrado requieren autorización expresa por escrito.
+
+Con el CLA conservas tus derechos de autor y permites al creador de XMDial usar tu trabajo en versiones de código cerrado, funciones de pago y suscripciones. El acuerdo no prevé regalías ni participación en los ingresos.
+
+Este es un resumen. Prevalecen los textos íntegros en inglés.
+
+[GitHub Issues](https://github.com/kennardy/xmdial/issues) · [SECURITY](SECURITY.md) · [CHANGELOG](CHANGELOG.md)

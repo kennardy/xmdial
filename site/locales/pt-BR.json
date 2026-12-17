@@ -1,0 +1,81 @@
+{
+  "title": "App para controlar os Sony WH-1000XM6 no Mac | XMDial",
+  "description": "O XMDial é um app grátis para Mac. Ajuste o cancelamento de ruído e o equalizador do Sony WH-1000XM6 e troque a fonte Multipoint sem usar o celular.",
+  "first": "Seu XM6",
+  "second": "no Mac.",
+  "intro": "Ajuste o cancelamento de ruído e o equalizador do Sony WH-1000XM6 e confira a bateria na barra de menus. Sem precisar do celular.",
+  "showcase": "O que você pode ajustar pelo Mac",
+  "action": "Baixar para Mac",
+  "how": "Como funciona",
+  "features": "Recursos",
+  "install": "Instalação",
+  "faq": "Perguntas frequentes",
+  "menu": "Menu",
+  "skip": "Ir para o conteúdo",
+  "demo": "Demo do XMDial",
+  "samples": "XMDial com dados de exemplo. Selecione uma imagem para ampliar.",
+  "gestures": "Se o Mac perder um comando de pausa ou troca de faixa, o XMDial pode enviá-lo sem reconectar o Bluetooth. Também dá para pausar ao tirar os fones.",
+  "home": "Alterne entre cancelamento de ruído e som ambiente. Com o Multipoint, escolha qual dispositivo vai reproduzir o áudio.",
+  "eq": "Ajuste as dez bandas e os graves. Ao salvar, o app substitui o perfil personalizado selecionado nos fones.",
+  "stats": "Veja a estimativa de autonomia e quanto tempo você ouviu música hoje e nos últimos 7 e 30 dias.",
+  "free": "Grátis para uso pessoal e profissional. Sem conta, anúncios ou assinatura.",
+  "public": "Assim que a versão for publicada, o ZIP e a soma de verificação estarão no GitHub Releases.",
+  "download": "Baixar para Mac",
+  "extract": "Encerre a versão anterior, descompacte o ZIP e mova o XMDial para a pasta Aplicativos.",
+  "launch": "Abra o app e permita o acesso ao Bluetooth.",
+  "connect": "Conecte o WH-1000XM6, selecione-o como saída estéreo do Mac e clique no ícone do fone na barra de menus.",
+  "signature": "Esta versão tem assinatura ad hoc e não foi autenticada pela Apple. Não ignore alertas de software malicioso ou de app danificado.",
+  "check_title": "Verificar SHA-256",
+  "check_download": "Baixar a soma de verificação",
+  "source": "Código-fonte",
+  "verify": "Salve o ZIP e o arquivo .sha256 na mesma pasta. Execute o comando abaixo nessa pasta. Se a verificação falhar, interrompa a instalação.",
+  "apple": "Guia da Apple",
+  "copy": "Copiar comando",
+  "manual": "Guia de uso",
+  "issues": "Relatar um problema",
+  "notices": "Avisos de terceiros",
+  "qa": [
+    [
+      "Como controlar meu fone Sony pelo computador sem usar o celular?",
+      "Conecte o WH-1000XM6 ao Mac por Bluetooth e abra o XMDial. Clique no ícone do fone na barra de menus. No painel principal, você pode mudar o modo de audição. Abra “Equalizador” para escolher um perfil ou ajustar cada frequência."
+    ],
+    [
+      "O Sony | Sound Connect está disponível para Mac?",
+      "A Sony oferece o Sound Connect para smartphones. O XMDial é um app independente para Mac que controla o cancelamento de ruído, o equalizador e a fonte de áudio. Também oferece BGM, Cinema, DSEE Extreme e Speak-to-Chat. Para atualizar o firmware, use o Sound Connect no celular."
+    ],
+    [
+      "Como ativo o cancelamento de ruído do Sony WH-1000XM6 pelo Mac?",
+      "Coloque o fone, clique no ícone do XMDial na barra de menus e escolha ANC. O fone ajusta a intensidade automaticamente. Para ouvir o que acontece ao seu redor, escolha “Som ambiente” e defina um nível de 1 a 20."
+    ],
+    [
+      "O volume muda, mas por que dois toques não pausam a música?",
+      "Teste a tecla de pausa no Mac. Se ela funcionar e o fone direito emitir um bipe ao toque, abra Gestos no XMDial. Confira a fonte ativa no Multipoint e o painel de toque no Sony | Sound Connect."
+    ],
+    [
+      "Um comando pode ser enviado duas vezes?",
+      "O XMDial detecta gestos por um canal separado da Sony. Se o controle de mídia por Bluetooth (AVRCP) parecer inativo, aguarda brevemente o macOS. Isso diminui o risco de duplicação, mas não o elimina. Os controles ficam suspensos durante chamadas."
+    ],
+    [
+      "A música volta quando coloco os fones de novo?",
+      "Se você ativar a opção, o XMDial só retoma a reprodução nos dois minutos após uma pausa enviada pelo próprio app. Ative também a pausa ao tirar os fones no Sound Connect."
+    ],
+    [
+      "Funciona com outros modelos?",
+      "Só o WH-1000XM6 tem um perfil de controle. Mantenha o nome Bluetooth de fábrica. Para outros dispositivos de áudio detectados, o XMDial só oferece diagnóstico passivo."
+    ],
+    [
+      "Quais dados ficam no meu Mac?",
+      "O XMDial lê alguns eventos Bluetooth e usa a API privada MediaRemote. As sessões dos últimos 30 dias ficam no Mac sem os nomes das músicas. Sem acesso ao microfone ou telemetria. O app só consulta atualizações no GitHub quando você pede."
+    ]
+  ],
+  "join_title": "Ajude a melhorar o XMDial",
+  "join_owner": "Usa outro modelo de fone de ouvido da Sony? Informe o modelo, a versão do firmware e os recursos que você pode testar. Não precisa saber programar.",
+  "join_code": "Aceitamos pull requests para incluir outros modelos, corrigir erros e melhorar a interface, as traduções ou a documentação.",
+  "join_request": "Sugerir um modelo",
+  "join_guide": "Como contribuir",
+  "license_heading": "Licença e termos de contribuição",
+  "license_summary": "Esta versão é gratuita para uso pessoal e profissional. Você pode distribuir versões modificadas gratuitamente, com o código-fonte completo, os créditos e as mesmas condições. A venda, o acesso pago, a inclusão em outros produtos e as versões de código fechado exigem autorização específica por escrito.",
+  "license_contributions": "Com o CLA, você mantém seus direitos autorais e permite que o criador do XMDial use sua contribuição em versões de código fechado, recursos pagos e assinaturas. O acordo não prevê royalties nem participação na receita.",
+  "license_language": "Este é um resumo. Prevalecem os textos completos em inglês.",
+  "join_terms": "Antes de incorporarmos suas alterações, você precisa autorizar o uso comercial sem participação na receita."
+}

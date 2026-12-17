@@ -1,0 +1,115 @@
+XMDial Community License 1.1
+
+Copyright (c) 2026 the creator of XMDial and the respective contributors.
+Project Owner: the individual who created XMDial, known on GitHub as
+@kennardy (https://github.com/kennardy). Contact: xmdial@icloud.com.
+
+1. Scope and grant
+
+The Project consists of the XMDial source code, interface, artwork,
+documentation and builds released under this license. A Modified Version
+is a modification or adaptation of the Project, including a fork. The
+terms below apply to the Project and to Modified Versions.
+
+Each rightsholder grants you, to the extent of the rights they control,
+a worldwide, non-exclusive, royalty-free license for the duration of
+those rights to do the things described in section 2, subject to all
+the conditions below. All rights not expressly granted are reserved.
+
+2. Use, development and sharing
+
+You may run the application for personal use and at work, including
+on a computer provided by your employer. You may study, copy, modify
+and build the Project, create public forks, submit changes and share
+source code and builds free of charge under sections 3 and 4. You may
+keep changes private for your own use. Using the application in the
+course of paid work does not by itself violate section 4.
+
+3. Distribution conditions
+
+When you distribute the Project or a Modified Version, you must:
+
+(a) include this license, preserve authorship, copyright and other
+    rights notices, and retain all applicable third-party notices,
+(b) clearly identify modifications, describe what changed and avoid
+    presenting a Modified Version as an official release,
+(c) give recipients the same rights under this exact license, version
+    1.1, without additional restrictions, and
+(d) provide the complete corresponding source for each build, including
+    all changes, build scripts and instructions, in the preferred form
+    for editing. You may instead provide a direct, free link to that
+    exact source for as long as you distribute the build. Source for a
+    publicly distributed build must be public without registration.
+
+4. Restrictions on community copies
+
+Unless you have separate written permission covering the relevant rights,
+you may not, directly or through another party:
+
+(a) sell, rent, license for a fee or otherwise charge for the Project,
+    its copies or a Modified Version, including for downloading, receiving,
+    installing, distributing, accessing, activating or updating them,
+(b) charge for features, unlocks, subscriptions or hosted access, or
+    supply the Project or a Modified Version as part of a paid bundle,
+    membership, subscription, product or service,
+(c) monetize a build through in-app advertising or receive commissions
+    for its distribution or installation,
+(d) embed any part of the Project's code in another product or create
+    a closed-source derivative product, or
+(e) remove, obscure or misrepresent authorship or rights notices.
+
+These restrictions do not require publication of your private changes
+under section 2. They apply to rights granted by this license. They do
+not restrict the use of your own independent work.
+
+5. Official releases and separate commercial rights
+
+The Project Owner may exercise their own rights and rights separately
+obtained from contributors or other rightsholders, including under the
+XMDial Contributor License Agreement (CLA). To that extent the Project
+Owner may offer XMDial under different terms, including proprietary
+licenses, paid releases, subscriptions, paid features and services,
+without the distribution restrictions in sections 3 and 4. This license
+does not grant those separate rights to recipients or fork maintainers.
+
+A later paid release or change of terms does not revoke or narrow the
+rights granted for copies already received under this license. This
+license does not guarantee access to future releases or services.
+
+6. Contributions
+
+You retain your rights in your contributions. Contributions submitted
+for inclusion in this community edition must be available under this
+license. The Project Owner also requires separate affirmative agreement
+to the CLA before merging external contributions. The CLA sets out the
+additional commercial grant and the absence of any contractual right
+to payment or a share of revenue. Using or forking XMDial, submitting
+a pull request or merging it does not by itself grant those additional
+rights. The CLA is available in CLA.md in the source distribution.
+
+7. Third-party materials and mandatory rights
+
+Third-party materials remain subject to their own licenses, including
+those identified in THIRD_PARTY_NOTICES.md and the notices accompanying
+the website. This license does not limit permissions you hold separately
+for those materials or grant any rights in third-party trademarks.
+Nothing here limits rights or remedies that applicable law makes
+non-waivable or non-excludable.
+
+8. Warranty, liability and termination
+
+The Project is provided as is, without warranties, including warranties
+of accuracy, merchantability, fitness for purpose, non-infringement or
+compatibility with future devices or macOS versions. To the fullest
+extent permitted by law, the rightsholders are not liable for damages
+arising from using or being unable to use the Project.
+
+If you breach these terms, your rights under this license terminate.
+Compliant recipients keep their rights. Separate agreements continue
+according to their own terms.
+
+9. Language and requests
+
+This English text governs. Summaries and translations are for convenience
+only. For separate commercial permission, contact xmdial@icloud.com.
+A request for permission does not itself confer permission.

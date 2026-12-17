@@ -1,0 +1,75 @@
+# XMDial — MacでSony WH-1000XM6を設定する
+
+**スマートフォンを取り出さずにヘッドホンを設定できます。** XMDialはmacOSのメニューバーから使える無料アプリです。ノイズキャンセリングの切り替え、外音取り込みの調整、10バンドイコライザーの設定、マルチポイント接続時の再生元の切り替えに対応しています。
+
+**音量は変えられるのに、右側をダブルタップしても音楽が止まらない。** XMDialはMacに届かなかった再生・一時停止や曲送り・曲戻しの操作を補うことができます。ヘッドホンを外したときの自動一時停止にも対応しています。Bluetoothをつなぎ直す必要はありません。
+
+[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · **日本語** · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+
+## インストール前に確認すること
+
+1. ヘッドホンを装着し、Mac のステレオ出力に WH-1000XM6 を選んで曲を再生します。マルチポイント接続中は、どちらの機器が再生中か確認してください。
+2. Mac のキーボードで再生／一時停止キーを押します。キーも効かない場合は、macOS が操作している再生アプリを確認します。
+3. 操作音が鳴らない場合は、Sony | Sound Connect で[タッチセンサーの設定](https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001856848.html)を確認します。外しても再生が続く場合は、[装着検出](https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001861255.html)と自動一時停止の設定も確認してください。
+
+XMDial はソニー独自の制御用チャンネルでジェスチャーを検出します。Mac が Bluetooth の再生制御（AVRCP）の通知を受け取れなくなったと判断すると、操作の重複を避けるために少し待ってから必要なコマンドを送ります。通話中は操作を休止します。音が途切れる場合は別途原因の切り分けが必要です。
+
+「**ジェスチャー**」を開き、右側をダブルタップします。「**macOS経由**」はシステムのコマンドを検出したことを、「**XMDial**」はアプリがコマンドを送ったことを示します。再生状態を判断できない場合などは「**コマンド送信なし**」と表示されます。
+
+<p align="center">
+  <img src="docs/screenshots/ja-home.png" width="344" alt="サンプルデータで表示した音質設定とジェスチャー履歴">
+  <img src="docs/screenshots/ja-gestures.png" width="344" alt="ジェスチャー · Sony WH-1000XM6">
+</p>
+
+*サンプルデータで表示した音質設定とジェスチャー履歴*
+
+## インストール方法（Apple シリコン搭載 Mac、macOS 14 以降）
+
+1. 公開後に [Releases](https://github.com/kennardy/xmdial/releases) から `XMDial-1.0.0-macOS-arm64.zip` と対応する `.sha256` ファイルをダウンロードします。保存先で以下のコマンドを実行し、照合に失敗した場合はインストールを中止してください。
+
+   ```sh
+   shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256
+   ```
+
+2. 旧版を終了し、ZIP を展開してアプリを「アプリケーション」に移動します。アプリはアドホック署名で、Apple の公証は受けていません。[Apple の説明](https://support.apple.com/en-us/102445)を確認し、悪質なソフトウェアや破損に関する警告には従ってください。
+3. Bluetooth の使用を許可し、メニューバーのヘッドホンアイコンをクリックします。Bluetooth 名は出荷時のままにしてください。操作できる機種は WH-1000XM6 のみです。他の機種では検出できた情報の確認に限られます。
+
+## メニューバーでできること
+
+- ノイズキャンセリングと外音取り込みの切り替え、声の聞き取りやすさの調整、標準・BGM・シネマの選択ができます。Speak-to-Chat、DSEE Extreme、マルチポイントの再生元も変更できます。
+- 低音とイコライザーの 10 バンドを調整できます。保存するとヘッドホン側で選んだカスタム設定が上書きされます。
+- 外してから電源が切れるまでの時間を 1～1440 分に設定できます。独自のタイマーを使う間は Mac をスリープさせず、XMDial の接続を維持してください。ソニー標準の 15 分は単独で機能します。∞ を選ぶと Mac との接続を切った後も自動電源オフは無効のままです。
+
+バッテリーの残り時間は実際の消費量に応じて補正されます。ヘッドホンを装着してこの Mac で再生した時間を数え、曲名を含まない直近 30 日分の履歴を Mac に保存します。XMDial は抽出した Bluetooth イベントと非公開の MediaRemote API を利用します。レポートは共有前に「**設定 → 診断**」で確認できます。GitHub での更新確認は手動です。
+
+## XMDial の開発にご協力ください
+
+ソニーの別のヘッドホンをお使いですか？ 機種名、ファームウェアのバージョン、動作を確認できる機能をお知らせください。プログラミングの知識は不要です。
+
+対応機種の追加や不具合の修正、画面表示・翻訳・ドキュメントの改善など、プルリクエストを歓迎します。
+
+変更を取り込むには、収益の分配を伴わない商用利用への同意が必要です。 [CLA 1.0 (EN)](CLA.md)
+
+[機種を提案する](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [デバイスプロファイルの追加方法 (RU)](docs/adding-device-support.md) · [開発に参加するには (RU)](CONTRIBUTING.md)
+
+## ソースからのビルド（Xcode Command Line Tools、Swift 6.1 以降、Python 3）
+
+```sh
+scripts/test.sh
+scripts/build.sh
+scripts/package.sh v1.0.0
+```
+
+ソニーとは独立したプロジェクトです。個人でも業務でも無料で利用できます。
+
+## ライセンスと開発参加の条件
+
+[XMDial Community License 1.1 (EN)](LICENSE) · [CLA 1.0 (EN)](CLA.md) · [xmdial@icloud.com](mailto:xmdial@icloud.com)
+
+このバージョンは個人でも職場でも無料で利用できます。改変版は、完全なソースコードを添付し、著作者を明記したうえで、同じ条件で無償配布できます。販売、有料での提供、他製品への組み込み、ソースコードを非公開にした製品の作成には、別途書面による許可が必要です。
+
+CLA に同意しても、著作権は提供者に残ります。XMDial の開発者は、提供された成果を非公開ソースの製品、有料機能、サブスクリプションにも利用できます。契約上、使用料の支払いや収益の分配はありません。
+
+これは概要です。英語の原文が優先されます。
+
+[GitHub Issues](https://github.com/kennardy/xmdial/issues) · [SECURITY](SECURITY.md) · [CHANGELOG](CHANGELOG.md)

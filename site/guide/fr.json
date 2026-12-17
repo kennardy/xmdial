@@ -1,0 +1,21 @@
+{
+  "link": "Vérifier la pause et le changement de piste",
+  "back": "Configurer le Sony WH-1000XM6 sur Mac",
+  "title": "Sony WH-1000XM6 sur Mac | La commande tactile ne répond plus",
+  "description": "Le volume change, mais un double appui ne met plus la musique en pause sur Mac ? Vérifiez le lecteur, la source Multipoint et les gestes détectés par XMDial.",
+  "heading": "Le volume répond, mais plus la pause ?",
+  "intro": "Vous touchez deux fois l’écouteur droit de votre Sony WH-1000XM6. Un bip retentit, mais la musique continue sur votre Mac. Avant de reconnecter le casque en Bluetooth, cherchez où la commande se perd.",
+  "before": "Trois vérifications rapides",
+  "output": "Mettez le casque, terminez tout appel en cours et sélectionnez WH-1000XM6 comme sortie stéréo principale du Mac. Avec Multipoint, vérifiez que le son provient bien du Mac.",
+  "keyboard": "Appuyez sur la touche lecture/pause du clavier. Si la musique continue ou si une autre application réagit, vérifiez d’abord quel lecteur macOS contrôle.",
+  "touch": "Relancez la musique. Touchez deux fois rapidement l’écouteur droit, puis faites glisser le doigt vers l’avant. Si vous n’entendez aucun bip, vérifiez que le panneau tactile est activé dans Sony | Sound Connect.",
+  "results": "Comment lire l’historique des gestes ?",
+  "history": "Ouvrez « Gestes » dans XMDial et répétez le double appui. XMDial détecte le geste grâce à une connexion Sony distincte. Si la commande Bluetooth habituelle (AVRCP) se perd, XMDial peut la transmettre au lecteur.",
+  "native": "XMDial a détecté la commande habituelle et a évité de l’envoyer une deuxième fois.",
+  "relayed": "XMDial a envoyé la commande. Vérifiez que le lecteur a réagi.",
+  "skipped": "XMDial a ignoré le geste. Cela peut arriver si l’état du lecteur est incertain ou si une commande vient d’arriver.",
+  "wear": "La musique continue quand vous retirez le casque ?",
+  "after": "Activez la pause automatique dans Sony | Sound Connect et dans XMDial. Pour reprendre la lecture, activez aussi la reprise automatique dans XMDial et remettez le casque dans les deux minutes. Il faut que XMDial ait lui-même déclenché la pause et reçu confirmation.",
+  "diagnostics": "Si l’historique est vide, ouvrez « Réglages → Diagnostic » et vérifiez l’autorisation Bluetooth, la connexion Sony et l’état d’AVRCP.",
+  "reference": "Guide Sony des commandes de lecture"
+}

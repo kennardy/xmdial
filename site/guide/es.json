@@ -1,0 +1,21 @@
+{
+  "link": "Comprobar la pausa y el cambio de pista",
+  "back": "Configurar los Sony WH-1000XM6 en el Mac",
+  "title": "Sony WH-1000XM6 en Mac | No funciona el control táctil",
+  "description": "¿Puedes cambiar el volumen pero el doble toque no pausa la música en el Mac? Comprueba el reproductor, la fuente Multipoint y el historial de gestos de XMDial.",
+  "heading": "¿Puedes ajustar el volumen pero no pausar la música?",
+  "intro": "Das dos toques en el auricular derecho de tus Sony WH-1000XM6, oyes un pitido y la música sigue sonando en el Mac. Antes de volver a conectar el Bluetooth, comprueba dónde se pierde la orden.",
+  "before": "Tres comprobaciones rápidas",
+  "output": "Ponte los auriculares, termina cualquier llamada y selecciona WH-1000XM6 como salida estéreo principal del Mac. Si usas Multipoint, comprueba que la música venga del Mac.",
+  "keyboard": "Pulsa la tecla de reproducción y pausa. Si la música sigue sonando o responde otra aplicación, comprueba primero qué reproductor controla macOS.",
+  "touch": "Vuelve a reproducir la canción. Da dos toques rápidos en el auricular derecho y luego desliza el dedo hacia delante. Si ni siquiera oyes un pitido, comprueba que el panel táctil esté activado en Sony | Sound Connect.",
+  "results": "Cómo leer el historial de gestos",
+  "history": "Abre «Gestos» en XMDial y repite el doble toque. XMDial detecta el gesto a través de una conexión independiente de Sony. Si se pierde la orden Bluetooth habitual (AVRCP), XMDial puede enviarla al reproductor.",
+  "native": "XMDial detectó la orden habitual y evitó repetirla.",
+  "relayed": "XMDial envió la orden. Comprueba si respondió el reproductor.",
+  "skipped": "XMDial omitió el gesto. Puede ocurrir si se desconoce el estado del reproductor o acaba de llegar otra orden.",
+  "wear": "¿La música sigue sonando al quitarte los auriculares?",
+  "after": "Activa la pausa automática en Sony | Sound Connect y en XMDial. Para reanudar la música, activa también la reanudación automática en XMDial y vuelve a ponerte los auriculares antes de dos minutos. Solo funciona si XMDial inició la pausa y recibió la confirmación.",
+  "diagnostics": "Si el historial está vacío, abre «Ajustes → Diagnóstico» y revisa el permiso de Bluetooth, la conexión con Sony y el estado de AVRCP.",
+  "reference": "Guía de Sony sobre los controles de reproducción"
+}

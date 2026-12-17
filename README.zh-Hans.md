@@ -1,0 +1,75 @@
+# XMDial — 在 Mac 上设置 Sony WH-1000XM6
+
+**不用拿出手机，就能调整耳机设置。** XMDial 是一款免费的 macOS 菜单栏应用。你可以切换降噪模式、调节环境声、设置十段均衡器，还能在多点连接时切换音源。
+
+**音量能调，双击右耳罩却无法暂停音乐？** XMDial 可以补发 Mac 漏掉的播放、暂停和切歌指令，也能在摘下耳机时帮你自动暂停音乐。整个过程无需重新连接蓝牙。
+
+[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · **简体中文** · [繁體中文](README.zh-Hant.md)
+
+## 安装前先做三项检查
+
+1. 戴好耳机，在 Mac 上将 WH-1000XM6 选为立体声输出设备，然后播放一首歌。如果启用了多点连接，请确认当前播放设备是这台 Mac。
+2. 按一下 Mac 键盘上的播放／暂停键。如果键盘也无法控制音乐，请检查 macOS 当前控制的是哪个播放器。
+3. 如果触摸耳罩时没有提示音，请在 Sony | Sound Connect 中检查[触摸传感器控制面板](https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001856848.html)的设置。如果只有摘下耳机时无法暂停，请检查[佩戴检测](https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001861255.html)并开启摘下耳机时暂停播放的选项。
+
+XMDial 通过索尼独立的控制通道接收手势。如果检测到 Mac 可能已经收不到蓝牙媒体控制协议（AVRCP）的通知，XMDial 会先等一小会儿，再决定是否补发指令，以免同一操作执行两次。通话时会暂停控制。音乐断断续续则需要单独排查。
+
+打开「**手势**」，双击右耳罩。「**通过 macOS**」表示检测到了系统指令。「**XMDial**」表示应用已补发指令。无法确定播放器状态时，可能会显示「**未发送命令**」。
+
+<p align="center">
+  <img src="docs/screenshots/zh-Hans-home.png" width="344" alt="声音设置和最近的手势记录，图中为示例数据">
+  <img src="docs/screenshots/zh-Hans-gestures.png" width="344" alt="手势 · Sony WH-1000XM6">
+</p>
+
+*声音设置和最近的手势记录，图中为示例数据*
+
+## 安装要求和步骤（搭载 Apple 芯片的 Mac，macOS 14 或更高版本）
+
+1. 版本发布后，从 [Releases](https://github.com/kennardy/xmdial/releases) 下载 `XMDial-1.0.0-macOS-arm64.zip` 和对应的 `.sha256` 文件。在下载目录中运行以下命令。如果校验失败，请停止安装。
+
+   ```sh
+   shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256
+   ```
+
+2. 退出旧版本，解压后将应用移至「应用程序」文件夹。此版本使用临时签名（ad hoc），未经 Apple 公证。请阅读 [Apple 的说明](https://support.apple.com/en-us/102445)。如果系统提示存在恶意软件或应用已损坏，请勿强行打开。
+3. 允许蓝牙访问，然后点按菜单栏中的耳机图标。请保留耳机出厂时的蓝牙名称。目前仅支持控制 WH-1000XM6，其他可识别的机型只能查看被动诊断信息。
+
+## 在 Mac 上调整耳机设置
+
+- 切换降噪和环境声模式，调整环境声级别并突出人声。还可以选择标准、BGM 或影院模式，设置 Speak-to-Chat、DSEE Extreme，或切换多点连接的音源。
+- 调整低音和十段均衡器。保存时会覆盖耳机中选定的自定义预设。
+- 可设定摘下耳机 1 到 1440 分钟后自动关机。使用自定义时间时，Mac 需保持唤醒，XMDial 也要保持连接。索尼默认的 15 分钟定时无需 Mac。点按 ∞ 会关闭耳机本身的自动关机功能，断开 Mac 后设置仍然有效。
+
+剩余续航时间会根据实际耗电情况调整。XMDial 只统计戴着耳机在这台 Mac 上播放的时间，最近 30 天的记录保存在本机，不保存歌名。应用会读取筛选后的蓝牙事件并使用非公开的 MediaRemote API。分享前可在「**设置 → 诊断**」中预览报告。只有手动检查更新时才会向 GitHub 查询版本。
+
+## 一起改进 XMDial
+
+你用的是其他型号的索尼耳机吗？请告诉我们耳机型号、固件版本以及你能帮忙测试的功能。不会编程也能参与。
+
+欢迎提交拉取请求，为更多耳机型号添加支持、修复问题，或改进界面、翻译和文档。
+
+合并前，你需要同意将贡献用于商业用途且不参与收入分成。 [CLA 1.0 (EN)](CLA.md)
+
+[建议支持新型号](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [添加设备配置文件 (RU)](docs/adding-device-support.md) · [如何参与 (RU)](CONTRIBUTING.md)
+
+## 从源代码构建（Xcode Command Line Tools、Swift 6.1 或更高版本、Python 3）
+
+```sh
+scripts/test.sh
+scripts/build.sh
+scripts/package.sh v1.0.0
+```
+
+本项目独立于索尼，个人和工作场景均可免费使用。
+
+## 许可与贡献条款
+
+[XMDial Community License 1.1 (EN)](LICENSE) · [CLA 1.0 (EN)](CLA.md) · [xmdial@icloud.com](mailto:xmdial@icloud.com)
+
+此版本可在家中和工作场所免费使用。你可以按相同条款免费分发修改版，但须提供完整的对应源代码并保留作者署名。出售、提供付费访问、集成到其他产品或制作闭源衍生产品均须另行取得书面许可。
+
+根据 CLA，贡献者保留著作权，并授权 XMDial 的创建者将其贡献用于闭源版本、付费功能和订阅服务。协议不约定支付许可费或分享收入。
+
+以上仅为摘要，以英文全文为准。
+
+[GitHub Issues](https://github.com/kennardy/xmdial/issues) · [SECURITY](SECURITY.md) · [CHANGELOG](CHANGELOG.md)

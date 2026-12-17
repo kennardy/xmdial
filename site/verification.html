@@ -1,0 +1,12 @@
+<details class="verification">
+  <summary>$check_title {icon:chevron-down}</summary>
+  <div class="check-body">
+    <a class="text-link" href="$checksum_url" download>{icon:download}$check_download</a>
+    <p>$verify</p>
+    <div class="terminal">
+      <code dir="ltr">shasum -a 256 -c $checksum</code>
+      <button hidden title="$copy" aria-label="$copy" data-ok="$copied" data-fail="$failed">{icon:copy}{icon:check}</button>
+      <span role="status"></span>
+    </div>
+  </div>
+</details>

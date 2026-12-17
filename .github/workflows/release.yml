@@ -1,0 +1,30 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Проверка тега и подготовка описания
+        run: scripts/release-notes.sh "$GITHUB_REF_NAME"
+      - name: Тесты и локализация
+        run: scripts/test.sh
+      - name: Сборка и подпись arm64
+        run: scripts/build.sh
+      - name: ZIP, SHA-256 и проверка содержимого
+        run: scripts/package.sh "$GITHUB_REF_NAME"
+      - name: Публикация стабильной версии
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip=".build/XMDial-${GITHUB_REF_NAME#v}-macOS-arm64.zip"
+          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sha256" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "XMDial ${GITHUB_REF_NAME#v}" --notes-file .build/notes.md

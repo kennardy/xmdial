@@ -1,0 +1,81 @@
+{
+  "title": "Sony WH-1000XM6 app for Mac | XMDial",
+  "description": "XMDial is a free Mac app for Sony WH-1000XM6 headphones. Adjust noise cancelling, tune the 10-band EQ and switch between Multipoint devices without your phone.",
+  "first": "Control XM6",
+  "second": "on your Mac.",
+  "intro": "Switch noise cancelling on or off, tune the EQ and check the battery on your Sony WH-1000XM6 from the menu bar. No phone needed.",
+  "showcase": "What you can control from your Mac",
+  "action": "Get for Mac",
+  "how": "How it works",
+  "features": "Features",
+  "install": "Installation",
+  "faq": "FAQ",
+  "menu": "Menu",
+  "skip": "Skip to content",
+  "demo": "XMDial demo",
+  "samples": "XMDial with sample data. Select a screenshot to enlarge it.",
+  "gestures": "If your Mac misses a pause or track change, XMDial can send it without reconnecting Bluetooth. You can also enable auto-pause on removal.",
+  "home": "Switch between noise cancellation and ambient sound. Choose a playback source with Multipoint.",
+  "eq": "Adjust ten bands and the bass. Saving replaces the selected custom preset on your headphones.",
+  "stats": "Check estimated play time and see how much you’ve listened today and over the last 7 or 30 days.",
+  "free": "Free for personal and work use. No account, ads or subscription.",
+  "public": "The ZIP and checksum will appear in GitHub Releases once published.",
+  "download": "Download for Mac",
+  "extract": "Quit any earlier version, unzip the download and move XMDial to Applications.",
+  "launch": "Open the app and allow Bluetooth access.",
+  "connect": "Connect your WH-1000XM6, select them as your Mac’s stereo output and click the headphones icon in the menu bar.",
+  "signature": "This build is signed ad hoc and hasn’t been notarized by Apple. Never ignore warnings about malware or a damaged app.",
+  "check_title": "Verify SHA-256",
+  "check_download": "Download the checksum",
+  "source": "Source code",
+  "verify": "Save the ZIP and its .sha256 file in the same folder. Run this command there and stop if the check fails.",
+  "apple": "Apple’s guide",
+  "copy": "Copy command",
+  "qa": [
+    [
+      "How do I control my Sony headphones from my computer without a phone?",
+      "Connect your WH-1000XM6 to your Mac over Bluetooth and open XMDial. Click the headphones icon in the menu bar. Change the listening mode on the main panel or open Equalizer to choose a preset or adjust individual frequencies."
+    ],
+    [
+      "Is Sony | Sound Connect available for Mac?",
+      "Sony offers Sound Connect for smartphones. XMDial is an independent Mac app for switching noise control modes, adjusting the EQ and changing audio sources. It also supports BGM, Cinema, DSEE Extreme and Speak-to-Chat. Use Sound Connect on your phone for firmware updates."
+    ],
+    [
+      "How do I turn on noise cancelling for my Sony WH-1000XM6 on Mac?",
+      "Put on the headphones, click the XMDial icon in the menu bar and choose ANC. The headphones adjust noise cancellation automatically. To hear more of your surroundings, choose Ambient and set the level from 1 to 20."
+    ],
+    [
+      "Volume works. Why won’t a double tap pause playback?",
+      "Try your Mac’s play/pause key. If it works and the right earcup beeps, open Gestures in XMDial. Check the active Multipoint source and the touch settings in Sony | Sound Connect."
+    ],
+    [
+      "Can XMDial send the same command twice?",
+      "XMDial listens on a separate Sony channel. If Bluetooth media controls (AVRCP) seem to have stopped, it waits briefly for macOS before stepping in. This reduces duplicates, but detection isn’t perfect. Controls pause during calls."
+    ],
+    [
+      "Will my music resume when I put the headphones back on?",
+      "If you enable this option, XMDial only resumes playback within two minutes of a pause it sent itself. Turn on pause on removal in Sound Connect as well."
+    ],
+    [
+      "Does it work with other headphones?",
+      "Only the WH-1000XM6 has a control profile. Keep the original Bluetooth name. For other detected audio devices, XMDial offers passive diagnostics only."
+    ],
+    [
+      "What stays on my Mac?",
+      "XMDial reads selected Bluetooth events and uses the private MediaRemote API. It keeps 30 days of listening sessions locally without track titles. No microphone access or telemetry. Update checks contact GitHub only on request."
+    ]
+  ],
+  "manual": "User guide",
+  "issues": "Report an issue",
+  "notices": "Third-party notices",
+  "join_title": "Help improve XMDial",
+  "join_owner": "Have a different pair of Sony headphones? Tell us the model, firmware version and which features you can test. No coding required.",
+  "join_code": "We welcome pull requests for new headphone models, bug fixes and improvements to the interface, translations and documentation.",
+  "join_request": "Suggest a model",
+  "join_guide": "How to contribute",
+  "license_heading": "License and contribution terms",
+  "license_summary": "This version is free to use at home and at work. You may distribute free forks with complete corresponding source, credit and the same terms. Sales, paid access, embedding the code in other products and closed-source editions require separate written permission.",
+  "license_contributions": "Under the CLA, contributors keep their copyright and allow the creator of XMDial to use their work in proprietary releases, paid features and subscriptions. The agreement provides no royalties or share of revenue.",
+  "license_language": "This is a summary. The full English texts govern.",
+  "join_terms": "Before we merge your changes, you must agree to commercial use of your contribution without revenue sharing."
+}

@@ -1,0 +1,119 @@
+# XMDial — Sony WH-1000XM6 controls for Mac
+
+**Adjust your headphones without reaching for your phone.** XMDial is a free macOS menu bar app. Switch noise cancelling on or off, adjust ambient sound, tune the 10-band equalizer and choose which Multipoint device plays audio.
+
+**Volume works, but double-tapping the right earcup won’t pause your music?** XMDial can recover missed play/pause commands, track skips and auto-pause on removal without reconnecting Bluetooth.
+
+**English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+
+[Releases](https://github.com/kennardy/xmdial/releases) · [Report a problem](https://github.com/kennardy/xmdial/issues) · [License](LICENSE)
+
+## Before you install
+
+1. Wear the headphones, select WH-1000XM6 as your Mac’s stereo output and play a track. If you use Multipoint, check which device is playing.
+2. Try the Mac’s play/pause key, then double-tap the right earcup. If the key also fails, check which player macOS is controlling. If the earcup doesn’t respond at all, check the [touch controls](https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001856848.html) in Sony | Sound Connect.
+3. If only auto-pause fails, check the [wear sensor](https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001861255.html) and enable pause on removal in Sound Connect.
+
+If the earcup beeps but playback continues, open **Gestures** in XMDial and try again. **Via macOS** means XMDial saw a native command. **XMDial · Play / Pause** means XMDial sent the command. **No command sent** means XMDial held back, for example because the player state was unclear.
+
+XMDial listens on Sony’s separate control channel. When the Mac appears to have lost its Bluetooth media control subscription (AVRCP), XMDial briefly waits for a native command to avoid sending it twice. It leaves the audio connection in place. Audio dropouts are a separate issue.
+
+<p align="center">
+  <img src="docs/screenshots/en-home.png" width="344" alt="Sound controls in the menu bar">
+  <img src="docs/screenshots/en-gesture.gif" width="344" alt="A double tap is checked and passed to the player, followed by a swipe">
+</p>
+
+The animation shows the **Gestures** panel with replayed events. Screenshots use the actual SwiftUI views with sample data. The check is a heuristic. It cannot catch every Bluetooth or player failure.
+
+## Controls
+
+| Open | What you can do |
+| --- | --- |
+| Main panel | Select ANC, Ambient or Off. Adjust ambient sound and voice focus. Switch Standard, BGM rooms or Cinema. Toggle Speak-to-Chat and DSEE Extreme. |
+| Equalizer | Choose an available preset, adjust ten bands or bass, then save to a custom slot. Applying changes overwrites that slot on the headphones. |
+| Sources | View connected devices and switch the playback source when Multipoint is active. |
+| Gestures | Inspect the last three actions. Enable play/pause, track skipping and wear detection recovery. |
+| Power | Set 1–1440 minutes after removal, restore Sony’s 15 minutes or use ∞ to disable automatic shutoff on the headphones. |
+| Battery | See estimated play time, a weekly chart, sessions and totals for today, 7 and 30 days. |
+| Settings | Follow macOS or pick one of 12 language options. Manage login, preview diagnostics and manually check GitHub Releases. |
+
+<p align="center">
+  <img src="docs/screenshots/en-eq.png" width="344" alt="Ten-band EQ and custom slots in light mode">
+  <img src="docs/screenshots/en-stats.png" width="344" alt="Play time estimate and local history in dark mode">
+</p>
+
+## Compatibility
+
+Requires Apple Silicon and macOS 14 or newer. The device profile matches the original Bluetooth name. Use the headphones as the default stereo output with a player that reports playback to macOS.
+
+| Model | Status | Scope |
+| --- | --- | --- |
+| WH-1000XM6 | Official | Maintained by the author. Features depend on the replies from your headphones. |
+| Other models | No profile | Passive diagnostics only for detected audio devices. No Sony control commands. |
+
+**Community** means maintained by device owners. **Experimental** means partial or preliminary support. Official refers to this project. XMDial is independent of Sony and has no Sony endorsement.
+
+## Install
+
+Free for personal and work use. No account, ads, subscription or telemetry. You can [build from source](CONTRIBUTING.md) before the first release.
+
+1. Once published, download `XMDial-1.0.0-macOS-arm64.zip` and its `.sha256` file from [Releases](https://github.com/kennardy/xmdial/releases). In the download directory, run `shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256`. Stop if it fails.
+2. Unzip and move **XMDial.app** into Applications. Quit any earlier XMDial build before opening it.
+3. The app is signed ad hoc and has no Apple notarization. If macOS cannot verify the developer, first try opening the app. If you trust the download, follow [Apple’s instructions](https://support.apple.com/en-us/102445) in **System Settings → Privacy & Security → Open Anyway**. Keep Gatekeeper enabled. Do not override malware or damage warnings.
+4. Allow Bluetooth, connect the headphones normally and click the headphones icon in the menu bar. Choose **Gestures** to see how a command was handled.
+
+Upgrading from the local 0.6.0 build? The first recognized pair inherits unassigned local history and gesture preferences. Timer preferences keep their existing per-pair keys. The public bundle has a new identifier. Check login items and grant Bluetooth access again if prompted.
+
+## Permissions and privacy
+
+Bluetooth access lets XMDial use an already connected headset. To check for duplicate commands it reads filtered local Bluetooth events for the preceding six hours and then live events. It uses the private MediaRemote API to control the current player. macOS updates can affect both mechanisms. No microphone or audio recording is involved.
+
+Listening time counts while the headphones are worn, the Mac is the stereo source and playback is reported. XMDial stores session intervals for the last 30 days and recent battery drain estimates locally per pair. It does not keep track titles. **Settings → Diagnostics** previews exactly what you can copy or save. It excludes device addresses, names of paired devices, serial numbers, personal paths and raw logs. Review any extra information before posting an issue.
+
+The app contacts GitHub only when you request an update check or follow a link. Checking sends a public releases request to GitHub, which can see your IP address. Only newer stable releases are offered. Nothing installs automatically.
+
+## Build and test
+
+Install Xcode Command Line Tools with Swift 6.1 or later and Python 3. Use an Apple Silicon Mac. From the repository root run
+
+```sh
+scripts/test.sh
+scripts/build.sh
+scripts/package.sh v1.0.0
+```
+
+The app, ZIP and checksum are in `.build/`. No external Swift packages are needed. Tests use synthetic frames and isolated preferences. To regenerate the original icons, run `swift scripts/Artwork.swift` and `iconutil -c icns .build/XMDial.iconset -o Sources/Resources/XMDial.icns`.
+
+## FAQ
+
+**Why did the player ignore a swipe?** Check the stereo output, permissions, factory device name and active Multipoint source. Close competing Sony controllers and use the refresh arrow. During calls and uncertain player states XMDial skips commands to avoid duplicates.
+
+**Will playback resume when I put the headphones back on?** If enabled, XMDial only resumes playback within two minutes of a pause it issued itself.
+
+**Will the timer run with the lid closed?** Custom intervals need an awake Mac and an active connection. For longer intervals XMDial temporarily disables Sony’s timer and attempts to restore it before shutoff or when stopped. After a sudden disconnect check the setting again. The ∞ choice persists on the headphones without the Mac.
+
+**How accurate is the forecast?** It starts with [Sony’s AAC figures](https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001856818.html) and learns from measured drain. Processing, settings and short sessions can affect it.
+
+[Troubleshooting](docs/troubleshooting.md) · [Architecture](docs/architecture.md) (in Russian)
+
+## Help improve XMDial
+
+Have a different pair of Sony headphones? Tell us the model, firmware version and which features you can test. No coding required.
+
+We welcome pull requests for new headphone models, bug fixes and improvements to the interface, translations and documentation.
+
+Before we merge your changes, you must agree to commercial use of your contribution without revenue sharing. [CLA 1.0 (EN)](CLA.md)
+
+[Suggest a model](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Add a device profile (RU)](docs/adding-device-support.md) · [How to contribute (RU)](CONTRIBUTING.md)
+
+## License and contribution terms
+
+[XMDial Community License 1.1 (EN)](LICENSE) · source-available · [CLA 1.0 (EN)](CLA.md) · [xmdial@icloud.com](mailto:xmdial@icloud.com)
+
+This version is free to use at home and at work. You may distribute free forks with complete corresponding source, credit and the same terms. Sales, paid access, embedding the code in other products and closed-source editions require separate written permission.
+
+Under the CLA, contributors keep their copyright and allow the creator of XMDial to use their work in proprietary releases, paid features and subscriptions. The agreement provides no royalties or share of revenue.
+
+This is a summary. The full English texts govern.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) and [security reporting](SECURITY.md).
