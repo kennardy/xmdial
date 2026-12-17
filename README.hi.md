@@ -6,6 +6,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · **हिन्दी** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
+**[Mac के लिए डाउनलोड करें](https://kennardy.github.io/xmdial/hi/#install)** · [वेबसाइट](https://kennardy.github.io/xmdial/hi/) · [पॉज़ और ट्रैक बदलने की जाँच करें](https://kennardy.github.io/xmdial/hi/touch-controls/)
+
 ## इंस्टॉल करने से पहले क्या जाँचें
 
 1. हेडफ़ोन पहनें। Mac के स्टीरियो आउटपुट में WH-1000XM6 चुनकर कोई गाना चलाएँ। अगर आप Multipoint इस्तेमाल करते हैं, तो देखें कि आवाज़ इसी Mac से आ रही है।
@@ -25,7 +27,7 @@ XMDial को Sony के एक अलग कंट्रोल चैनल �
 
 ## इंस्टॉल करने के लिए Apple Silicon वाला Mac और macOS 14 या बाद का वर्शन चाहिए
 
-1. वर्शन जारी होने पर [Releases](https://github.com/kennardy/xmdial/releases) से `XMDial-1.0.0-macOS-arm64.zip` और उसकी `.sha256` फ़ाइल डाउनलोड करें। डाउनलोड फ़ोल्डर में नीचे दी गई कमांड चलाएँ। जाँच विफल हो तो इंस्टॉल न करें।
+1. [Releases](https://github.com/kennardy/xmdial/releases) से `XMDial-1.0.0-macOS-arm64.zip` और उसकी `.sha256` फ़ाइल डाउनलोड करें। डाउनलोड फ़ोल्डर में नीचे दी गई कमांड चलाएँ। जाँच विफल हो तो इंस्टॉल न करें।
 
    ```sh
    shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256

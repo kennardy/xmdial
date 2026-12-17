@@ -6,6 +6,8 @@
 
 [English](README.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
+**[Für Mac laden](https://kennardy.github.io/xmdial/de/#install)** · [Website](https://kennardy.github.io/xmdial/de/) · [Wiedergabe, Pause und Titelwechsel prüfen](https://kennardy.github.io/xmdial/de/touch-controls/)
+
 ## Was du vor der Installation prüfen kannst
 
 1. Setze den Kopfhörer auf, wähle WH-1000XM6 als Stereoausgabe und starte einen Titel auf dem Mac. Prüfe bei Multipoint, welches Gerät gerade Musik abspielt.
@@ -25,7 +27,7 @@ XMDial erkennt Gesten über einen separaten Sony-Kanal. Gibt es Hinweise darauf,
 
 ## Installation auf einem Mac mit Apple Silicon und macOS 14 oder neuer
 
-1. Lade nach der Veröffentlichung `XMDial-1.0.0-macOS-arm64.zip` und die zugehörige Datei `.sha256` aus den [Releases](https://github.com/kennardy/xmdial/releases) herunter. Prüfe beide im Downloadordner. Brich bei einem Fehler ab.
+1. Lade `XMDial-1.0.0-macOS-arm64.zip` und die zugehörige Datei `.sha256` aus den [Releases](https://github.com/kennardy/xmdial/releases) herunter. Prüfe beide im Downloadordner. Brich bei einem Fehler ab.
 
    ```sh
    shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256

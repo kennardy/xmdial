@@ -6,6 +6,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · **繁體中文**
 
+**[下載 Mac 版](https://kennardy.github.io/xmdial/zh-Hant/#install)** · [專案網站](https://kennardy.github.io/xmdial/zh-Hant/) · [檢查暫停與切換曲目的問題](https://kennardy.github.io/xmdial/zh-Hant/touch-controls/)
+
 ## 安裝前先檢查這三項
 
 1. 戴上耳機，在 Mac 上選擇 WH-1000XM6 作為立體聲輸出裝置，然後播放一首歌。如果使用多點連線，請確認目前是由這台 Mac 播放音樂。
@@ -25,7 +27,7 @@ XMDial 透過 Sony 獨立的控制通道接收手勢。當 Mac 疑似收不到�
 
 ## 安裝方式（配備 Apple 晶片的 Mac，macOS 14 或以上版本）
 
-1. 版本發佈後，請從 [Releases](https://github.com/kennardy/xmdial/releases) 下載 `XMDial-1.0.0-macOS-arm64.zip` 和對應的 `.sha256` 檔案。在下載項目所在的檔案夾中執行以下指令。如果驗證失敗，請停止安裝。
+1. 請從 [Releases](https://github.com/kennardy/xmdial/releases) 下載 `XMDial-1.0.0-macOS-arm64.zip` 和對應的 `.sha256` 檔案。在下載項目所在的檔案夾中執行以下指令。如果驗證失敗，請停止安裝。
 
    ```sh
    shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256

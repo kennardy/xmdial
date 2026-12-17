@@ -6,6 +6,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · **简体中文** · [繁體中文](README.zh-Hant.md)
 
+**[下载 Mac 版](https://kennardy.github.io/xmdial/zh-Hans/#install)** · [项目网站](https://kennardy.github.io/xmdial/zh-Hans/) · [排查暂停和切歌问题](https://kennardy.github.io/xmdial/zh-Hans/touch-controls/)
+
 ## 安装前先做三项检查
 
 1. 戴好耳机，在 Mac 上将 WH-1000XM6 选为立体声输出设备，然后播放一首歌。如果启用了多点连接，请确认当前播放设备是这台 Mac。
@@ -25,7 +27,7 @@ XMDial 通过索尼独立的控制通道接收手势。如果检测到 Mac 可�
 
 ## 安装要求和步骤（搭载 Apple 芯片的 Mac，macOS 14 或更高版本）
 
-1. 版本发布后，从 [Releases](https://github.com/kennardy/xmdial/releases) 下载 `XMDial-1.0.0-macOS-arm64.zip` 和对应的 `.sha256` 文件。在下载目录中运行以下命令。如果校验失败，请停止安装。
+1. 从 [Releases](https://github.com/kennardy/xmdial/releases) 下载 `XMDial-1.0.0-macOS-arm64.zip` 和对应的 `.sha256` 文件。在下载目录中运行以下命令。如果校验失败，请停止安装。
 
    ```sh
    shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256

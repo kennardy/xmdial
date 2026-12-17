@@ -6,6 +6,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
+**[Télécharger pour Mac](https://kennardy.github.io/xmdial/fr/#install)** · [Site web](https://kennardy.github.io/xmdial/fr/) · [Vérifier la pause et le changement de piste](https://kennardy.github.io/xmdial/fr/touch-controls/)
+
 ## Trois vérifications avant l’installation
 
 1. Mettez le casque, choisissez WH-1000XM6 comme sortie stéréo et lancez un morceau sur le Mac. En mode Multipoint, vérifiez quel appareil diffuse le son.
@@ -25,7 +27,7 @@ Ouvrez **Gestes** et touchez deux fois l’écouteur. **Via macOS** indique une 
 
 ## Installation sur Mac avec puce Apple et macOS 14 ou version ultérieure
 
-1. Une fois la version publiée, téléchargez `XMDial-1.0.0-macOS-arm64.zip` et le fichier `.sha256` associé dans [Releases](https://github.com/kennardy/xmdial/releases). Vérifiez la somme dans le dossier de téléchargement. En cas d’échec, arrêtez l’installation.
+1. Téléchargez `XMDial-1.0.0-macOS-arm64.zip` et le fichier `.sha256` associé dans [Releases](https://github.com/kennardy/xmdial/releases). Vérifiez la somme dans le dossier de téléchargement. En cas d’échec, arrêtez l’installation.
 
    ```sh
    shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256

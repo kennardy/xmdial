@@ -6,7 +6,7 @@
 
 **English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-[Releases](https://github.com/kennardy/xmdial/releases) · [Report a problem](https://github.com/kennardy/xmdial/issues) · [License](LICENSE)
+**[Download for Mac](https://kennardy.github.io/xmdial/#install)** · [Website](https://kennardy.github.io/xmdial/) · [Troubleshoot play, pause and track skipping](https://kennardy.github.io/xmdial/touch-controls/) · [Report a problem](https://github.com/kennardy/xmdial/issues) · [License](LICENSE)
 
 ## Before you install
 
@@ -55,9 +55,9 @@ Requires Apple Silicon and macOS 14 or newer. The device profile matches the ori
 
 ## Install
 
-Free for personal and work use. No account, ads, subscription or telemetry. You can [build from source](CONTRIBUTING.md) before the first release.
+Free for personal and work use. No account, ads, subscription or telemetry. You can [build from source](CONTRIBUTING.md).
 
-1. Once published, download `XMDial-1.0.0-macOS-arm64.zip` and its `.sha256` file from [Releases](https://github.com/kennardy/xmdial/releases). In the download directory, run `shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256`. Stop if it fails.
+1. Download `XMDial-1.0.0-macOS-arm64.zip` and its `.sha256` file from [Releases](https://github.com/kennardy/xmdial/releases). In the download directory, run `shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256`. Stop if it fails.
 2. Unzip and move **XMDial.app** into Applications. Quit any earlier XMDial build before opening it.
 3. The app is signed ad hoc and has no Apple notarization. If macOS cannot verify the developer, first try opening the app. If you trust the download, follow [Apple’s instructions](https://support.apple.com/en-us/102445) in **System Settings → Privacy & Security → Open Anyway**. Keep Gatekeeper enabled. Do not override malware or damage warnings.
 4. Allow Bluetooth, connect the headphones normally and click the headphones icon in the menu bar. Choose **Gestures** to see how a command was handled.

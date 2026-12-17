@@ -6,6 +6,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · **한국어** · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
+**[Mac용 다운로드](https://kennardy.github.io/xmdial/ko/#install)** · [웹사이트](https://kennardy.github.io/xmdial/ko/) · [일시 정지와 곡 넘기기 문제 해결하기](https://kennardy.github.io/xmdial/ko/touch-controls/)
+
 ## 설치 전 확인 사항
 
 1. 헤드폰을 쓰고 Mac의 스테레오 출력으로 WH-1000XM6를 선택한 뒤 음악을 재생하세요. 멀티포인트를 사용한다면 어느 기기에서 소리가 나오는지 확인하세요.
@@ -25,7 +27,7 @@ XMDial는 Sony의 별도 제어 채널로 제스처를 감지합니다. Mac에�
 
 ## 설치 방법 · Apple Silicon Mac, macOS 14 이상
 
-1. 버전이 공개되면 [Releases](https://github.com/kennardy/xmdial/releases)에서 `XMDial-1.0.0-macOS-arm64.zip` 파일과 해당 `.sha256` 파일을 받으세요. 다운로드 폴더에서 아래 명령을 실행하세요. 검증에 실패하면 설치를 중단하세요.
+1. [Releases](https://github.com/kennardy/xmdial/releases)에서 `XMDial-1.0.0-macOS-arm64.zip` 파일과 해당 `.sha256` 파일을 받으세요. 다운로드 폴더에서 아래 명령을 실행하세요. 검증에 실패하면 설치를 중단하세요.
 
    ```sh
    shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256

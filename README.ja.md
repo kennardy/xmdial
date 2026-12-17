@@ -6,6 +6,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · **日本語** · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
+**[Mac 版をダウンロード](https://kennardy.github.io/xmdial/ja/#install)** · [公式サイト](https://kennardy.github.io/xmdial/ja/) · [一時停止と曲送りの動作を確認する](https://kennardy.github.io/xmdial/ja/touch-controls/)
+
 ## インストール前に確認すること
 
 1. ヘッドホンを装着し、Mac のステレオ出力に WH-1000XM6 を選んで曲を再生します。マルチポイント接続中は、どちらの機器が再生中か確認してください。
@@ -25,7 +27,7 @@ XMDial はソニー独自の制御用チャンネルでジェスチャーを検�
 
 ## インストール方法（Apple シリコン搭載 Mac、macOS 14 以降）
 
-1. 公開後に [Releases](https://github.com/kennardy/xmdial/releases) から `XMDial-1.0.0-macOS-arm64.zip` と対応する `.sha256` ファイルをダウンロードします。保存先で以下のコマンドを実行し、照合に失敗した場合はインストールを中止してください。
+1. [Releases](https://github.com/kennardy/xmdial/releases) から `XMDial-1.0.0-macOS-arm64.zip` と対応する `.sha256` ファイルをダウンロードします。保存先で以下のコマンドを実行し、照合に失敗した場合はインストールを中止してください。
 
    ```sh
    shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256

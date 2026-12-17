@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Русский** · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-[Релизы](https://github.com/kennardy/xmdial/releases) · [Сообщить об ошибке](https://github.com/kennardy/xmdial/issues) · [Лицензия](LICENSE)
+**[Скачать для Mac](https://kennardy.github.io/xmdial/ru/#install)** · [Сайт](https://kennardy.github.io/xmdial/ru/) · [Как проверить паузу и переключение треков](https://kennardy.github.io/xmdial/ru/touch-controls/) · [Сообщить об ошибке](https://github.com/kennardy/xmdial/issues) · [Лицензия](LICENSE)
 
 ## Что проверить до установки
 
@@ -55,9 +55,9 @@ XMDial видит жест по отдельному каналу Sony. При �
 
 ## Установка
 
-Приложение бесплатно для дома и работы. Без аккаунта, рекламы, подписок и телеметрии. До первого релиза доступна [сборка из исходников](CONTRIBUTING.md).
+Приложение бесплатно для дома и работы. Без аккаунта, рекламы, подписок и телеметрии. Доступна и [сборка из исходников](CONTRIBUTING.md).
 
-1. После публикации скачайте `XMDial-1.0.0-macOS-arm64.zip` и соответствующий файл `.sha256` из [Releases](https://github.com/kennardy/xmdial/releases). В каталоге загрузки выполните `shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256`. При несовпадении остановитесь.
+1. Скачайте `XMDial-1.0.0-macOS-arm64.zip` и соответствующий файл `.sha256` из [Releases](https://github.com/kennardy/xmdial/releases). В каталоге загрузки выполните `shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256`. При несовпадении остановитесь.
 2. Распакуйте приложение, перенесите в «Программы» и завершите старую версию XMDial.
 3. Сборка подписана ad hoc, без нотарификации Apple. При предупреждении о непроверенном разработчике сначала попробуйте открыть приложение. Если доверяете загрузке, воспользуйтесь [инструкцией Apple](https://support.apple.com/ru-ru/102445) в разделе «Системные настройки → Конфиденциальность и безопасность → Всё равно открыть». Оставьте Gatekeeper включённым. Не обходите предупреждение о повреждении приложения или вредоносном ПО.
 4. Разрешите Bluetooth и подключите наушники обычным способом. Нажмите значок наушников в строке меню. В «Жестах» видно, кто обработал команду.

@@ -6,6 +6,8 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Português (Brasil)** · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
+**[Baixar para Mac](https://kennardy.github.io/xmdial/pt-BR/#install)** · [Site](https://kennardy.github.io/xmdial/pt-BR/) · [Como testar a pausa e a troca de faixa](https://kennardy.github.io/xmdial/pt-BR/touch-controls/)
+
 ## O que verificar antes de instalar
 
 1. Coloque os fones, selecione WH-1000XM6 como saída estéreo e toque uma música no Mac. Se estiver usando Multipoint, confira qual dispositivo está enviando o áudio.
@@ -25,7 +27,7 @@ Abra **Gestos** e dê dois toques no fone direito. **Via macOS** indica que o XM
 
 ## Instalação em um Mac com chip da Apple e macOS 14 ou posterior
 
-1. Quando a versão for publicada, baixe `XMDial-1.0.0-macOS-arm64.zip` e o arquivo `.sha256` correspondente em [Releases](https://github.com/kennardy/xmdial/releases). Confira a soma de verificação na pasta de downloads. Se a verificação falhar, interrompa a instalação.
+1. Baixe `XMDial-1.0.0-macOS-arm64.zip` e o arquivo `.sha256` correspondente em [Releases](https://github.com/kennardy/xmdial/releases). Confira a soma de verificação na pasta de downloads. Se a verificação falhar, interrompa a instalação.
 
    ```sh
    shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256
