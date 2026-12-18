@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — controle do Sony WH-1000XM6 no Mac">
+</picture>
+
+<div align="center">
+
+**[Baixar para Mac](https://kennardy.github.io/xmdial/pt-BR/#install)** · [Site](https://kennardy.github.io/xmdial/pt-BR/) · [Guias](https://kennardy.github.io/xmdial/pt-BR/#guides)
+
+[English](README.md)&nbsp; [Deutsch](README.de.md)&nbsp; [Español](README.es.md)&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; **Português (Brasil)**&nbsp; [हिन्दी](README.hi.md)&nbsp; [日本語](README.ja.md)&nbsp; [한국어](README.ko.md)&nbsp; [Русский](README.ru.md)&nbsp; [简体中文](README.zh-Hans.md)&nbsp; [繁體中文](README.zh-Hant.md)
+
+</div>
+
 # XMDial — controle do Sony WH-1000XM6 no Mac
 
 **Ajuste o fone sem pegar o celular.** O XMDial é um app gratuito para a barra de menus do macOS. Ative o cancelamento de ruído, regule o som ambiente, ajuste o equalizador de dez bandas e escolha a fonte de áudio com o Multipoint.
 
-**O volume muda, mas dois toques no lado direito do fone não pausam a música?** O XMDial pode recuperar comandos de reprodução, pausa e troca de faixa que o Mac deixou de receber. Também pode restaurar a pausa automática ao tirar o fone, sem reconectar o Bluetooth.
+**O volume muda, mas dois toques no lado direito do fone não pausam a música?** O XMDial pode recuperar comandos de reprodução, pausa e troca de faixa que o Mac deixou de receber. Também pode restaurar a pausa automática ao tirar o fone, sem reconectar o Bluetooth. [Como testar a pausa e a troca de faixa](https://kennardy.github.io/xmdial/pt-BR/touch-controls/)
 
-[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Português (Brasil)** · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+<p align="center">
+  <img src="docs/screenshots/pt-BR-home.png" width="328" alt="Ajustes de som na barra de menus do Mac">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/pt-BR-gestures.webp">
+    <img src="docs/screenshots/pt-BR-gesture.gif" width="328" alt="O XMDial verifica o toque duplo, envia o comando para reproduzir ou pausar e detecta o gesto de deslizar para a próxima faixa.">
+  </picture>
+</p>
 
-**[Baixar para Mac](https://kennardy.github.io/xmdial/pt-BR/#install)** · [Site](https://kennardy.github.io/xmdial/pt-BR/) · [Guias](https://kennardy.github.io/xmdial/pt-BR/#guides) · [Como testar a pausa e a troca de faixa](https://kennardy.github.io/xmdial/pt-BR/touch-controls/)
+*Os painéis usam dados de exemplo. O histórico de gestos mostra um toque duplo seguido de um deslize para a frente.*
+
+<details>
+<summary>Ver o equalizador, o histórico de reprodução, as fontes Multipoint e o temporizador de desligamento</summary>
+
+<p align="center">
+  <img src="site/assets/screens/pt-BR-eq.webp" width="328" alt="XMDial · Equalizador">
+  <img src="site/assets/screens/pt-BR-stats.webp" width="328" alt="XMDial · Bateria">
+</p>
+<p align="center">
+  <img src="site/assets/screens/pt-BR-sources.webp" width="328" alt="XMDial · Fontes">
+  <img src="site/assets/screens/pt-BR-power.webp" width="328" alt="XMDial · Energia">
+</p>
+
+</details>
+
+Se o XMDial foi útil para você, que tal dar uma estrela ao projeto no [GitHub](https://github.com/kennardy/xmdial)?
 
 ## O que verificar antes de instalar
 
@@ -17,13 +52,6 @@
 O XMDial detecta os gestos por um canal separado da Sony. Se houver sinais de que o Mac deixou de receber comandos Bluetooth pelo perfil AVRCP, o XMDial espera um instante antes de intervir para evitar comandos em duplicidade. Durante chamadas, o controle fica suspenso. Falhas no áudio precisam ser investigadas separadamente.
 
 Abra **Gestos** e dê dois toques no fone direito. **Via macOS** indica que o XMDial detectou um comando do sistema. **XMDial** indica que o app enviou o comando. **Nenhum comando enviado** pode aparecer quando o estado do reprodutor é incerto.
-
-<p align="center">
-  <img src="docs/screenshots/pt-BR-home.png" width="344" alt="Controles de áudio e histórico de gestos com dados de exemplo">
-  <img src="docs/screenshots/pt-BR-gestures.png" width="344" alt="Gestos · Sony WH-1000XM6">
-</p>
-
-*Controles de áudio e histórico de gestos com dados de exemplo*
 
 ## Instalação em um Mac com chip da Apple e macOS 14 ou posterior
 

@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — control de los Sony WH-1000XM6 en Mac">
+</picture>
+
+<div align="center">
+
+**[Descargar para Mac](https://kennardy.github.io/xmdial/es/#install)** · [Sitio web](https://kennardy.github.io/xmdial/es/) · [Guías](https://kennardy.github.io/xmdial/es/#guides)
+
+[English](README.md)&nbsp; [Deutsch](README.de.md)&nbsp; **Español**&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; [Português (Brasil)](README.pt-BR.md)&nbsp; [हिन्दी](README.hi.md)&nbsp; [日本語](README.ja.md)&nbsp; [한국어](README.ko.md)&nbsp; [Русский](README.ru.md)&nbsp; [简体中文](README.zh-Hans.md)&nbsp; [繁體中文](README.zh-Hant.md)
+
+</div>
+
 # XMDial — control de los Sony WH-1000XM6 en Mac
 
 **Configura tus auriculares sin usar el móvil.** XMDial es una aplicación gratuita para la barra de menús de macOS. Activa la cancelación de ruido, regula el sonido ambiente, ajusta el ecualizador de diez bandas y elige qué dispositivo reproduce el audio con Multipoint.
 
-**¿Puedes cambiar el volumen, pero al tocar dos veces el auricular derecho la música no se pausa?** XMDial puede recuperar las órdenes de reproducción, pausa y cambio de pista que el Mac ha pasado por alto. También ayuda a pausar la música al quitarte los auriculares sin tener que volver a conectar el Bluetooth.
+**¿Puedes cambiar el volumen, pero al tocar dos veces el auricular derecho la música no se pausa?** XMDial puede recuperar las órdenes de reproducción, pausa y cambio de pista que el Mac ha pasado por alto. También ayuda a pausar la música al quitarte los auriculares sin tener que volver a conectar el Bluetooth. [Comprobar la pausa y el cambio de pista](https://kennardy.github.io/xmdial/es/touch-controls/)
 
-[English](README.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+<p align="center">
+  <img src="docs/screenshots/es-home.png" width="328" alt="Ajustes de sonido en la barra de menús del Mac">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/es-gestures.webp">
+    <img src="docs/screenshots/es-gesture.gif" width="328" alt="XMDial comprueba el doble toque, envía la orden de reproducir o pausar y procesa el deslizamiento para pasar a la pista siguiente.">
+  </picture>
+</p>
 
-**[Descargar para Mac](https://kennardy.github.io/xmdial/es/#install)** · [Sitio web](https://kennardy.github.io/xmdial/es/) · [Guías](https://kennardy.github.io/xmdial/es/#guides) · [Comprobar la pausa y el cambio de pista](https://kennardy.github.io/xmdial/es/touch-controls/)
+*Los paneles muestran datos de ejemplo. En el historial de gestos se ve un doble toque seguido de un deslizamiento hacia delante.*
+
+<details>
+<summary>Ver el ecualizador, el historial de escucha, las fuentes Multipoint y el temporizador de apagado</summary>
+
+<p align="center">
+  <img src="site/assets/screens/es-eq.webp" width="328" alt="XMDial · Ecualizador">
+  <img src="site/assets/screens/es-stats.webp" width="328" alt="XMDial · Batería">
+</p>
+<p align="center">
+  <img src="site/assets/screens/es-sources.webp" width="328" alt="XMDial · Fuentes">
+  <img src="site/assets/screens/es-power.webp" width="328" alt="XMDial · Energía">
+</p>
+
+</details>
+
+Si XMDial te resulta útil, puedes darle una estrella en [GitHub](https://github.com/kennardy/xmdial).
 
 ## Qué comprobar antes de instalar la app
 
@@ -17,13 +52,6 @@
 XMDial detecta los gestos por un canal independiente de Sony. Si parece que el Mac ha dejado de recibir las órdenes Bluetooth del perfil AVRCP, espera un instante antes de enviarlas para evitar duplicados. Durante las llamadas se suspende el control. Los cortes de audio requieren un diagnóstico aparte.
 
 Abre **Gestos** y toca dos veces el auricular. **Vía macOS** indica que se ha detectado una orden del sistema. **XMDial** indica que la ha enviado la app. Si ves **Sin enviar comando**, es posible que no se haya podido determinar el estado del reproductor.
-
-<p align="center">
-  <img src="docs/screenshots/es-home.png" width="344" alt="Panel de sonido e historial de gestos con datos de ejemplo">
-  <img src="docs/screenshots/es-gestures.png" width="344" alt="Gestos · Sony WH-1000XM6">
-</p>
-
-*Panel de sonido e historial de gestos con datos de ejemplo*
 
 ## Instalación en un Mac con chip de Apple y macOS 14 o posterior
 

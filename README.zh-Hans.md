@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — 在 Mac 上设置 Sony WH-1000XM6">
+</picture>
+
+<div align="center">
+
+**[下载 Mac 版](https://kennardy.github.io/xmdial/zh-Hans/#install)** · [项目网站](https://kennardy.github.io/xmdial/zh-Hans/) · [使用指南](https://kennardy.github.io/xmdial/zh-Hans/#guides)
+
+[English](README.md)&nbsp; [Deutsch](README.de.md)&nbsp; [Español](README.es.md)&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; [Português (Brasil)](README.pt-BR.md)&nbsp; [हिन्दी](README.hi.md)&nbsp; [日本語](README.ja.md)&nbsp; [한국어](README.ko.md)&nbsp; [Русский](README.ru.md)&nbsp; **简体中文**&nbsp; [繁體中文](README.zh-Hant.md)
+
+</div>
+
 # XMDial — 在 Mac 上设置 Sony WH-1000XM6
 
 **不用拿出手机，就能调整耳机设置。** XMDial 是一款免费的 macOS 菜单栏应用。你可以切换降噪模式、调节环境声、设置十段均衡器，还能在多点连接时切换音源。
 
-**音量能调，双击右耳罩却无法暂停音乐？** XMDial 可以补发 Mac 漏掉的播放、暂停和切歌指令，也能在摘下耳机时帮你自动暂停音乐。整个过程无需重新连接蓝牙。
+**音量能调，双击右耳罩却无法暂停音乐？** XMDial 可以补发 Mac 漏掉的播放、暂停和切歌指令，也能在摘下耳机时帮你自动暂停音乐。整个过程无需重新连接蓝牙。 [排查暂停和切歌问题](https://kennardy.github.io/xmdial/zh-Hans/touch-controls/)
 
-[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · **简体中文** · [繁體中文](README.zh-Hant.md)
+<p align="center">
+  <img src="docs/screenshots/zh-Hans-home.png" width="328" alt="Mac 菜单栏中的声音设置">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/zh-Hans-gestures.webp">
+    <img src="docs/screenshots/zh-Hans-gesture.gif" width="328" alt="XMDial 检测到双击后发送播放或暂停指令，随后识别向前滑动的手势并切换到下一首。">
+  </picture>
+</p>
 
-**[下载 Mac 版](https://kennardy.github.io/xmdial/zh-Hans/#install)** · [项目网站](https://kennardy.github.io/xmdial/zh-Hans/) · [使用指南](https://kennardy.github.io/xmdial/zh-Hans/#guides) · [排查暂停和切歌问题](https://kennardy.github.io/xmdial/zh-Hans/touch-controls/)
+*界面使用示例数据。手势记录演示了先双击再向前滑动的过程。*
+
+<details>
+<summary>查看均衡器、收听记录、多点连接音源和自动关机计时器</summary>
+
+<p align="center">
+  <img src="site/assets/screens/zh-Hans-eq.webp" width="328" alt="XMDial · 均衡器">
+  <img src="site/assets/screens/zh-Hans-stats.webp" width="328" alt="XMDial · 电池">
+</p>
+<p align="center">
+  <img src="site/assets/screens/zh-Hans-sources.webp" width="328" alt="XMDial · 音频来源">
+  <img src="site/assets/screens/zh-Hans-power.webp" width="328" alt="XMDial · 电源">
+</p>
+
+</details>
+
+如果 XMDial 对你有帮助，欢迎在 [GitHub](https://github.com/kennardy/xmdial) 上给项目点个星。
 
 ## 安装前先做三项检查
 
@@ -17,13 +52,6 @@
 XMDial 通过索尼独立的控制通道接收手势。如果检测到 Mac 可能已经收不到蓝牙媒体控制协议（AVRCP）的通知，XMDial 会先等一小会儿，再决定是否补发指令，以免同一操作执行两次。通话时会暂停控制。音乐断断续续则需要单独排查。
 
 打开「**手势**」，双击右耳罩。「**通过 macOS**」表示检测到了系统指令。「**XMDial**」表示应用已补发指令。无法确定播放器状态时，可能会显示「**未发送命令**」。
-
-<p align="center">
-  <img src="docs/screenshots/zh-Hans-home.png" width="344" alt="声音设置和最近的手势记录，图中为示例数据">
-  <img src="docs/screenshots/zh-Hans-gestures.png" width="344" alt="手势 · Sony WH-1000XM6">
-</p>
-
-*声音设置和最近的手势记录，图中为示例数据*
 
 ## 安装要求和步骤（搭载 Apple 芯片的 Mac，macOS 14 或更高版本）
 

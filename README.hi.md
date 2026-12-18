@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — Mac पर Sony WH-1000XM6 की सेटिंग्ज़">
+</picture>
+
+<div align="center">
+
+**[Mac के लिए डाउनलोड करें](https://kennardy.github.io/xmdial/hi/#install)** · [वेबसाइट](https://kennardy.github.io/xmdial/hi/) · [गाइड](https://kennardy.github.io/xmdial/hi/#guides)
+
+[English](README.md)&nbsp; [Deutsch](README.de.md)&nbsp; [Español](README.es.md)&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; [Português (Brasil)](README.pt-BR.md)&nbsp; **हिन्दी**&nbsp; [日本語](README.ja.md)&nbsp; [한국어](README.ko.md)&nbsp; [Русский](README.ru.md)&nbsp; [简体中文](README.zh-Hans.md)&nbsp; [繁體中文](README.zh-Hant.md)
+
+</div>
+
 # XMDial — Mac पर Sony WH-1000XM6 की सेटिंग्ज़
 
 **फ़ोन के बिना अपने हेडफ़ोन सेट करें।** XMDial, macOS के मेनू बार में चलने वाला एक मुफ़्त ऐप है। नॉइज़ कैंसलेशन चालू करें, आसपास की आवाज़ का स्तर बदलें, दस बैंड वाला इक्वलाइज़र सेट करें और Multipoint से जुड़े डिवाइस में से ऑडियो का स्रोत चुनें।
 
-**वॉल्यूम बदल रहा है, लेकिन दाएँ ईयर कप पर दो बार टैप करने से संगीत नहीं रुकता?** अगर Mac तक संगीत चलाने, रोकने या ट्रैक बदलने की कमांड नहीं पहुँचती, तो XMDial उसे भेज सकता है। हेडफ़ोन उतारने पर संगीत अपने आप रोकने में भी यह मदद करता है। इसके लिए Bluetooth दोबारा कनेक्ट करने की ज़रूरत नहीं पड़ती।
+**वॉल्यूम बदल रहा है, लेकिन दाएँ ईयर कप पर दो बार टैप करने से संगीत नहीं रुकता?** अगर Mac तक संगीत चलाने, रोकने या ट्रैक बदलने की कमांड नहीं पहुँचती, तो XMDial उसे भेज सकता है। हेडफ़ोन उतारने पर संगीत अपने आप रोकने में भी यह मदद करता है। इसके लिए Bluetooth दोबारा कनेक्ट करने की ज़रूरत नहीं पड़ती। [पॉज़ और ट्रैक बदलने की जाँच करें](https://kennardy.github.io/xmdial/hi/touch-controls/)
 
-[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · **हिन्दी** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+<p align="center">
+  <img src="docs/screenshots/hi-home.png" width="328" alt="Mac के मेनू बार में साउंड सेटिंग्स">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/hi-gestures.webp">
+    <img src="docs/screenshots/hi-gesture.gif" width="328" alt="XMDial दो बार टैप करने पर जाँच करके चलाने या रोकने का कमांड भेजता है। फिर आगे स्वाइप करने पर अगला गाना चलाता है।">
+  </picture>
+</p>
 
-**[Mac के लिए डाउनलोड करें](https://kennardy.github.io/xmdial/hi/#install)** · [वेबसाइट](https://kennardy.github.io/xmdial/hi/) · [गाइड](https://kennardy.github.io/xmdial/hi/#guides) · [पॉज़ और ट्रैक बदलने की जाँच करें](https://kennardy.github.io/xmdial/hi/touch-controls/)
+*पैनल में उदाहरण के लिए डेटा दिखाया गया है। जेस्चर के इतिहास में पहले दो बार टैप करना और फिर आगे स्वाइप करना दिखता है।*
+
+<details>
+<summary>इक्वलाइज़र, सुनने का इतिहास, Multipoint के ऑडियो स्रोत और बंद होने का टाइमर देखें</summary>
+
+<p align="center">
+  <img src="site/assets/screens/hi-eq.webp" width="328" alt="XMDial · इक्वलाइज़र">
+  <img src="site/assets/screens/hi-stats.webp" width="328" alt="XMDial · बैटरी">
+</p>
+<p align="center">
+  <img src="site/assets/screens/hi-sources.webp" width="328" alt="XMDial · स्रोत">
+  <img src="site/assets/screens/hi-power.webp" width="328" alt="XMDial · पावर">
+</p>
+
+</details>
+
+अगर XMDial आपके काम आया है, तो आप इसे [GitHub](https://github.com/kennardy/xmdial) पर स्टार दे सकते हैं।
 
 ## इंस्टॉल करने से पहले क्या जाँचें
 
@@ -17,13 +52,6 @@
 XMDial को Sony के एक अलग कंट्रोल चैनल से जेस्चर की जानकारी मिलती है। जब लगे कि Mac को Bluetooth के ज़रिए प्लेयर की कमांड (AVRCP) नहीं मिल रही हैं, तो XMDial कमांड भेजने से पहले थोड़ी देर इंतज़ार करता है। इससे एक ही काम दो बार होने की संभावना घटती है। कॉल के दौरान कंट्रोल रुक जाते हैं। अगर आवाज़ बीच-बीच में कट रही है, तो उसकी वजह अलग से जाँचनी होगी।
 
 **जेस्चर** खोलें और दाएँ ईयरकप पर दो बार टैप करें। **macOS से** दिखने का मतलब है कि सिस्टम की कमांड मिली। **XMDial** का मतलब है कि ऐप ने कमांड भेजी। प्लेयर की स्थिति साफ़ न होने पर **कमांड नहीं भेजी गई** दिख सकता है।
-
-<p align="center">
-  <img src="docs/screenshots/hi-home.png" width="344" alt="ऑडियो सेटिंग्ज़ और हाल के जेस्चर की मिसाल">
-  <img src="docs/screenshots/hi-gestures.png" width="344" alt="जेस्चर · Sony WH-1000XM6">
-</p>
-
-*ऑडियो सेटिंग्ज़ और हाल के जेस्चर की मिसाल*
 
 ## इंस्टॉल करने के लिए Apple Silicon वाला Mac और macOS 14 या बाद का वर्शन चाहिए
 

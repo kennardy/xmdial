@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — управление Sony WH-1000XM6 на Mac">
+</picture>
+
+<div align="center">
+
+**[Скачать для Mac](https://kennardy.github.io/xmdial/ru/#install)** · [Сайт](https://kennardy.github.io/xmdial/ru/) · [Инструкции](https://kennardy.github.io/xmdial/ru/#guides) · [Сообщить об ошибке](https://github.com/kennardy/xmdial/issues) · [Лицензия](LICENSE)
+
+[English](README.md)&nbsp; [Deutsch](README.de.md)&nbsp; [Español](README.es.md)&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; [Português (Brasil)](README.pt-BR.md)&nbsp; [हिन्दी](README.hi.md)&nbsp; [日本語](README.ja.md)&nbsp; [한국어](README.ko.md)&nbsp; **Русский**&nbsp; [简体中文](README.zh-Hans.md)&nbsp; [繁體中文](README.zh-Hant.md)
+
+</div>
+
 # XMDial — управление Sony WH-1000XM6 на Mac
 
 **Настраивайте наушники без телефона.** XMDial — бесплатное приложение для строки меню macOS. Включайте шумоподавление, регулируйте прозрачность, настраивайте десятиполосный эквалайзер и переключайте источник звука при подключении по Multipoint.
 
-**Громкость меняется, а двойное касание не ставит музыку на паузу?** XMDial может передать пропущенную команду плееру, вернуть переключение треков и паузу при снятии наушников без переподключения Bluetooth.
+**Громкость меняется, а двойное касание не ставит музыку на паузу?** XMDial может передать пропущенную команду плееру, вернуть переключение треков и паузу при снятии наушников без переподключения Bluetooth. [Как проверить паузу и переключение треков](https://kennardy.github.io/xmdial/ru/touch-controls/)
 
-[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Русский** · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+<p align="center">
+  <img src="docs/screenshots/ru-home.png" width="328" alt="Настройки звука в строке меню Mac">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/ru-gestures.webp">
+    <img src="docs/screenshots/ru-gesture.gif" width="328" alt="XMDial проверяет двойное касание, передаёт команду воспроизведения или паузы, затем обрабатывает свайп к следующему треку.">
+  </picture>
+</p>
 
-**[Скачать для Mac](https://kennardy.github.io/xmdial/ru/#install)** · [Сайт](https://kennardy.github.io/xmdial/ru/) · [Инструкции](https://kennardy.github.io/xmdial/ru/#guides) · [Как проверить паузу и переключение треков](https://kennardy.github.io/xmdial/ru/touch-controls/) · [Сообщить об ошибке](https://github.com/kennardy/xmdial/issues) · [Лицензия](LICENSE)
+*Панели показаны с тестовыми данными. В истории жестов воспроизводятся двойное касание и свайп вперёд.*
+
+<details>
+<summary>Показать эквалайзер, историю прослушивания, источники Multipoint и таймер выключения</summary>
+
+<p align="center">
+  <img src="site/assets/screens/ru-eq.webp" width="328" alt="XMDial · Эквалайзер">
+  <img src="site/assets/screens/ru-stats.webp" width="328" alt="XMDial · Аккумулятор">
+</p>
+<p align="center">
+  <img src="site/assets/screens/ru-sources.webp" width="328" alt="XMDial · Источники">
+  <img src="site/assets/screens/ru-power.webp" width="328" alt="XMDial · Питание">
+</p>
+
+</details>
+
+Если XMDial вам пригодился, будем рады звезде на [GitHub](https://github.com/kennardy/xmdial).
 
 ## Что проверить до установки
 
@@ -18,12 +53,7 @@
 
 XMDial видит жест по отдельному каналу Sony. При признаках потери подписки на команды Bluetooth (AVRCP) приложение недолго ждёт ответа macOS, чтобы не продублировать действие. Звуковое соединение остаётся активным. Если прерывается сам звук, попробуйте [сравнить воспроизведение с XMDial и без него](docs/troubleshooting.md).
 
-<p align="center">
-  <img src="docs/screenshots/ru-home.png" width="344" alt="Управление звуком">
-  <img src="docs/screenshots/ru-gesture.gif" width="344" alt="Проверка двойного касания и отправка команды через XMDial">
-</p>
-
-На снимках показаны настоящие панели SwiftUI с тестовыми данными. Анимация воспроизводит пример событий. Алгоритм определяет сбой по косвенным признакам, поэтому часть пропусков возможна.
+Алгоритм определяет сбой по косвенным признакам, поэтому часть пропусков возможна.
 
 ## Что доступно
 
@@ -36,11 +66,6 @@ XMDial видит жест по отдельному каналу Sony. При �
 | Питание | От 1 до 1440 минут после снятия, штатные 15 минут Sony или ∞. |
 | Заряд | Прогноз, недельный график, сессии, время за сегодня и последние 7 и 30 дней. |
 | Настройки | Язык macOS или один из 12 вариантов вручную, автозапуск, диагностика и проверка обновлений вручную. |
-
-<p align="center">
-  <img src="docs/screenshots/ru-eq.png" width="344" alt="Эквалайзер в светлой теме">
-  <img src="docs/screenshots/ru-stats.png" width="344" alt="Статистика в тёмной теме">
-</p>
 
 ## Совместимость
 

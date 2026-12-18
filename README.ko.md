@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — Mac에서 Sony WH-1000XM6 설정하기">
+</picture>
+
+<div align="center">
+
+**[Mac용 다운로드](https://kennardy.github.io/xmdial/ko/#install)** · [웹사이트](https://kennardy.github.io/xmdial/ko/) · [사용 가이드](https://kennardy.github.io/xmdial/ko/#guides)
+
+[English](README.md)&nbsp; [Deutsch](README.de.md)&nbsp; [Español](README.es.md)&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; [Português (Brasil)](README.pt-BR.md)&nbsp; [हिन्दी](README.hi.md)&nbsp; [日本語](README.ja.md)&nbsp; **한국어**&nbsp; [Русский](README.ru.md)&nbsp; [简体中文](README.zh-Hans.md)&nbsp; [繁體中文](README.zh-Hant.md)
+
+</div>
+
 # XMDial — Mac에서 Sony WH-1000XM6 설정하기
 
 **휴대폰 없이 헤드폰을 설정하세요.** XMDial는 macOS 메뉴 막대에서 사용하는 무료 앱입니다. 노이즈 캔슬링을 켜거나 끄고, 주변 소리와 10밴드 이퀄라이저를 조절하고, 멀티포인트로 연결된 기기 중에서 재생할 기기를 선택할 수 있습니다.
 
-**음량은 조절되는데 오른쪽 이어컵을 두 번 탭해도 음악이 멈추지 않나요?** XMDial는 Mac에 전달되지 않은 재생, 일시 정지, 이전 곡 및 다음 곡 명령을 대신 보낼 수 있습니다. 헤드폰을 벗을 때 자동으로 일시 정지하는 기능도 지원합니다. Bluetooth를 다시 연결할 필요가 없습니다.
+**음량은 조절되는데 오른쪽 이어컵을 두 번 탭해도 음악이 멈추지 않나요?** XMDial는 Mac에 전달되지 않은 재생, 일시 정지, 이전 곡 및 다음 곡 명령을 대신 보낼 수 있습니다. 헤드폰을 벗을 때 자동으로 일시 정지하는 기능도 지원합니다. Bluetooth를 다시 연결할 필요가 없습니다. [일시 정지와 곡 넘기기 문제 해결하기](https://kennardy.github.io/xmdial/ko/touch-controls/)
 
-[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · **한국어** · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+<p align="center">
+  <img src="docs/screenshots/ko-home.png" width="328" alt="Mac 메뉴 막대의 사운드 설정">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/ko-gestures.webp">
+    <img src="docs/screenshots/ko-gesture.gif" width="328" alt="XMDial이 두 번 탭하는 동작을 확인해 재생 또는 일시 정지 명령을 보낸 뒤 앞으로 쓸어넘기면 다음 곡으로 넘어갑니다.">
+  </picture>
+</p>
 
-**[Mac용 다운로드](https://kennardy.github.io/xmdial/ko/#install)** · [웹사이트](https://kennardy.github.io/xmdial/ko/) · [사용 가이드](https://kennardy.github.io/xmdial/ko/#guides) · [일시 정지와 곡 넘기기 문제 해결하기](https://kennardy.github.io/xmdial/ko/touch-controls/)
+*화면에는 예시 데이터가 표시됩니다. 제스처 기록에서 두 번 탭한 뒤 앞으로 쓸어넘기는 과정을 볼 수 있습니다.*
+
+<details>
+<summary>이퀄라이저, 청취 기록, 멀티포인트 재생 기기와 전원 끄기 타이머 보기</summary>
+
+<p align="center">
+  <img src="site/assets/screens/ko-eq.webp" width="328" alt="XMDial · 이퀄라이저">
+  <img src="site/assets/screens/ko-stats.webp" width="328" alt="XMDial · 배터리">
+</p>
+<p align="center">
+  <img src="site/assets/screens/ko-sources.webp" width="328" alt="XMDial · 소스">
+  <img src="site/assets/screens/ko-power.webp" width="328" alt="XMDial · 전원">
+</p>
+
+</details>
+
+XMDial이 유용했다면 [GitHub](https://github.com/kennardy/xmdial)에서 별표를 눌러 주세요.
 
 ## 설치 전 확인 사항
 
@@ -17,13 +52,6 @@
 XMDial는 Sony의 별도 제어 채널로 제스처를 감지합니다. Mac에서 Bluetooth 재생 제어 프로필(AVRCP)의 알림이 끊긴 것으로 보이면 시스템 명령이 오는지 잠시 기다렸다가 필요한 명령을 보냅니다. 이렇게 하면 같은 명령이 두 번 실행될 가능성이 줄어듭니다. 통화 중에는 제어를 중단합니다. 소리 자체가 끊기는 현상은 따로 점검해야 합니다.
 
 **제스처** 화면을 열고 이어컵을 두 번 탭하세요. **macOS 사용** 표시는 시스템 명령이 감지됐다는 뜻입니다. **XMDial** 표시는 앱이 명령을 보냈다는 뜻입니다. 플레이어 상태를 확인하기 어려우면 **명령을 보내지 않음** 표시가 나타날 수 있습니다.
-
-<p align="center">
-  <img src="docs/screenshots/ko-home.png" width="344" alt="예시 데이터로 본 사운드 설정과 최근 제스처 기록">
-  <img src="docs/screenshots/ko-gestures.png" width="344" alt="제스처 · Sony WH-1000XM6">
-</p>
-
-*예시 데이터로 본 사운드 설정과 최근 제스처 기록*
 
 ## 설치 방법 · Apple Silicon Mac, macOS 14 이상
 

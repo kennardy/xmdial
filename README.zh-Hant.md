@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — 在 Mac 上設定 Sony WH-1000XM6">
+</picture>
+
+<div align="center">
+
+**[下載 Mac 版](https://kennardy.github.io/xmdial/zh-Hant/#install)** · [專案網站](https://kennardy.github.io/xmdial/zh-Hant/) · [使用指南](https://kennardy.github.io/xmdial/zh-Hant/#guides)
+
+[English](README.md)&nbsp; [Deutsch](README.de.md)&nbsp; [Español](README.es.md)&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; [Português (Brasil)](README.pt-BR.md)&nbsp; [हिन्दी](README.hi.md)&nbsp; [日本語](README.ja.md)&nbsp; [한국어](README.ko.md)&nbsp; [Русский](README.ru.md)&nbsp; [简体中文](README.zh-Hans.md)&nbsp; **繁體中文**
+
+</div>
+
 # XMDial — 在 Mac 上設定 Sony WH-1000XM6
 
 **不必拿出手機，就能調整耳機設定。** XMDial 是一款免費的 macOS 選單列 App。你可以切換降噪模式、調整環境音、設定十段等化器，還能在多點連線時切換音源。
 
-**音量調得動，輕觸右耳罩兩下卻無法暫停音樂嗎？** XMDial 可以補送 Mac 漏接的播放、暫停、上一首和下一首指令。取下耳機時，也能協助自動暫停播放。過程中不必重新連接藍牙。
+**音量調得動，輕觸右耳罩兩下卻無法暫停音樂嗎？** XMDial 可以補送 Mac 漏接的播放、暫停、上一首和下一首指令。取下耳機時，也能協助自動暫停播放。過程中不必重新連接藍牙。 [檢查暫停與切換曲目的問題](https://kennardy.github.io/xmdial/zh-Hant/touch-controls/)
 
-[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · **繁體中文**
+<p align="center">
+  <img src="docs/screenshots/zh-Hant-home.png" width="328" alt="Mac 選單列中的聲音設定">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/zh-Hant-gestures.webp">
+    <img src="docs/screenshots/zh-Hant-gesture.gif" width="328" alt="XMDial 偵測到輕點兩下後送出播放或暫停指令，接著辨識向前滑動的手勢並切換到下一首。">
+  </picture>
+</p>
 
-**[下載 Mac 版](https://kennardy.github.io/xmdial/zh-Hant/#install)** · [專案網站](https://kennardy.github.io/xmdial/zh-Hant/) · [使用指南](https://kennardy.github.io/xmdial/zh-Hant/#guides) · [檢查暫停與切換曲目的問題](https://kennardy.github.io/xmdial/zh-Hant/touch-controls/)
+*畫面使用範例資料。手勢紀錄示範了先輕點兩下再向前滑動的過程。*
+
+<details>
+<summary>查看等化器、聆聽紀錄、多點連線音源與自動關機計時器</summary>
+
+<p align="center">
+  <img src="site/assets/screens/zh-Hant-eq.webp" width="328" alt="XMDial · 等化器">
+  <img src="site/assets/screens/zh-Hant-stats.webp" width="328" alt="XMDial · 電池">
+</p>
+<p align="center">
+  <img src="site/assets/screens/zh-Hant-sources.webp" width="328" alt="XMDial · 音訊來源">
+  <img src="site/assets/screens/zh-Hant-power.webp" width="328" alt="XMDial · 電源">
+</p>
+
+</details>
+
+如果 XMDial 對你有幫助，歡迎在 [GitHub](https://github.com/kennardy/xmdial) 上為這個專案按個星號。
 
 ## 安裝前先檢查這三項
 
@@ -17,13 +52,6 @@
 XMDial 透過 Sony 獨立的控制通道接收手勢。當 Mac 疑似收不到藍牙影音遙控協定（AVRCP）的通知時，XMDial 會稍候片刻，確認系統是否已送出指令，再決定要不要補送，降低重複操作的機會。通話時會暫停控制。若是聲音斷斷續續，則需要另外排查。
 
 打開「**手勢**」，輕點右耳罩兩下。「**透過 macOS**」代表已偵測到系統指令。「**XMDial**」代表 App 已補送指令。無法確認播放器狀態時，可能會顯示「**未傳送指令**」。
-
-<p align="center">
-  <img src="docs/screenshots/zh-Hant-home.png" width="344" alt="音效設定與最近的手勢紀錄，畫面使用範例資料">
-  <img src="docs/screenshots/zh-Hant-gestures.png" width="344" alt="手勢 · Sony WH-1000XM6">
-</p>
-
-*音效設定與最近的手勢紀錄，畫面使用範例資料*
 
 ## 安裝方式（配備 Apple 晶片的 Mac，macOS 14 或以上版本）
 

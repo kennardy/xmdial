@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — Sony WH-1000XM6 controls for Mac">
+</picture>
+
+<div align="center">
+
+**[Download for Mac](https://kennardy.github.io/xmdial/#install)** · [Website](https://kennardy.github.io/xmdial/) · [Guides](https://kennardy.github.io/xmdial/#guides) · [Report a problem](https://github.com/kennardy/xmdial/issues) · [License](LICENSE)
+
+**English**&nbsp; [Deutsch](README.de.md)&nbsp; [Español](README.es.md)&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; [Português (Brasil)](README.pt-BR.md)&nbsp; [हिन्दी](README.hi.md)&nbsp; [日本語](README.ja.md)&nbsp; [한국어](README.ko.md)&nbsp; [Русский](README.ru.md)&nbsp; [简体中文](README.zh-Hans.md)&nbsp; [繁體中文](README.zh-Hant.md)
+
+</div>
+
 # XMDial — Sony WH-1000XM6 controls for Mac
 
 **Adjust your headphones without reaching for your phone.** XMDial is a free macOS menu bar app. Switch noise cancelling on or off, adjust ambient sound, tune the 10-band equalizer and choose which Multipoint device plays audio.
 
-**Volume works, but double-tapping the right earcup won’t pause your music?** XMDial can recover missed play/pause commands, track skips and auto-pause on removal without reconnecting Bluetooth.
+**Volume works, but double-tapping the right earcup won’t pause your music?** XMDial can recover missed play/pause commands, track skips and auto-pause on removal without reconnecting Bluetooth. [Troubleshoot play, pause and track skipping](https://kennardy.github.io/xmdial/touch-controls/)
 
-**English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+<p align="center">
+  <img src="docs/screenshots/en-home.png" width="328" alt="Sound controls in the Mac menu bar">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/en-gestures.webp">
+    <img src="docs/screenshots/en-gesture.gif" width="328" alt="XMDial checks a double tap, sends play or pause, then handles a swipe to the next track.">
+  </picture>
+</p>
 
-**[Download for Mac](https://kennardy.github.io/xmdial/#install)** · [Website](https://kennardy.github.io/xmdial/) · [Guides](https://kennardy.github.io/xmdial/#guides) · [Troubleshoot play, pause and track skipping](https://kennardy.github.io/xmdial/touch-controls/) · [Report a problem](https://github.com/kennardy/xmdial/issues) · [License](LICENSE)
+*The panels show sample data. The gesture history replays a double tap and a forward swipe.*
+
+<details>
+<summary>View the equalizer, listening history, Multipoint sources and power timer</summary>
+
+<p align="center">
+  <img src="site/assets/screens/en-eq.webp" width="328" alt="XMDial · Equalizer">
+  <img src="site/assets/screens/en-stats.webp" width="328" alt="XMDial · Battery">
+</p>
+<p align="center">
+  <img src="site/assets/screens/en-sources.webp" width="328" alt="XMDial · Sources">
+  <img src="site/assets/screens/en-power.webp" width="328" alt="XMDial · Power">
+</p>
+
+</details>
+
+If XMDial helps you, consider giving it a star on [GitHub](https://github.com/kennardy/xmdial).
 
 ## Before you install
 
@@ -18,12 +53,7 @@ If the earcup beeps but playback continues, open **Gestures** in XMDial and try 
 
 XMDial listens on Sony’s separate control channel. When the Mac appears to have lost its Bluetooth media control subscription (AVRCP), XMDial briefly waits for a native command to avoid sending it twice. It leaves the audio connection in place. Audio dropouts are a separate issue.
 
-<p align="center">
-  <img src="docs/screenshots/en-home.png" width="344" alt="Sound controls in the menu bar">
-  <img src="docs/screenshots/en-gesture.gif" width="344" alt="A double tap is checked and passed to the player, followed by a swipe">
-</p>
-
-The animation shows the **Gestures** panel with replayed events. Screenshots use the actual SwiftUI views with sample data. The check is a heuristic. It cannot catch every Bluetooth or player failure.
+XMDial uses a heuristic to detect missing commands. It cannot catch every Bluetooth or player failure.
 
 ## Controls
 
@@ -36,11 +66,6 @@ The animation shows the **Gestures** panel with replayed events. Screenshots use
 | Power | Set 1–1440 minutes after removal, restore Sony’s 15 minutes or use ∞ to disable automatic shutoff on the headphones. |
 | Battery | See estimated play time, a weekly chart, sessions and totals for today, 7 and 30 days. |
 | Settings | Follow macOS or pick one of 12 language options. Manage login, preview diagnostics and manually check GitHub Releases. |
-
-<p align="center">
-  <img src="docs/screenshots/en-eq.png" width="344" alt="Ten-band EQ and custom slots in light mode">
-  <img src="docs/screenshots/en-stats.png" width="344" alt="Play time estimate and local history in dark mode">
-</p>
 
 ## Compatibility
 

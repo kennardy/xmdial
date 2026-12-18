@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — MacでSony WH-1000XM6を設定する">
+</picture>
+
+<div align="center">
+
+**[Mac 版をダウンロード](https://kennardy.github.io/xmdial/ja/#install)** · [公式サイト](https://kennardy.github.io/xmdial/ja/) · [使い方ガイド](https://kennardy.github.io/xmdial/ja/#guides)
+
+[English](README.md)&nbsp; [Deutsch](README.de.md)&nbsp; [Español](README.es.md)&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; [Português (Brasil)](README.pt-BR.md)&nbsp; [हिन्दी](README.hi.md)&nbsp; **日本語**&nbsp; [한국어](README.ko.md)&nbsp; [Русский](README.ru.md)&nbsp; [简体中文](README.zh-Hans.md)&nbsp; [繁體中文](README.zh-Hant.md)
+
+</div>
+
 # XMDial — MacでSony WH-1000XM6を設定する
 
 **スマートフォンを取り出さずにヘッドホンを設定できます。** XMDialはmacOSのメニューバーから使える無料アプリです。ノイズキャンセリングの切り替え、外音取り込みの調整、10バンドイコライザーの設定、マルチポイント接続時の再生元の切り替えに対応しています。
 
-**音量は変えられるのに、右側をダブルタップしても音楽が止まらない。** XMDialはMacに届かなかった再生・一時停止や曲送り・曲戻しの操作を補うことができます。ヘッドホンを外したときの自動一時停止にも対応しています。Bluetoothをつなぎ直す必要はありません。
+**音量は変えられるのに、右側をダブルタップしても音楽が止まらない。** XMDialはMacに届かなかった再生・一時停止や曲送り・曲戻しの操作を補うことができます。ヘッドホンを外したときの自動一時停止にも対応しています。Bluetoothをつなぎ直す必要はありません。 [一時停止と曲送りの動作を確認する](https://kennardy.github.io/xmdial/ja/touch-controls/)
 
-[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · **日本語** · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+<p align="center">
+  <img src="docs/screenshots/ja-home.png" width="328" alt="Macのメニューバーから音質を調整する画面">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/ja-gestures.webp">
+    <img src="docs/screenshots/ja-gesture.gif" width="328" alt="XMDialがダブルタップを確認して再生・一時停止のコマンドを送り、続いてスワイプで次の曲に進む様子。">
+  </picture>
+</p>
 
-**[Mac 版をダウンロード](https://kennardy.github.io/xmdial/ja/#install)** · [公式サイト](https://kennardy.github.io/xmdial/ja/) · [使い方ガイド](https://kennardy.github.io/xmdial/ja/#guides) · [一時停止と曲送りの動作を確認する](https://kennardy.github.io/xmdial/ja/touch-controls/)
+*画面にはサンプルデータを使用しています。ジェスチャー履歴では、ダブルタップに続いて前方にスワイプする例を再現しています。*
+
+<details>
+<summary>イコライザー、再生履歴、マルチポイントの再生元、電源オフタイマーを見る</summary>
+
+<p align="center">
+  <img src="site/assets/screens/ja-eq.webp" width="328" alt="XMDial · イコライザー">
+  <img src="site/assets/screens/ja-stats.webp" width="328" alt="XMDial · バッテリー">
+</p>
+<p align="center">
+  <img src="site/assets/screens/ja-sources.webp" width="328" alt="XMDial · 再生元">
+  <img src="site/assets/screens/ja-power.webp" width="328" alt="XMDial · 電源">
+</p>
+
+</details>
+
+XMDialがお役に立ちましたら、[GitHub](https://github.com/kennardy/xmdial)でスターを付けていただけるとうれしいです。
 
 ## インストール前に確認すること
 
@@ -17,13 +52,6 @@
 XMDial はソニー独自の制御用チャンネルでジェスチャーを検出します。Mac が Bluetooth の再生制御（AVRCP）の通知を受け取れなくなったと判断すると、操作の重複を避けるために少し待ってから必要なコマンドを送ります。通話中は操作を休止します。音が途切れる場合は別途原因の切り分けが必要です。
 
 「**ジェスチャー**」を開き、右側をダブルタップします。「**macOS経由**」はシステムのコマンドを検出したことを、「**XMDial**」はアプリがコマンドを送ったことを示します。再生状態を判断できない場合などは「**コマンド送信なし**」と表示されます。
-
-<p align="center">
-  <img src="docs/screenshots/ja-home.png" width="344" alt="サンプルデータで表示した音質設定とジェスチャー履歴">
-  <img src="docs/screenshots/ja-gestures.png" width="344" alt="ジェスチャー · Sony WH-1000XM6">
-</p>
-
-*サンプルデータで表示した音質設定とジェスチャー履歴*
 
 ## インストール方法（Apple シリコン搭載 Mac、macOS 14 以降）
 

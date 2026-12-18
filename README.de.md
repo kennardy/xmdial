@@ -1,12 +1,47 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/banner-dark.webp">
+  <img src="docs/screenshots/banner-light.webp" width="100%" alt="XMDial — Sony WH-1000XM6 am Mac steuern">
+</picture>
+
+<div align="center">
+
+**[Für Mac laden](https://kennardy.github.io/xmdial/de/#install)** · [Website](https://kennardy.github.io/xmdial/de/) · [Anleitungen](https://kennardy.github.io/xmdial/de/#guides)
+
+[English](README.md)&nbsp; **Deutsch**&nbsp; [Español](README.es.md)&nbsp; [Français](README.fr.md)&nbsp; [Italiano](README.it.md)&nbsp; [Português (Brasil)](README.pt-BR.md)&nbsp; [हिन्दी](README.hi.md)&nbsp; [日本語](README.ja.md)&nbsp; [한국어](README.ko.md)&nbsp; [Русский](README.ru.md)&nbsp; [简体中文](README.zh-Hans.md)&nbsp; [繁體中文](README.zh-Hant.md)
+
+</div>
+
 # XMDial — Sony WH-1000XM6 am Mac steuern
 
 **Stell deine Kopfhörer ohne Smartphone ein.** XMDial ist eine kostenlose App für die macOS-Menüleiste. Schalte die Geräuschunterdrückung ein, passe den Umgebungsklang an, stelle den 10-Band-Equalizer ein und wechsle bei Multipoint die Audioquelle.
 
-**Die Lautstärke lässt sich ändern, aber zweimaliges Tippen auf die rechte Ohrmuschel pausiert die Musik nicht mehr?** XMDial kann ausgebliebene Befehle für Wiedergabe, Pause und Titelwechsel nachholen. Das gilt auch für die automatische Pause beim Absetzen. Die Bluetooth-Verbindung bleibt bestehen.
+**Die Lautstärke lässt sich ändern, aber zweimaliges Tippen auf die rechte Ohrmuschel pausiert die Musik nicht mehr?** XMDial kann ausgebliebene Befehle für Wiedergabe, Pause und Titelwechsel nachholen. Das gilt auch für die automatische Pause beim Absetzen. Die Bluetooth-Verbindung bleibt bestehen. [Wiedergabe, Pause und Titelwechsel prüfen](https://kennardy.github.io/xmdial/de/touch-controls/)
 
-[English](README.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+<p align="center">
+  <img src="docs/screenshots/de-home.png" width="328" alt="Klangeinstellungen in der Mac-Menüleiste">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/screens/de-gestures.webp">
+    <img src="docs/screenshots/de-gesture.gif" width="328" alt="XMDial prüft das Doppeltippen, sendet den Befehl für Wiedergabe oder Pause und verarbeitet anschließend die Wischgeste zum nächsten Titel.">
+  </picture>
+</p>
 
-**[Für Mac laden](https://kennardy.github.io/xmdial/de/#install)** · [Website](https://kennardy.github.io/xmdial/de/) · [Anleitungen](https://kennardy.github.io/xmdial/de/#guides) · [Wiedergabe, Pause und Titelwechsel prüfen](https://kennardy.github.io/xmdial/de/touch-controls/)
+*Die Ansichten zeigen Beispieldaten. Im Gestenverlauf siehst du ein Doppeltippen und eine Wischgeste nach vorn.*
+
+<details>
+<summary>Equalizer, Hörverlauf, Multipoint-Quellen und Abschalttimer anzeigen</summary>
+
+<p align="center">
+  <img src="site/assets/screens/de-eq.webp" width="328" alt="XMDial · Equalizer">
+  <img src="site/assets/screens/de-stats.webp" width="328" alt="XMDial · Akku">
+</p>
+<p align="center">
+  <img src="site/assets/screens/de-sources.webp" width="328" alt="XMDial · Quellen">
+  <img src="site/assets/screens/de-power.webp" width="328" alt="XMDial · Energie">
+</p>
+
+</details>
+
+Wenn dir XMDial hilft, freuen wir uns über einen Stern auf [GitHub](https://github.com/kennardy/xmdial).
 
 ## Was du vor der Installation prüfen kannst
 
@@ -17,13 +52,6 @@
 XMDial erkennt Gesten über einen separaten Sony-Kanal. Gibt es Hinweise darauf, dass der Mac keine AVRCP-Befehle mehr empfängt, wartet XMDial kurz auf den Systembefehl, um eine doppelte Eingabe zu vermeiden. Während eines Anrufs setzt die Steuerung aus. Tonaussetzer haben andere mögliche Ursachen.
 
 Öffne **Gesten** und tippe zweimal. **Über macOS** zeigt einen vom System erkannten Befehl an. Bei **XMDial** hat die App ihn gesendet. **Kein Befehl gesendet** kann bedeuten, dass der Zustand des Players unklar war.
-
-<p align="center">
-  <img src="docs/screenshots/de-home.png" width="344" alt="Klang und Gesten in der Menüleiste mit Beispieldaten">
-  <img src="docs/screenshots/de-gestures.png" width="344" alt="Gesten · Sony WH-1000XM6">
-</p>
-
-*Klang und Gesten in der Menüleiste mit Beispieldaten*
 
 ## Installation auf einem Mac mit Apple Silicon und macOS 14 oder neuer
 
