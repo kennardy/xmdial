@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · **हिन्दी** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Mac के लिए डाउनलोड करें](https://kennardy.github.io/xmdial/hi/#install)** · [वेबसाइट](https://kennardy.github.io/xmdial/hi/) · [पॉज़ और ट्रैक बदलने की जाँच करें](https://kennardy.github.io/xmdial/hi/touch-controls/)
+**[Mac के लिए डाउनलोड करें](https://kennardy.github.io/xmdial/hi/#install)** · [वेबसाइट](https://kennardy.github.io/xmdial/hi/) · [गाइड](https://kennardy.github.io/xmdial/hi/#guides) · [पॉज़ और ट्रैक बदलने की जाँच करें](https://kennardy.github.io/xmdial/hi/touch-controls/)
 
 ## इंस्टॉल करने से पहले क्या जाँचें
 
@@ -41,6 +41,14 @@ XMDial को Sony के एक अलग कंट्रोल चैनल �
 - नॉइज़ कैंसलेशन या आसपास की आवाज़ चुनें और बातचीत पर फ़ोकस करें। स्टैंडर्ड, BGM और सिनेमा मोड बदलें। Speak-to-Chat, DSEE Extreme और Multipoint का ऑडियो स्रोत भी सेट कर सकते हैं।
 - बास और इक्वलाइज़र के दस बैंड बदलें। सेव करने पर हेडफ़ोन में चुनी हुई कस्टम प्रोफ़ाइल की पुरानी सेटिंग्ज़ बदल जाएँगी।
 - उतारने के 1 से 1440 मिनट बाद हेडफ़ोन बंद करने का समय चुनें। अपना टाइमर चलाने के लिए Mac को स्लीप मोड में न जाने दें और XMDial कनेक्ट रखें। Sony का 15 मिनट का टाइमर Mac के बिना भी चलता है। ∞ से हेडफ़ोन का अपने आप बंद होना रुक जाता है। Mac हटाने पर भी यह सेटिंग बनी रहती है।
+
+## गाइड
+
+- [Mac पर Sony Sound Connect के विकल्प](https://kennardy.github.io/xmdial/hi/sony-sound-connect-mac/)
+- [इक्वलाइज़र और बास सेट करें](https://kennardy.github.io/xmdial/hi/equalizer/)
+- [नॉइज़ कैंसलिंग और आसपास की आवाज़](https://kennardy.github.io/xmdial/hi/noise-cancelling/)
+- [अपने आप बंद होने का समय बदलें](https://kennardy.github.io/xmdial/hi/auto-power-off/)
+- [Multipoint से Mac और iPhone के बीच स्विच करें](https://kennardy.github.io/xmdial/hi/multipoint/)
 
 <a name="privacy"></a>
 

@@ -13,6 +13,8 @@ from xml.etree import ElementTree
 PROJECT = Path(__file__).resolve().parents[1]
 BASE = "https://kennardy.github.io/xmdial/"
 GITHUB = "https://github.com/kennardy/xmdial"
+ARTICLES = ("touch-controls", "sony-sound-connect-mac", "equalizer", "noise-cancelling",
+            "auto-power-off", "multipoint")
 
 
 def require(condition, message):
@@ -94,7 +96,8 @@ def check_readmes(paths, version, package):
         text = (PROJECT / name).read_text(encoding="utf-8")
         links = set(re.findall(r"\]\(([^)\s]+)\)", text))
         home = BASE + paths[code]
-        required = (expected - {name}) | {home, home + "#install", home + "touch-controls/"}
+        required = (expected - {name}) | {home, home + "#install", home + "#guides"}
+        required.update(home + section + "/" for section in ARTICLES)
         require(required <= links, f"{name}: отсутствуют ссылки {sorted(required - links)}")
         require(text.count('<a name="privacy"></a>') == 1, f"{name}: проверьте якорь раздела #privacy")
         require(f"`{package}`" in text and f"shasum -a 256 -c {package}.sha256" in text
@@ -120,13 +123,14 @@ def check(root, published=False):
     readmes = check_readmes(paths, version, package)
     groups = {}
     files = {}
-    for suffix in ("", "touch-controls/"):
+    for suffix in ("", *(section + "/" for section in ARTICLES)):
         urls = {lang: BASE + path + suffix for lang, path in paths.items()}
         expected = {**urls, "x-default": urls["en"]}
         targets = {lang: root / path / suffix / "index.html" for lang, path in paths.items()}
         for lang, url in urls.items():
             groups[url] = expected
             files[targets[lang]] = (lang, url, set(targets.values()))
+    require(set(root.rglob("*.html")) == set(files), "Состав страниц не совпадает со списком разделов")
     entries = ElementTree.parse(root / "sitemap.xml").findall("{*}url")
     locations = [item.findtext("{*}loc") for item in entries]
     require(sorted(locations) == sorted(groups), "Карта сайта не совпадает с локализациями")
@@ -142,6 +146,7 @@ def check(root, published=False):
         expected = groups[url]
         require(page.one("html").get("lang") == lang, f"{file}: неверный lang")
         page.one("h1")
+        page.one("section", id="guides")
         page.one("a", href=f"{GITHUB}/blob/main/{readmes[lang]}")
         license_link = page.one("a", rel="license", hreflang="en")
         require((file.parent / license_link["href"]).resolve() == notices / "license.txt",
@@ -169,7 +174,7 @@ def check(root, published=False):
                 f"{file}: отсутствует изображение для ссылки {image}")
         page.one("script", type="application/ld+json")
         schema = json.loads(page.schema)
-        kind = "TechArticle" if url.endswith("/touch-controls/") else "SoftwareApplication"
+        kind = "SoftwareApplication" if url == BASE + paths[lang] else "TechArticle"
         require(schema.get("@type") == kind and schema.get("url") == url and schema.get("description") == desc,
                 f"{file}: JSON-LD не совпадает со страницей")
         if kind == "SoftwareApplication":
@@ -185,6 +190,17 @@ def check(root, published=False):
                     require("download" in page.one("a", href=href), f"{file}: нет загрузки {href}")
                 require(f"shasum -a 256 -c {package}.sha256" in file.read_text(encoding="utf-8"),
                         f"{file}: устаревшая команда проверки SHA-256")
+        else:
+            require(schema.get("inLanguage") == lang and schema.get("headline"), f"{file}: неверный язык или заголовок")
+            screen = page.one("link", rel="preload", **{"as": "image"})["href"]
+            target = (file.parent / screen).resolve()
+            require(target.name.startswith(lang + "-") and
+                    schema.get("image") == BASE + target.relative_to(root).as_posix(),
+                    f"{file}: снимок не соответствует языку или разметке статьи")
+            page.one("img", src=screen)
+            if not url.endswith("/touch-controls/"):
+                page.one("ol", **{"class": "walkthrough"})
+                require(len(page.find("li")) >= 3, f"{file}: недостаточно шагов")
         related = {path for path, (code, _, _) in files.items() if code == lang}
         page.validate_links(root, translations | related, pages)
     print(f"Проверено страниц: {len(files)}, README: {len(readmes)}. Языки, ссылки, Open Graph и sitemap.xml согласованы.")

@@ -1,0 +1,69 @@
+{
+  "guides": "Guides",
+  "instructions": "Step by step",
+  "sony-sound-connect-mac": {
+    "link": "Sony Sound Connect alternatives for Mac",
+    "title": "Sony Sound Connect alternatives for WH-1000XM6 on Mac | XMDial",
+    "heading": "How can I control my Sony headphones on a Mac?",
+    "intro": "For the WH-1000XM6, use macOS to route audio, XMDial to change settings from the menu bar and Sony | Sound Connect on your phone for firmware updates.",
+    "steps": [
+      "Pair the headphones in System Settings → Bluetooth. In Sound → Output, select WH-1000XM6. Play a track to check the connection.",
+      "For a change you only make occasionally, set the EQ in Sound Connect on your phone. Switch back to the Mac and listen to the same passage.",
+      "To make changes while you work, open XMDial, allow Bluetooth access and click the headphones icon. Try {Ambient} or open {Equalizer} and select a preset."
+    ],
+    "question": "Can I leave my phone behind?",
+    "answer": "For everyday adjustments, yes. XMDial is an independent app for Apple Silicon Macs running macOS 14 or later. Keep Sony’s app for firmware updates and initial Multipoint setup. XMDial does not install firmware."
+  },
+  "equalizer": {
+    "link": "Adjust the ten-band equalizer",
+    "title": "Sony WH-1000XM6 equalizer and bass settings on Mac | XMDial",
+    "heading": "How to tune your XM6 equalizer on Mac",
+    "intro": "Start with a familiar track. XMDial lets you compare presets, adjust ten bands from 31 Hz to 16 kHz and save the result on your WH-1000XM6.",
+    "steps": [
+      "Open {Equalizer} in XMDial. Note the current preset. Compare {Off} with Clear at the same volume.",
+      "Choose {Customize}. For a small lift in the low end, move {Bass} up one step. It adjusts 31, 63 and 125 Hz together. Use the graph to change a single band.",
+      "Under {Save to}, choose a slot you can overwrite, such as Custom 2. Click {Apply} and replay the passage. The previous curve in that slot is replaced."
+    ],
+    "question": "How do I undo an edit?",
+    "answer": "Before applying, choose {Cancel} to discard your edits. {Reset} makes the draft flat. After saving, switch to another preset or re-enter your previous values. Take a screenshot first if you want to keep them."
+  },
+  "noise-cancelling": {
+    "link": "Noise cancelling and ambient sound",
+    "title": "Sony WH-1000XM6 noise cancelling on Mac | XMDial",
+    "heading": "How to switch noise cancelling on or off",
+    "intro": "The WH-1000XM6 automatically adjusts noise cancellation to the fit and surroundings. You can change modes on your Mac and choose how much outside sound comes through.",
+    "steps": [
+      "Put on the headphones and open XMDial from the menu bar. Choose {ANC} on the main panel for noise cancellation.",
+      "To hear announcements, select {Ambient}. Start at 10 on the 1–20 scale, then adjust it. Enable {Focus on Voice} to make speech easier to hear.",
+      "Select {Off} to disable both modes. Compare it with {ANC} in the same room without changing the music volume."
+    ],
+    "question": "Why is there no ANC strength slider?",
+    "answer": "The slider controls ambient sound only. If the mode buttons are disabled, check that the headphones detect you are wearing them. If cancellation varies, reseat the ear pads and check the seal around your glasses."
+  },
+  "auto-power-off": {
+    "link": "Change the auto power-off timer",
+    "title": "Sony WH-1000XM6 auto power off on Mac | XMDial",
+    "heading": "How to keep your XM6 on for longer",
+    "intro": "Sony’s default timer switches the headphones off after 15 minutes off your head. In XMDial you can set a different delay or disable automatic shutoff.",
+    "steps": [
+      "With the XM6 connected, open {Power}. Enter a whole number from 1 to 1440 minutes, for example 45, then choose {Apply}.",
+      "Take the headphones off to start the countdown. Put them back on to cancel it. For a custom delay, keep the Mac awake and XMDial connected.",
+      "For no time limit, click ∞. This setting stays on the headphones even without the Mac. Click ∞ again or choose {Restore Sony’s 15 minutes} to restore the default."
+    ],
+    "question": "What if the Mac goes to sleep?",
+    "answer": "Only Sony’s 15-minute setting and ∞ work independently of XMDial. For longer delays the app temporarily disables Sony’s timer. After an unexpected disconnect, reconnect and check {Power} before putting the headphones away."
+  },
+  "multipoint": {
+    "link": "Switch between Mac and iPhone",
+    "title": "Sony WH-1000XM6 Multipoint on Mac and iPhone | XMDial",
+    "heading": "How to switch from iPhone to Mac with Multipoint",
+    "intro": "Multipoint keeps both devices connected to your XM6. Use XMDial to choose which one supplies the audio without pairing again.",
+    "steps": [
+      "On the iPhone, open Sony | Sound Connect and enable simultaneous connection to two devices. Connect the WH-1000XM6 to the Mac in Bluetooth settings as well.",
+      "Open {Sources} in XMDial. Look for the speaker icon next to the current source. If only one device appears, check both Bluetooth connections and click the refresh arrow.",
+      "Pause the iPhone. Click {Play here} next to your Mac and start playback on the Mac if necessary. To switch back, choose the iPhone instead."
+    ],
+    "question": "Why is the Mac connected but silent?",
+    "answer": "The source selection does not start a paused player. Choose WH-1000XM6 under Sound → Output in macOS and press play. Check that the speaker icon in {Sources} has moved to the Mac."
+  }
+}

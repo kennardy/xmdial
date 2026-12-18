@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · **日本語** · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Mac 版をダウンロード](https://kennardy.github.io/xmdial/ja/#install)** · [公式サイト](https://kennardy.github.io/xmdial/ja/) · [一時停止と曲送りの動作を確認する](https://kennardy.github.io/xmdial/ja/touch-controls/)
+**[Mac 版をダウンロード](https://kennardy.github.io/xmdial/ja/#install)** · [公式サイト](https://kennardy.github.io/xmdial/ja/) · [使い方ガイド](https://kennardy.github.io/xmdial/ja/#guides) · [一時停止と曲送りの動作を確認する](https://kennardy.github.io/xmdial/ja/touch-controls/)
 
 ## インストール前に確認すること
 
@@ -41,6 +41,14 @@ XMDial はソニー独自の制御用チャンネルでジェスチャーを検�
 - ノイズキャンセリングと外音取り込みの切り替え、声の聞き取りやすさの調整、標準・BGM・シネマの選択ができます。Speak-to-Chat、DSEE Extreme、マルチポイントの再生元も変更できます。
 - 低音とイコライザーの 10 バンドを調整できます。保存するとヘッドホン側で選んだカスタム設定が上書きされます。
 - 外してから電源が切れるまでの時間を 1～1440 分に設定できます。独自のタイマーを使う間は Mac をスリープさせず、XMDial の接続を維持してください。ソニー標準の 15 分は単独で機能します。∞ を選ぶと Mac との接続を切った後も自動電源オフは無効のままです。
+
+## 使い方ガイド
+
+- [Macで使えるSony | Sound Connectの代替アプリ](https://kennardy.github.io/xmdial/ja/sony-sound-connect-mac/)
+- [10バンドイコライザーを調整する](https://kennardy.github.io/xmdial/ja/equalizer/)
+- [ノイズキャンセリングと外音取り込み](https://kennardy.github.io/xmdial/ja/noise-cancelling/)
+- [自動電源オフの時間を変更する](https://kennardy.github.io/xmdial/ja/auto-power-off/)
+- [MacとiPhoneを切り替える](https://kennardy.github.io/xmdial/ja/multipoint/)
 
 <a name="privacy"></a>
 

@@ -1,0 +1,69 @@
+{
+  "guides": "使用指南",
+  "instructions": "操作步驟",
+  "sony-sound-connect-mac": {
+    "link": "Mac 上的 Sony | Sound Connect 替代方案",
+    "title": "在 Mac 上設定 WH-1000XM6：Sony | Sound Connect 替代方案 | XMDial",
+    "heading": "如何在 Mac 上控制 Sony 耳機？",
+    "intro": "使用 WH-1000XM6 時，可以在 macOS 選擇音訊輸出裝置，再從選單列開啟 XMDial 調整日常設定。需要更新韌體時，請使用手機上的 Sony | Sound Connect。",
+    "steps": [
+      "在「系統設定」→「藍牙」中配對耳機。前往「聲音」→「輸出」，選擇 WH-1000XM6，播放一首歌確認連線正常。",
+      "如果只是偶爾調音，可以用手機上的 Sound Connect 設定等化器。接著切回 Mac，再聽一次同一段音樂。",
+      "想在工作時隨手調整設定，可以開啟 XMDial，允許取用藍牙，再按一下耳機圖示。試試{Ambient}模式，或開啟{Equalizer}選擇預設值。"
+    ],
+    "question": "沒帶手機也能用嗎？",
+    "answer": "平常只要用 Mac 就能調整設定。XMDial 是獨立開發的應用程式，適用於搭載 Apple 晶片且執行 macOS 14 或以上版本的 Mac。初次設定多點連線及更新韌體仍需使用 Sony 的應用程式。XMDial 無法安裝韌體。"
+  },
+  "equalizer": {
+    "link": "調整十段等化器",
+    "title": "在 Mac 上調整 Sony WH-1000XM6 的等化器與低音 | XMDial",
+    "heading": "如何在 Mac 上調整 XM6 的等化器？",
+    "intro": "先播放一首熟悉的歌。透過 XMDial，你可以比較不同的預設值，調整 31 Hz 到 16 kHz 之間的十個頻段，再將結果儲存到 WH-1000XM6。",
+    "steps": [
+      "在 XMDial 開啟{Equalizer}，記下目前的預設值。保持音量不變，比較{Off}與 Clear 的效果。",
+      "點選{Customize}。若想稍微加強低音，將{Bass}調高一格，31、63 和 125 Hz 會一起提高。若只想調整一個頻段，請直接在圖表上操作。",
+      "在{Save to}選擇可以覆寫的位置，例如 Custom 2。點選{Apply}後，再聽一次剛才的片段。新曲線會取代該位置原有的曲線。"
+    ],
+    "question": "如何還原修改？",
+    "answer": "套用前可點選{Cancel}放棄變更。{Reset}會將編輯中的曲線拉平。儲存後，可以切換到其他預設值，或重新輸入原本的數值。若想保留原設定，建議先擷取螢幕畫面。"
+  },
+  "noise-cancelling": {
+    "link": "降噪與環境音",
+    "title": "在 Mac 上設定 Sony WH-1000XM6 的降噪功能 | XMDial",
+    "heading": "如何開啟或關閉降噪？",
+    "intro": "WH-1000XM6 會依配戴狀況與周遭環境自動調整降噪強度。你可以在 Mac 上切換模式，調整傳入耳機的環境音音量。",
+    "steps": [
+      "戴上耳機，從選單列開啟 XMDial。在主面板選擇{ANC}即可開啟降噪。",
+      "想聽清楚廣播時，請選擇{Ambient}。可調範圍為 1 到 20，建議先從 10 開始。開啟{Focus on Voice}可讓人聲更清晰。",
+      "選擇{Off}即可同時關閉兩種模式。在同一個房間裡保持音樂音量不變，聽聽看與{ANC}有什麼差別。"
+    ],
+    "question": "為什麼沒有調整降噪強度的滑桿？",
+    "answer": "滑桿只能調整環境音。如果無法點選模式按鈕，請確認耳機是否偵測到你已戴上耳機。若降噪效果不穩定，試著調整耳墊位置，並檢查眼鏡鏡腳周圍是否有縫隙。"
+  },
+  "auto-power-off": {
+    "link": "變更自動關機時間",
+    "title": "在 Mac 上設定 Sony WH-1000XM6 的自動關機時間 | XMDial",
+    "heading": "如何讓 XM6 在取下後晚一點關機？",
+    "intro": "依照預設，耳機取下 15 分鐘後會自動關機。你可以在 XMDial 變更等待時間，或關閉自動關機功能。",
+    "steps": [
+      "連接 XM6 後開啟{Power}。輸入 1 到 1440 之間的整數，單位為分鐘，例如 45，然後點選{Apply}。",
+      "取下耳機後就會開始倒數，重新戴上即可取消。使用自訂時間時，請讓 Mac 保持喚醒，並讓 XMDial 與耳機保持連線。",
+      "按一下 ∞ 即可取消時間限制。即使與 Mac 中斷連線，耳機仍會保留這項設定。再按一下 ∞ 或選擇{Restore Sony’s 15 minutes}即可恢復預設值。"
+    ],
+    "question": "Mac 進入睡眠狀態會怎樣？",
+    "answer": "只有 Sony 預設的 15 分鐘與 ∞ 可以在沒有 XMDial 的情況下運作。延長等待時間時，應用程式會暫時停用耳機內建的計時器。如果連線意外中斷，請在收起耳機前重新連線，並檢查{Power}的設定。"
+  },
+  "multipoint": {
+    "link": "在 Mac 與 iPhone 之間切換",
+    "title": "在 Mac 和 iPhone 上使用 Sony WH-1000XM6 多點連線 | XMDial",
+    "heading": "如何透過多點連線從 iPhone 切換到 Mac？",
+    "intro": "多點連線可讓 XM6 同時與兩台裝置保持連線。你可以在 XMDial 選擇播放音訊的裝置，無須重新配對。",
+    "steps": [
+      "在 iPhone 開啟 Sony | Sound Connect，啟用同時連接兩台裝置的功能。接著在 Mac 的藍牙設定中也連接 WH-1000XM6。",
+      "在 XMDial 開啟{Sources}。目前的音源旁會顯示揚聲器圖示。如果只看到一台裝置，請檢查兩台裝置的藍牙連線，然後按一下重新整理箭頭。",
+      "在 iPhone 暫停播放。點選 Mac 旁的{Play here}，必要時在 Mac 上開始播放。若要切換回去，請選擇 iPhone。"
+    ],
+    "question": "為什麼 Mac 已連線卻沒有聲音？",
+    "answer": "切換音源不會讓已暫停的播放器自動開始播放。在 macOS 的「聲音」→「輸出」中選擇 WH-1000XM6，然後按下播放鍵。開啟{Sources}，確認揚聲器圖示已移到 Mac 旁。"
+  }
+}

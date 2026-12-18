@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · **繁體中文**
 
-**[下載 Mac 版](https://kennardy.github.io/xmdial/zh-Hant/#install)** · [專案網站](https://kennardy.github.io/xmdial/zh-Hant/) · [檢查暫停與切換曲目的問題](https://kennardy.github.io/xmdial/zh-Hant/touch-controls/)
+**[下載 Mac 版](https://kennardy.github.io/xmdial/zh-Hant/#install)** · [專案網站](https://kennardy.github.io/xmdial/zh-Hant/) · [使用指南](https://kennardy.github.io/xmdial/zh-Hant/#guides) · [檢查暫停與切換曲目的問題](https://kennardy.github.io/xmdial/zh-Hant/touch-controls/)
 
 ## 安裝前先檢查這三項
 
@@ -41,6 +41,14 @@ XMDial 透過 Sony 獨立的控制通道接收手勢。當 Mac 疑似收不到�
 - 切換降噪和環境音模式、調整環境音音量或加強人聲。也能選擇標準、BGM 或劇院模式，設定 Speak-to-Chat 和 DSEE Extreme，或切換多點連線的播放來源。
 - 調整低音與十段等化器。儲存時會覆寫耳機上所選的自訂設定。
 - 可設定取下耳機後 1 至 1440 分鐘自動關機。使用自訂時間時，請讓 Mac 保持喚醒，並維持 XMDial 連線。Sony 預設的 15 分鐘計時器可獨立運作。按下 ∞ 會停用耳機本身的自動關機功能，與 Mac 中斷連線後設定仍會保留。
+
+## 使用指南
+
+- [Mac 上的 Sony | Sound Connect 替代方案](https://kennardy.github.io/xmdial/zh-Hant/sony-sound-connect-mac/)
+- [調整十段等化器](https://kennardy.github.io/xmdial/zh-Hant/equalizer/)
+- [降噪與環境音](https://kennardy.github.io/xmdial/zh-Hant/noise-cancelling/)
+- [變更自動關機時間](https://kennardy.github.io/xmdial/zh-Hant/auto-power-off/)
+- [在 Mac 與 iPhone 之間切換](https://kennardy.github.io/xmdial/zh-Hant/multipoint/)
 
 <a name="privacy"></a>
 

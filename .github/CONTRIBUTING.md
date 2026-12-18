@@ -31,7 +31,7 @@ Tests run without headphones. For protocol changes, include a synthetic fixture 
 
 Keep the app, website, guides, FAQ, privacy information, screenshots and READMEs consistent across languages. For a new translation, copy `Sources/Resources/en.lproj` to a directory named for your language code, such as `pl.lproj`. Translate the values in `Localizable.strings` and `InfoPlist.strings`. Keep keys, placeholders such as `{0}` and the one-entry-per-line format.
 
-Add the language to `site/build.py`, provide matching files in `site/locales/` and `site/guide/`, add a localized README and link it from every other README. Run `python3 scripts/check-locales.py` and both website checks above.
+Add the language to `site/build.py`, provide matching files in `site/locales/`, `site/guide/` and `site/guides/`, add a localized README and link it from every other README. Run `python3 scripts/check-locales.py` and both website checks above.
 
 ## Before submitting a pull request
 

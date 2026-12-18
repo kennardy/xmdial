@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Descargar para Mac](https://kennardy.github.io/xmdial/es/#install)** · [Sitio web](https://kennardy.github.io/xmdial/es/) · [Comprobar la pausa y el cambio de pista](https://kennardy.github.io/xmdial/es/touch-controls/)
+**[Descargar para Mac](https://kennardy.github.io/xmdial/es/#install)** · [Sitio web](https://kennardy.github.io/xmdial/es/) · [Guías](https://kennardy.github.io/xmdial/es/#guides) · [Comprobar la pausa y el cambio de pista](https://kennardy.github.io/xmdial/es/touch-controls/)
 
 ## Qué comprobar antes de instalar la app
 
@@ -41,6 +41,14 @@ Abre **Gestos** y toca dos veces el auricular. **Vía macOS** indica que se ha d
 - Cambia entre cancelación de ruido y sonido ambiente, destaca las voces o elige el modo estándar, BGM o cine. Controla Speak-to-Chat, DSEE Extreme y la fuente de audio de Multipoint.
 - Ajusta los graves y las diez bandas del ecualizador. Al guardar, se sobrescribe el perfil personalizado seleccionado en los auriculares.
 - Puedes programar el apagado entre 1 y 1440 minutos después de quitarte los auriculares. Un intervalo personalizado requiere que el Mac siga activo y XMDial conectado. Los 15 minutos de Sony funcionan sin el Mac. El botón ∞ desactiva el apagado automático en los propios auriculares.
+
+## Guías
+
+- [Alternativas a Sony Sound Connect para Mac](https://kennardy.github.io/xmdial/es/sony-sound-connect-mac/)
+- [Ajustar el ecualizador y los graves](https://kennardy.github.io/xmdial/es/equalizer/)
+- [Cancelación de ruido y sonido ambiente](https://kennardy.github.io/xmdial/es/noise-cancelling/)
+- [Cambiar el tiempo de apagado automático](https://kennardy.github.io/xmdial/es/auto-power-off/)
+- [Cambiar entre Mac y iPhone con Multipoint](https://kennardy.github.io/xmdial/es/multipoint/)
 
 <a name="privacy"></a>
 

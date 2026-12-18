@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · **简体中文** · [繁體中文](README.zh-Hant.md)
 
-**[下载 Mac 版](https://kennardy.github.io/xmdial/zh-Hans/#install)** · [项目网站](https://kennardy.github.io/xmdial/zh-Hans/) · [排查暂停和切歌问题](https://kennardy.github.io/xmdial/zh-Hans/touch-controls/)
+**[下载 Mac 版](https://kennardy.github.io/xmdial/zh-Hans/#install)** · [项目网站](https://kennardy.github.io/xmdial/zh-Hans/) · [使用指南](https://kennardy.github.io/xmdial/zh-Hans/#guides) · [排查暂停和切歌问题](https://kennardy.github.io/xmdial/zh-Hans/touch-controls/)
 
 ## 安装前先做三项检查
 
@@ -41,6 +41,14 @@ XMDial 通过索尼独立的控制通道接收手势。如果检测到 Mac 可�
 - 切换降噪和环境声模式，调整环境声级别并突出人声。还可以选择标准、BGM 或影院模式，设置 Speak-to-Chat、DSEE Extreme，或切换多点连接的音源。
 - 调整低音和十段均衡器。保存时会覆盖耳机中选定的自定义预设。
 - 可设定摘下耳机 1 到 1440 分钟后自动关机。使用自定义时间时，Mac 需保持唤醒，XMDial 也要保持连接。索尼默认的 15 分钟定时无需 Mac。点按 ∞ 会关闭耳机本身的自动关机功能，断开 Mac 后设置仍然有效。
+
+## 使用指南
+
+- [在 Mac 上使用 Sony | Sound Connect 的替代方案](https://kennardy.github.io/xmdial/zh-Hans/sony-sound-connect-mac/)
+- [调整十段均衡器](https://kennardy.github.io/xmdial/zh-Hans/equalizer/)
+- [降噪和环境声](https://kennardy.github.io/xmdial/zh-Hans/noise-cancelling/)
+- [更改自动关机时间](https://kennardy.github.io/xmdial/zh-Hans/auto-power-off/)
+- [在 Mac 与 iPhone 之间切换](https://kennardy.github.io/xmdial/zh-Hans/multipoint/)
 
 <a name="privacy"></a>
 

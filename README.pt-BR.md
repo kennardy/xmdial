@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Português (Brasil)** · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Baixar para Mac](https://kennardy.github.io/xmdial/pt-BR/#install)** · [Site](https://kennardy.github.io/xmdial/pt-BR/) · [Como testar a pausa e a troca de faixa](https://kennardy.github.io/xmdial/pt-BR/touch-controls/)
+**[Baixar para Mac](https://kennardy.github.io/xmdial/pt-BR/#install)** · [Site](https://kennardy.github.io/xmdial/pt-BR/) · [Guias](https://kennardy.github.io/xmdial/pt-BR/#guides) · [Como testar a pausa e a troca de faixa](https://kennardy.github.io/xmdial/pt-BR/touch-controls/)
 
 ## O que verificar antes de instalar
 
@@ -41,6 +41,14 @@ Abra **Gestos** e dê dois toques no fone direito. **Via macOS** indica que o XM
 - Escolha cancelamento de ruído ou som ambiente, destaque as vozes e alterne entre os modos padrão, BGM e cinema. Ajuste Speak-to-Chat, DSEE Extreme e a fonte de áudio no Multipoint.
 - Ajuste os graves e as dez bandas do equalizador. Ao salvar, o app substitui o perfil personalizado selecionado nos fones.
 - Para desligar os fones de 1 a 1440 minutos após tirá-los, mantenha o Mac ativo e o XMDial conectado. O timer de 15 minutos da Sony funciona sem o Mac. O botão ∞ desativa o desligamento automático nos próprios fones até você reativá-lo.
+
+## Guias
+
+- [Alternativas ao Sony Sound Connect no Mac](https://kennardy.github.io/xmdial/pt-BR/sony-sound-connect-mac/)
+- [Ajustar o equalizador e os graves](https://kennardy.github.io/xmdial/pt-BR/equalizer/)
+- [Cancelamento de ruído e som ambiente](https://kennardy.github.io/xmdial/pt-BR/noise-cancelling/)
+- [Alterar o tempo de desligamento automático](https://kennardy.github.io/xmdial/pt-BR/auto-power-off/)
+- [Alternar entre o Mac e o iPhone com Multipoint](https://kennardy.github.io/xmdial/pt-BR/multipoint/)
 
 <a name="privacy"></a>
 

@@ -6,7 +6,7 @@
 
 [English](README.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Für Mac laden](https://kennardy.github.io/xmdial/de/#install)** · [Website](https://kennardy.github.io/xmdial/de/) · [Wiedergabe, Pause und Titelwechsel prüfen](https://kennardy.github.io/xmdial/de/touch-controls/)
+**[Für Mac laden](https://kennardy.github.io/xmdial/de/#install)** · [Website](https://kennardy.github.io/xmdial/de/) · [Anleitungen](https://kennardy.github.io/xmdial/de/#guides) · [Wiedergabe, Pause und Titelwechsel prüfen](https://kennardy.github.io/xmdial/de/touch-controls/)
 
 ## Was du vor der Installation prüfen kannst
 
@@ -41,6 +41,14 @@ XMDial erkennt Gesten über einen separaten Sony-Kanal. Gibt es Hinweise darauf,
 - Wähle ANC oder Umgebungsgeräusche, passe den Sprachfokus an und wechsle zwischen Standard, BGM und Kino. Auch Speak-to-Chat, DSEE Extreme und die Multipoint-Quelle lassen sich einstellen.
 - Ändere Bass und zehn EQ-Bänder. Beim Speichern wird der gewählte benutzerdefinierte Speicherplatz im Kopfhörer überschrieben.
 - Für einen eigenen Abschaltzeitraum nach dem Absetzen (1–1440 Minuten) müssen Mac und XMDial aktiv bleiben. Die 15 Minuten von Sony funktionieren unabhängig davon. ∞ deaktiviert das Abschalten dauerhaft am Kopfhörer, bis du es wieder einschaltest.
+
+## Anleitungen
+
+- [Alternativen zu Sony Sound Connect auf dem Mac](https://kennardy.github.io/xmdial/de/sony-sound-connect-mac/)
+- [Zehnband-Equalizer und Bass einstellen](https://kennardy.github.io/xmdial/de/equalizer/)
+- [Geräuschunterdrückung und Umgebungsgeräusche](https://kennardy.github.io/xmdial/de/noise-cancelling/)
+- [Automatische Abschaltung ändern](https://kennardy.github.io/xmdial/de/auto-power-off/)
+- [Mit Multipoint zwischen Mac und iPhone wechseln](https://kennardy.github.io/xmdial/de/multipoint/)
 
 <a name="privacy"></a>
 

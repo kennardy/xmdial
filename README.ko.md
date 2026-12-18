@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · **한국어** · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Mac용 다운로드](https://kennardy.github.io/xmdial/ko/#install)** · [웹사이트](https://kennardy.github.io/xmdial/ko/) · [일시 정지와 곡 넘기기 문제 해결하기](https://kennardy.github.io/xmdial/ko/touch-controls/)
+**[Mac용 다운로드](https://kennardy.github.io/xmdial/ko/#install)** · [웹사이트](https://kennardy.github.io/xmdial/ko/) · [사용 가이드](https://kennardy.github.io/xmdial/ko/#guides) · [일시 정지와 곡 넘기기 문제 해결하기](https://kennardy.github.io/xmdial/ko/touch-controls/)
 
 ## 설치 전 확인 사항
 
@@ -41,6 +41,14 @@ XMDial는 Sony의 별도 제어 채널로 제스처를 감지합니다. Mac에�
 - 노이즈 캔슬링과 주변 소리 모드를 전환하고 목소리를 강조할 수 있습니다. 표준, BGM, 시네마 모드와 Speak-to-Chat, DSEE Extreme, 멀티포인트 재생 기기도 선택할 수 있습니다.
 - 저음과 이퀄라이저 10개 대역을 조절할 수 있습니다. 저장하면 헤드폰에서 선택한 사용자 설정을 덮어씁니다.
 - 헤드폰을 벗은 뒤 전원이 꺼질 때까지 1~1440분으로 시간을 지정할 수 있습니다. 직접 지정한 타이머를 쓰려면 Mac이 잠자기 상태로 전환되지 않도록 하고 XMDial 연결을 유지하세요. Sony 기본값인 15분은 Mac 없이도 작동합니다. ∞를 선택하면 Mac과 연결이 끊겨도 자동 전원 끄기가 비활성화된 상태로 유지됩니다.
+
+## 사용 가이드
+
+- [Mac에서 Sony | Sound Connect 대신 쓸 수 있는 앱](https://kennardy.github.io/xmdial/ko/sony-sound-connect-mac/)
+- [10밴드 이퀄라이저 조절하기](https://kennardy.github.io/xmdial/ko/equalizer/)
+- [노이즈 캔슬링과 주변 소리](https://kennardy.github.io/xmdial/ko/noise-cancelling/)
+- [자동 전원 끄기 시간 변경하기](https://kennardy.github.io/xmdial/ko/auto-power-off/)
+- [Mac과 iPhone 사이에서 재생 기기 전환하기](https://kennardy.github.io/xmdial/ko/multipoint/)
 
 <a name="privacy"></a>
 

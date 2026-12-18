@@ -1,0 +1,69 @@
+{
+  "guides": "使用指南",
+  "instructions": "操作步骤",
+  "sony-sound-connect-mac": {
+    "link": "在 Mac 上使用 Sony | Sound Connect 的替代方案",
+    "title": "在 Mac 上设置 WH-1000XM6：Sony | Sound Connect 的替代方案 | XMDial",
+    "heading": "如何在 Mac 上控制索尼耳机？",
+    "intro": "使用 WH-1000XM6 时，可以在 macOS 中选择声音输出设备，在菜单栏用 XMDial 调整日常设置。更新固件时，请使用手机上的 Sony | Sound Connect。",
+    "steps": [
+      "在“系统设置”→“蓝牙”中配对耳机。进入“声音”→“输出”，选择 WH-1000XM6，播放一首歌确认连接正常。",
+      "如果只是偶尔调音，可以用手机上的 Sound Connect 设置均衡器。然后切回 Mac，听听同一段音乐的效果。",
+      "想在工作时随手调整设置，可以打开 XMDial，允许访问蓝牙，再点按耳机图标。试试{Ambient}模式，或打开{Equalizer}选择预设。"
+    ],
+    "question": "不带手机也能用吗？",
+    "answer": "日常调整只用 Mac 即可。XMDial 是一款独立开发的应用，适用于搭载 Apple 芯片且运行 macOS 14 或更高版本的 Mac。初次设置多点连接和更新固件仍需使用索尼的应用。XMDial 无法安装固件。"
+  },
+  "equalizer": {
+    "link": "调整十段均衡器",
+    "title": "在 Mac 上调整索尼 WH-1000XM6 的均衡器和低音 | XMDial",
+    "heading": "如何在 Mac 上调节 XM6 的均衡器？",
+    "intro": "先播放一首熟悉的歌。在 XMDial 中可以比较不同的预设，调整 31 Hz 至 16 kHz 之间的十个频段，并将结果保存到 WH-1000XM6。",
+    "steps": [
+      "在 XMDial 中打开{Equalizer}，记下当前预设。保持音量不变，对比{Off}和 Clear 的效果。",
+      "点按{Customize}。想稍微增强低音，可以将{Bass}调高一档，31、63 和 125 Hz 会一起升高。要单独调整某个频段，请直接在图表上操作。",
+      "在{Save to}中选择可以覆盖的位置，例如 Custom 2。点按{Apply}，再听一遍刚才的片段。该位置原来的曲线会被替换。"
+    ],
+    "question": "如何撤销修改？",
+    "answer": "应用前，点按{Cancel}可以放弃修改。{Reset}会将正在编辑的曲线拉平。保存后，可以切换到其他预设，或重新输入原来的数值。想保留原来的设置，建议先截屏。"
+  },
+  "noise-cancelling": {
+    "link": "降噪和环境声",
+    "title": "在 Mac 上设置索尼 WH-1000XM6 的降噪功能 | XMDial",
+    "heading": "如何开启或关闭降噪？",
+    "intro": "WH-1000XM6 会根据佩戴情况和周围环境自动调整降噪强度。你可以在 Mac 上切换模式，调节传入耳机的环境声大小。",
+    "steps": [
+      "戴上耳机，从菜单栏打开 XMDial。在主面板上选择{ANC}即可开启降噪。",
+      "想听清广播时，选择{Ambient}。可调范围为 1 至 20，建议从 10 开始调整。开启{Focus on Voice}可以让人声更清晰。",
+      "选择{Off}可同时关闭两种模式。留在同一个房间，保持音乐音量不变，对比一下与{ANC}的区别。"
+    ],
+    "question": "为什么没有调节降噪强度的滑块？",
+    "answer": "滑块只控制环境声。如果模式按钮不可用，请确认耳机是否检测到你已戴上耳机。如果降噪效果不稳定，可以重新调整耳垫位置，看看眼镜腿周围有没有缝隙。"
+  },
+  "auto-power-off": {
+    "link": "更改自动关机时间",
+    "title": "在 Mac 上设置索尼 WH-1000XM6 的自动关机时间 | XMDial",
+    "heading": "如何让 XM6 摘下后晚一点关机？",
+    "intro": "默认情况下，耳机会在摘下 15 分钟后关机。你可以在 XMDial 中更改等待时间，也可以关闭自动关机功能。",
+    "steps": [
+      "连接 XM6 后打开{Power}。输入 1 到 1440 之间的整数，单位为分钟，例如 45，然后点按{Apply}。",
+      "摘下耳机即开始倒计时，重新戴上即可取消。使用自定义时间时，请让 Mac 保持唤醒，并保持 XMDial 与耳机的连接。",
+      "点按 ∞ 即可取消时间限制。即使断开与 Mac 的连接，耳机仍会保留此设置。再次点按 ∞ 或选择{Restore Sony’s 15 minutes}即可恢复默认值。"
+    ],
+    "question": "Mac 进入睡眠状态后会怎样？",
+    "answer": "只有索尼默认的 15 分钟和 ∞ 可以脱离 XMDial 独立生效。延长等待时间时，应用会暂时停用耳机内置的计时器。如果意外断开连接，请在收起耳机前重新连接并检查{Power}中的设置。"
+  },
+  "multipoint": {
+    "link": "在 Mac 与 iPhone 之间切换",
+    "title": "在 Mac 和 iPhone 上使用索尼 WH-1000XM6 的多点连接 | XMDial",
+    "heading": "如何通过多点连接从 iPhone 切换到 Mac？",
+    "intro": "多点连接让 XM6 可以同时连接两台设备。你可以在 XMDial 中选择声音来源，无需重新配对。",
+    "steps": [
+      "在 iPhone 上打开 Sony | Sound Connect，启用同时连接两台设备的功能。然后在 Mac 的蓝牙设置中也连接 WH-1000XM6。",
+      "在 XMDial 中打开{Sources}。当前音源旁边会显示扬声器图标。如果只看到一台设备，请检查两台设备的蓝牙连接，然后点按刷新箭头。",
+      "在 iPhone 上暂停播放。点按 Mac 旁的{Play here}，必要时在 Mac 上开始播放。想切回去时，选择 iPhone 即可。"
+    ],
+    "question": "为什么 Mac 已连接却没有声音？",
+    "answer": "切换音源不会让已暂停的播放器自动开始播放。在 macOS 的“声音”→“输出”中选择 WH-1000XM6，然后按播放键。打开{Sources}，确认扬声器图标已移到 Mac 旁边。"
+  }
+}

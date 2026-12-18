@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Télécharger pour Mac](https://kennardy.github.io/xmdial/fr/#install)** · [Site web](https://kennardy.github.io/xmdial/fr/) · [Vérifier la pause et le changement de piste](https://kennardy.github.io/xmdial/fr/touch-controls/)
+**[Télécharger pour Mac](https://kennardy.github.io/xmdial/fr/#install)** · [Site web](https://kennardy.github.io/xmdial/fr/) · [Guides](https://kennardy.github.io/xmdial/fr/#guides) · [Vérifier la pause et le changement de piste](https://kennardy.github.io/xmdial/fr/touch-controls/)
 
 ## Trois vérifications avant l’installation
 
@@ -41,6 +41,14 @@ Ouvrez **Gestes** et touchez deux fois l’écouteur. **Via macOS** indique une 
 - Choisissez la réduction de bruit, le son ambiant ou la mise en avant des voix. Passez du mode standard au mode BGM ou cinéma. Réglez Speak-to-Chat, DSEE Extreme et la source Multipoint.
 - Ajustez les basses et les dix bandes de l’égaliseur. L’enregistrement remplace le réglage personnalisé sélectionné dans le casque.
 - Un délai personnalisé de 1 à 1 440 minutes après le retrait nécessite que le Mac reste éveillé et XMDial connecté. Le délai Sony de 15 minutes fonctionne seul. Le bouton ∞ désactive l’arrêt automatique sur le casque, même sans Mac.
+
+## Guides
+
+- [Quelles alternatives à Sony Sound Connect sur Mac ?](https://kennardy.github.io/xmdial/fr/sony-sound-connect-mac/)
+- [Régler l’égaliseur et les basses](https://kennardy.github.io/xmdial/fr/equalizer/)
+- [Réduction de bruit et son ambiant](https://kennardy.github.io/xmdial/fr/noise-cancelling/)
+- [Modifier le délai d’arrêt automatique](https://kennardy.github.io/xmdial/fr/auto-power-off/)
+- [Passer du Mac à l’iPhone avec le Multipoint](https://kennardy.github.io/xmdial/fr/multipoint/)
 
 <a name="privacy"></a>
 

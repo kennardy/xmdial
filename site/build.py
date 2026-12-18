@@ -48,9 +48,21 @@ PANELS = [
 APPLE = {"en": "en-us", "ru": "ru-ru", "de": "de-de", "es": "es-es", "fr": "fr-fr",
          "it": "it-it", "pt-BR": "pt-br", "ja": "ja-jp", "ko": "ko-kr",
          "zh-Hans": "zh-cn", "zh-Hant": "zh-tw", "hi": "en-in"}
-GUIDE_PATH = "touch-controls/"
+TOUCH = "touch-controls"
+# Адрес раздела, экран приложения, подпись и глава руководства Sony WH-1000XM6.
+GUIDES = {
+    "sony-sound-connect-mac": ("home", "Noise control", "TP1001856857"),
+    "equalizer": ("eq", "Equalizer", "TP1001856857"),
+    "noise-cancelling": ("home", "Noise control", "TP1001872734"),
+    "auto-power-off": ("power", "Power", "TP1001856801"),
+    "multipoint": ("sources", "Sources", "TP1001863603"),
+    TOUCH: ("gestures", "Gestures", "TP1001856848"),
+}
 SHELL = Template((SITE / "shell.html").read_text(encoding="utf-8"))
 GUIDE = Template((SITE / "guide.html").read_text(encoding="utf-8"))
+TOUCH_SECTIONS = Template((SITE / "touch.html").read_text(encoding="utf-8"))
+HOWTO = Template((SITE / "howto.html").read_text(encoding="utf-8"))
+DIRECTORY = Template((SITE / "directory.html").read_text(encoding="utf-8"))
 TEMPLATE = Template((SITE / "page.html").read_text(encoding="utf-8"))
 VERIFICATION = Template((SITE / "verification.html").read_text(encoding="utf-8"))
 escape = html.escape
@@ -137,16 +149,16 @@ def panels(lang, strings, copy, assets):
     return "\n".join(links), "\n".join(slides)
 
 
-def metadata(lang, copy, guide=False):
-    if guide:
+def metadata(lang, copy, slug):
+    if slug:
         article = {
             "@context": "https://schema.org",
             "@type": "TechArticle",
             "headline": copy["heading"],
             "description": copy["description"],
             "inLanguage": lang,
-            "url": URLS[lang] + GUIDE_PATH,
-            "image": f"{HOST}assets/screens/{lang}-gestures.webp",
+            "url": f"{URLS[lang]}{slug}/",
+            "image": f"{HOST}assets/screens/{lang}-{GUIDES[slug][0]}.webp",
             "about": {"@type": "SoftwareApplication", "name": "XMDial", "url": URLS[lang]},
         }
         return json.dumps(article, ensure_ascii=False, indent=2).replace("<", "\\u003c")
@@ -183,13 +195,43 @@ def waveform():
     return "".join(wave)
 
 
-def page(lang, raw, local, published=False, guide=False):
-    suffix = GUIDE_PATH if guide else ""
-    base = ("../" if lang != "en" else "") + ("../" if guide else "")
+def guide_labels(item):
+    return sorted(re.findall(r"\{([^{}]+)\}", " ".join([*item["steps"], item["answer"]])))
+
+
+def read_guides(lang):
+    content = read_locale(lang, "guides")
+    if set(content) != (set(GUIDES) - {TOUCH}) | {"guides", "instructions"}:
+        raise ValueError(f"Неверный список инструкций: guides/{lang}.json")
+    original = read_locale("en", "guides")
+    for slug in GUIDES:
+        if slug == TOUCH:
+            continue
+        item = content[slug]
+        keys = {"link", "title", "heading", "intro", "question", "answer"}
+        if (set(item) != keys | {"steps"} or not isinstance(item["steps"], list)
+                or len(item["steps"]) < 3 or not all(isinstance(t, str) and t.strip()
+                    for t in [content["guides"], content["instructions"],
+                              *(item[k] for k in keys), *item["steps"]])):
+            raise ValueError(f"Неполный текст инструкции {lang}/{slug}")
+        if guide_labels(item) != guide_labels(original[slug]):
+            raise ValueError(f"Проверьте названия элементов интерфейса в {lang}/{slug}")
+        item["description"] = item["intro"]
+    content[TOUCH] = read_locale(lang, "guide")
+    return content
+
+
+def instruction(text, strings):
+    # Названия кнопок подставляются из того же перевода, что и в приложении.
+    return re.sub(r"\{([^{}]+)\}", lambda m: f"<strong>{strings[m[1]]}</strong>", escape(text))
+
+
+def page(lang, raw, guides, local, published=False, slug=""):
+    suffix = f"{slug}/" if slug else ""
+    base = ("../" if lang != "en" else "") + ("../" if slug else "")
     filename = "index.html" if local else ""
-    notes = read_locale(lang, "guide")
-    if guide:
-        raw = {**raw, **notes}
+    if slug:
+        raw = {**raw, **guides[slug]}
     assets = base + "assets/"
     locale, og, code = LANGUAGES[lang]
     strings = app_strings(lang)
@@ -208,29 +250,44 @@ def page(lang, raw, local, published=False, guide=False):
         f'<link rel="alternate" hreflang="{tag}" href="{url}{suffix}">' for tag, url in ALTERNATES.items())
     other_og = "\n  ".join(f'<meta property="og:locale:alternate" content="{tag}">'
                             for _, tag, _ in LANGUAGES.values() if tag != og)
+    sibling = "../" if slug else ""
+    links = "\n".join(
+        f'<a href="{sibling}{key}/{filename}">{escape(guides[key]["link"])}{icon("arrow-right")}</a>'
+        for key in GUIDES if key != slug)
+    directory = DIRECTORY.substitute(guides=escape(guides["guides"]), links=links)
     values = dict(
         **copy, lang=lang, code=code, current_locale=locale, og=og, github=GITHUB,
         alternate=alternates, other_og=other_og, canonical=URLS[lang] + suffix,
-        host=HOST, assets=assets, schema=metadata(lang, raw, guide),
+        host=HOST, assets=assets, schema=metadata(lang, raw, slug),
         languages="\n".join(language_links), language=strings["Select your language"],
-        home_url="../" + filename if guide else "",
-        kind="article" if guide else "website",
+        home_url=sibling + filename if slug else "",
+        guides=escape(guides["guides"]), directory=directory,
+        kind="article" if slug else "website",
         disclaimer=strings["Independent software. Not affiliated with Sony."],
         toggle=strings["Play / Pause"],
         readme=GITHUB + "/blob/main/README" + ("" if lang == "en" else "." + lang) + ".md",
         contributing="CONTRIBUTING.md" if lang == "ru" else ".github/CONTRIBUTING.md",
         contributing_lang="ru" if lang == "ru" else "en",
     )
-    if guide:
-        image = f"{assets}screens/{lang}-gestures.webp"
-        values.update(preload=image, gesture_img=image, gesture_label=strings["Gestures"],
-                      native_label=strings["Via macOS"], skipped_label=strings["No command sent"],
-                      sony="https://helpguide.sony.net/mdr/2984/v1/en/contents/TP1001856848.html")
+    if slug:
+        panel, label, chapter = GUIDES[slug]
+        image = f"{assets}screens/{lang}-{panel}.webp"
+        values.update(preload=image, screen=image, screen_label=strings[label],
+                      back=escape(guides[TOUCH]["back"]),
+                      sony=f"https://helpguide.sony.net/mdr/2984/v1/en/contents/{chapter}.html")
+        if slug == TOUCH:
+            values.update(native_label=strings["Via macOS"], skipped_label=strings["No command sent"])
+            values["sections"] = TOUCH_SECTIONS.substitute(values)
+        else:
+            values.update(instructions=escape(guides["instructions"]),
+                          steps="\n".join(f"<li>{instruction(t, strings)}</li>" for t in raw["steps"]),
+                          answer=instruction(raw["answer"], strings))
+            values["sections"] = HOWTO.substitute(values)
         content = GUIDE.substitute(values)
     else:
         values.update(landing(lang, raw, strings, assets, base, copy, local, published))
-        values.update(preload=assets + "headphones.webp", guide_link=GUIDE_PATH + filename,
-                      guide_cta=escape(notes["link"]))
+        values.update(preload=assets + "headphones.webp", guide_link=f"{TOUCH}/{filename}",
+                      guide_cta=escape(guides[TOUCH]["link"]))
         content = TEMPLATE.substitute(values)
     result = SHELL.substitute(values, content=content)
     return re.sub(r'\{icon:([a-z0-9-]+)\}', lambda match: icon(match.group(1)), result)
@@ -267,11 +324,10 @@ def landing(lang, raw, strings, assets, base, copy, local, published):
     )
 
 
-
 def sitemap(out):
     root = ET.Element("urlset", {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9",
                                 "xmlns:xhtml": "http://www.w3.org/1999/xhtml"})
-    for suffix in ("", GUIDE_PATH):
+    for suffix in ("", *(slug + "/" for slug in GUIDES)):
         for url in URLS.values():
             item = ET.SubElement(root, "url")
             ET.SubElement(item, "loc").text = url + suffix
@@ -291,11 +347,13 @@ def build(out, downloads, published=False):
     for lang, raw in texts.items():
         if raw.keys() != texts["en"].keys() or not all(raw.values()):
             raise ValueError(f"Не все строки заполнены в {lang}.json")
-        notes = read_locale(lang, "guide")
+        guides = read_guides(lang)
+        notes = guides[TOUCH]
         if notes.keys() != guide_keys or not all(notes.values()):
             raise ValueError(f"Не все строки заполнены в guide/{lang}.json")
-        pages[path_for(lang)] = page(lang, raw, bool(files), published)
-        pages[path_for(lang) + GUIDE_PATH] = page(lang, raw, bool(files), published, guide=True)
+        pages[path_for(lang)] = page(lang, raw, guides, bool(files), published)
+        for slug in GUIDES:
+            pages[f"{path_for(lang)}{slug}/"] = page(lang, raw, guides, bool(files), published, slug)
     if out.resolve() in [REPO, SITE, *REPO.parents] or SITE in out.resolve().parents:
         raise ValueError("Для сайта укажите отдельный каталог вне site/")
     if out.exists() and any(out.iterdir()) and not (out / ".xmdial-site").is_file():

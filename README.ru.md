@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Русский** · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Скачать для Mac](https://kennardy.github.io/xmdial/ru/#install)** · [Сайт](https://kennardy.github.io/xmdial/ru/) · [Как проверить паузу и переключение треков](https://kennardy.github.io/xmdial/ru/touch-controls/) · [Сообщить об ошибке](https://github.com/kennardy/xmdial/issues) · [Лицензия](LICENSE)
+**[Скачать для Mac](https://kennardy.github.io/xmdial/ru/#install)** · [Сайт](https://kennardy.github.io/xmdial/ru/) · [Инструкции](https://kennardy.github.io/xmdial/ru/#guides) · [Как проверить паузу и переключение треков](https://kennardy.github.io/xmdial/ru/touch-controls/) · [Сообщить об ошибке](https://github.com/kennardy/xmdial/issues) · [Лицензия](LICENSE)
 
 ## Что проверить до установки
 
@@ -63,6 +63,14 @@ XMDial видит жест по отдельному каналу Sony. При �
 4. Разрешите Bluetooth и подключите наушники обычным способом. Нажмите значок наушников в строке меню. В «Жестах» видно, кто обработал команду.
 
 При переходе с локальной версии 0.6.0 первая распознанная пара получает общую историю и настройки жестов. Таймер переносится по ключу каждой пары. Из-за смены идентификатора приложения проверьте автозапуск и при необходимости снова разрешите Bluetooth.
+
+## Инструкции
+
+- [Чем заменить Sony Sound Connect на Mac](https://kennardy.github.io/xmdial/ru/sony-sound-connect-mac/)
+- [Эквалайзер и басы](https://kennardy.github.io/xmdial/ru/equalizer/)
+- [Шумоподавление и прозрачность](https://kennardy.github.io/xmdial/ru/noise-cancelling/)
+- [Таймер автовыключения](https://kennardy.github.io/xmdial/ru/auto-power-off/)
+- [Переключение между Mac и iPhone](https://kennardy.github.io/xmdial/ru/multipoint/)
 
 <a name="privacy"></a>
 

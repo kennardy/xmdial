@@ -1,0 +1,69 @@
+{
+  "guides": "Guías",
+  "instructions": "Paso a paso",
+  "sony-sound-connect-mac": {
+    "link": "Alternativas a Sony Sound Connect para Mac",
+    "title": "Alternativas a Sony Sound Connect para WH-1000XM6 en Mac | XMDial",
+    "heading": "Cómo controlar los auriculares Sony desde el Mac",
+    "intro": "Elige la salida de audio en macOS y ajusta los WH-1000XM6 con XMDial desde la barra de menús. Para actualizar el firmware, usa Sony | Sound Connect en el móvil.",
+    "steps": [
+      "Enlaza los auriculares en Ajustes del Sistema → Bluetooth. En Sonido → Salida, selecciona WH-1000XM6 y reproduce una canción.",
+      "Si apenas cambias el sonido, ajusta el ecualizador en Sound Connect desde el móvil. Vuelve al Mac y escucha el mismo fragmento.",
+      "Para cambiar los ajustes mientras trabajas, abre XMDial, permite el acceso a Bluetooth y pulsa el icono de los auriculares. Prueba «{Ambient}» o elige un perfil en «{Equalizer}»."
+    ],
+    "question": "¿Puedo prescindir del móvil?",
+    "answer": "Sí, para los ajustes cotidianos. XMDial es una app independiente para Mac con chip de Apple y macOS 14 o posterior. Conserva la app de Sony para actualizar el firmware y configurar Multipoint por primera vez."
+  },
+  "equalizer": {
+    "link": "Ajustar el ecualizador y los graves",
+    "title": "Ecualizador y graves de los Sony WH-1000XM6 en Mac | XMDial",
+    "heading": "Cómo ajustar el ecualizador de los XM6 en el Mac",
+    "intro": "Pon una canción que conozcas bien. Con XMDial puedes comparar perfiles, ajustar diez bandas de 31 Hz a 16 kHz y guardar la curva en los WH-1000XM6.",
+    "steps": [
+      "Abre «{Equalizer}» y anota el perfil actual. Compara «{Off}» y Clear sin cambiar el volumen.",
+      "Pulsa «{Customize}». Sube «{Bass}» un punto para modificar a la vez 31, 63 y 125 Hz. Para cambiar una sola banda, usa la gráfica.",
+      "En «{Save to}», elige un perfil que puedas sobrescribir, por ejemplo Custom 2. Pulsa «{Apply}» y vuelve a escuchar el fragmento. La nueva curva sustituye a la anterior."
+    ],
+    "question": "¿Cómo deshago un cambio?",
+    "answer": "Antes de guardar, pulsa «{Cancel}» para descartar los cambios. «{Reset}» deja plana la curva en edición. Después de guardar, cambia de perfil o introduce a mano los valores anteriores. Haz una captura antes de empezar."
+  },
+  "noise-cancelling": {
+    "link": "Cancelación de ruido y sonido ambiente",
+    "title": "Cancelación de ruido de los Sony WH-1000XM6 en Mac | XMDial",
+    "heading": "Cómo activar y desactivar la cancelación de ruido",
+    "intro": "Los WH-1000XM6 adaptan la cancelación al entorno y a cómo llevas puestos los auriculares. Desde el Mac puedes elegir el modo y cuánto sonido exterior dejar pasar.",
+    "steps": [
+      "Ponte los auriculares. Abre XMDial desde la barra de menús y selecciona «{ANC}» en el panel principal.",
+      "Para oír los avisos, elige «{Ambient}». Empieza en 10 dentro de la escala de 1 a 20. Activa «{Focus on Voice}» para distinguir mejor las voces.",
+      "Elige «{Off}» para desactivar ambos modos. Compara el resultado con «{ANC}» en el mismo lugar y al mismo volumen."
+    ],
+    "question": "¿Dónde se ajusta la intensidad de la cancelación?",
+    "answer": "El deslizador solo regula el sonido ambiente. Si los botones están inactivos, comprueba que los auriculares detecten que los llevas puestos. Si el efecto varía, recoloca las almohadillas y comprueba si las patillas de las gafas dejan algún hueco."
+  },
+  "auto-power-off": {
+    "link": "Cambiar el tiempo de apagado automático",
+    "title": "Apagado automático de los Sony WH-1000XM6 en Mac | XMDial",
+    "heading": "Cómo mantener encendidos los XM6 más tiempo",
+    "intro": "De fábrica, los auriculares se apagan 15 minutos después de quitártelos. Con XMDial puedes cambiar el intervalo o desactivar el apagado automático.",
+    "steps": [
+      "Conecta los XM6 y abre «{Power}». Introduce un número entero de minutos entre 1 y 1440, por ejemplo 45, y pulsa «{Apply}».",
+      "Quítate los auriculares para iniciar la cuenta atrás. Si vuelves a ponértelos, se cancela. Con un intervalo personalizado, evita que el Mac entre en reposo y mantén XMDial conectado.",
+      "Pulsa ∞ para desactivar el apagado incluso sin el Mac. Vuelve a pulsar ∞ o selecciona «{Restore Sony’s 15 minutes}» para recuperar el ajuste original."
+    ],
+    "question": "¿Qué pasa si el Mac entra en reposo?",
+    "answer": "Solo los 15 minutos de Sony y el modo ∞ funcionan sin XMDial. Para intervalos más largos, la app desactiva temporalmente el temporizador de Sony. Si se corta la conexión, vuelve a conectar los auriculares y comprueba «{Power}» antes de guardarlos."
+  },
+  "multipoint": {
+    "link": "Cambiar entre Mac y iPhone con Multipoint",
+    "title": "Sony WH-1000XM6 con Multipoint en Mac y iPhone | XMDial",
+    "heading": "Cómo pasar el audio del iPhone al Mac",
+    "intro": "Multipoint mantiene ambos dispositivos conectados a los XM6. XMDial permite elegir la fuente de audio sin repetir el enlace Bluetooth.",
+    "steps": [
+      "Abre Sony | Sound Connect en el iPhone y activa la conexión simultánea a dos dispositivos. Conecta los WH-1000XM6 también desde los ajustes de Bluetooth del Mac.",
+      "Abre «{Sources}» en XMDial. El altavoz indica la fuente activa. Si solo aparece un dispositivo, comprueba ambas conexiones y pulsa la flecha de actualización.",
+      "Pausa la música en el iPhone. Pulsa «{Play here}» junto al Mac e inicia la reproducción en él si hace falta. Para volver al iPhone, selecciónalo en la lista."
+    ],
+    "question": "¿Por qué no suena el Mac si está conectado?",
+    "answer": "Cambiar de fuente no reanuda un reproductor en pausa. Selecciona WH-1000XM6 en Sonido → Salida y pulsa reproducir. Comprueba en «{Sources}» que el altavoz aparezca junto al Mac."
+  }
+}

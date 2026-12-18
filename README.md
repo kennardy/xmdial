@@ -6,7 +6,7 @@
 
 **English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Download for Mac](https://kennardy.github.io/xmdial/#install)** · [Website](https://kennardy.github.io/xmdial/) · [Troubleshoot play, pause and track skipping](https://kennardy.github.io/xmdial/touch-controls/) · [Report a problem](https://github.com/kennardy/xmdial/issues) · [License](LICENSE)
+**[Download for Mac](https://kennardy.github.io/xmdial/#install)** · [Website](https://kennardy.github.io/xmdial/) · [Guides](https://kennardy.github.io/xmdial/#guides) · [Troubleshoot play, pause and track skipping](https://kennardy.github.io/xmdial/touch-controls/) · [Report a problem](https://github.com/kennardy/xmdial/issues) · [License](LICENSE)
 
 ## Before you install
 
@@ -63,6 +63,14 @@ Free for personal and work use. No account, ads, subscription or telemetry. You 
 4. Allow Bluetooth, connect the headphones normally and click the headphones icon in the menu bar. Choose **Gestures** to see how a command was handled.
 
 Upgrading from the local 0.6.0 build? The first recognized pair inherits unassigned local history and gesture preferences. Timer preferences keep their existing per-pair keys. The public bundle has a new identifier. Check login items and grant Bluetooth access again if prompted.
+
+## Guides
+
+- [Sony Sound Connect alternatives for Mac](https://kennardy.github.io/xmdial/sony-sound-connect-mac/)
+- [Adjust the ten-band equalizer](https://kennardy.github.io/xmdial/equalizer/)
+- [Noise cancelling and ambient sound](https://kennardy.github.io/xmdial/noise-cancelling/)
+- [Change the auto power-off timer](https://kennardy.github.io/xmdial/auto-power-off/)
+- [Switch between Mac and iPhone](https://kennardy.github.io/xmdial/multipoint/)
 
 <a name="privacy"></a>
 

@@ -6,7 +6,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Português (Brasil)](README.pt-BR.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-**[Scarica per Mac](https://kennardy.github.io/xmdial/it/#install)** · [Sito web](https://kennardy.github.io/xmdial/it/) · [Verifica la pausa e il cambio di brano](https://kennardy.github.io/xmdial/it/touch-controls/)
+**[Scarica per Mac](https://kennardy.github.io/xmdial/it/#install)** · [Sito web](https://kennardy.github.io/xmdial/it/) · [Guide](https://kennardy.github.io/xmdial/it/#guides) · [Verifica la pausa e il cambio di brano](https://kennardy.github.io/xmdial/it/touch-controls/)
 
 ## Prima di installare l’app
 
@@ -41,6 +41,14 @@ Apri **Gesti** e tocca due volte il padiglione. **Tramite macOS** indica che è 
 - Regola la cancellazione del rumore, il suono ambientale e la messa a fuoco delle voci. Scegli la modalità standard, BGM o cinema e gestisci Speak-to-Chat, DSEE Extreme e la sorgente Multipoint.
 - Regola i bassi e le dieci bande dell’equalizzatore. Il salvataggio sovrascrive il profilo personalizzato selezionato sulle cuffie.
 - Per spegnere le cuffie dopo un intervallo personalizzato da 1 a 1440 minuti, lascia XMDial connesso e il Mac attivo. Il timer Sony da 15 minuti funziona anche senza Mac. Il pulsante ∞ disattiva lo spegnimento automatico direttamente sulle cuffie.
+
+## Guide
+
+- [Alternative a Sony Sound Connect per Mac](https://kennardy.github.io/xmdial/it/sony-sound-connect-mac/)
+- [Equalizzatore a dieci bande e bassi](https://kennardy.github.io/xmdial/it/equalizer/)
+- [Cancellazione del rumore e suono ambientale](https://kennardy.github.io/xmdial/it/noise-cancelling/)
+- [Cambiare il tempo di spegnimento automatico](https://kennardy.github.io/xmdial/it/auto-power-off/)
+- [Passare dal Mac all’iPhone con Multipoint](https://kennardy.github.io/xmdial/it/multipoint/)
 
 <a name="privacy"></a>
 
