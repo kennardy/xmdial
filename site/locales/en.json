@@ -59,12 +59,10 @@
     [
       "Does it work with other headphones?",
       "Only the WH-1000XM6 has a control profile. Keep the original Bluetooth name. For other detected audio devices, XMDial offers passive diagnostics only."
-    ],
-    [
-      "What stays on my Mac?",
-      "XMDial reads selected Bluetooth events and uses the private MediaRemote API. It keeps 30 days of listening sessions locally without track titles. No microphone access or telemetry. Update checks contact GitHub only on request."
     ]
   ],
+  "privacy_question": "What stays on my Mac?",
+  "privacy_answer": "XMDial reads selected Bluetooth events and uses the private MediaRemote API. It keeps 30 days of listening sessions locally without track titles. No microphone access or telemetry. Update checks contact GitHub only on request.",
   "manual": "User guide",
   "issues": "Report an issue",
   "notices": "Third-party notices",

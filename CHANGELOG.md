@@ -1,30 +1,39 @@
-# История изменений
+# Changelog
+
+[Русский](CHANGELOG.ru.md)
 
 ## 1.0.0
 
-- Приложение для Sony WH-1000XM6 теперь называется XMDial. Настройки и история прослушивания остаются в прежнем профиле macOS.
-- Переработано открытие панели из строки меню. Повторный клик по значку, клик снаружи и Esc закрывают панель. При работе с выпадающими списками панель остаётся открытой.
-- Убраны повторы в списке языков. Добавлены немецкий, французский, испанский, итальянский, бразильский португальский, хинди, японский, корейский и два варианта китайского. Вместе с русским и английским доступны 12 локализаций и выбор по языку macOS.
-- Длинный статус воспроизведения заменяется значком, если текст не помещается. Полный текст доступен через VoiceOver и при наведении.
-- Для каждой локализации подготовлены README со снимками интерфейса и проверка жестов на Mac.
-- Обновлена [XMDial Community License 1.1](https://github.com/kennardy/xmdial/blob/v1.0.0/LICENSE). Для внешних вкладов добавлено [соглашение CLA 1.0](https://github.com/kennardy/xmdial/blob/v1.0.0/CLA.md). Английские тексты доступны в разделе «О приложении» без подключения к сети. Версия 1.0.0 остаётся бесплатной.
-- Для связи по вопросам лицензии и участия в проекте используется отдельный адрес.
-- Сборка 14 — стабильный выпуск. При ручной проверке приложение предлагает только более новые стабильные версии.
+XMDial brings Sony WH-1000XM6 controls to the Mac menu bar. Adjust noise cancellation, ambient sound, EQ, listening modes and power settings. If macOS misses a tap, swipe or pause on removal, XMDial can relay the command without reconnecting your headphones.
 
-Для проверки жестов выберите WH-1000XM6 как стереовыход Mac, запустите музыку и дважды коснитесь правой чашки. В разделе «Жесты» появится результат обработки команды.
+**[Download and install](https://kennardy.github.io/xmdial/#install)** · [Check playback controls](https://kennardy.github.io/xmdial/touch-controls/) · [Русский](https://github.com/kennardy/xmdial/blob/main/CHANGELOG.ru.md)
 
-Требуются Mac с Apple Silicon и macOS 14 или новее. Перед обновлением завершите предыдущую версию. Сборка подписана ad hoc, без нотарификации Apple. Сверьте SHA-256 и прочитайте [инструкцию Apple](https://support.apple.com/ru-ru/102445). При первом запуске macOS может повторно запросить доступ к Bluetooth.
+### What's new
 
-[Исходники этой сборки](https://github.com/kennardy/xmdial/tree/v1.0.0) · [Лицензия](https://github.com/kennardy/xmdial/blob/v1.0.0/LICENSE)
+- The app is now called XMDial. Existing settings and listening history stay in the same macOS profile.
+- Click the menu bar icon again, click outside the panel or press Esc to close it. Choosing an item from a drop-down menu keeps the panel open.
+- Choose one of 12 languages or follow the macOS language. Duplicate entries have been removed. Each language has a README with screenshots and a guide to testing playback controls.
+- When the playback status is too long to fit, an icon replaces it. Hover over the icon to read the full status or use VoiceOver to hear it.
+- Build 14 is the first stable release. Manual update checks only offer newer stable versions.
+
+### Installation
+
+Requires Apple Silicon and macOS 14 or later. Quit the previous version before upgrading. Verify the ZIP against the matching SHA-256 file. This build is signed ad hoc and has not been notarized by Apple. Follow [Apple's instructions](https://support.apple.com/en-us/102445) if macOS warns about an unidentified developer. macOS may ask for Bluetooth permission again.
+
+### License and contributions
+
+Version 1.0.0 is free to use. The [XMDial Community License 1.1](https://github.com/kennardy/xmdial/blob/v1.0.0/LICENSE) and [Contributor License Agreement 1.0](https://github.com/kennardy/xmdial/blob/v1.0.0/CLA.md) are also available offline in About. For licensing or contribution questions, contact [xmdial@icloud.com](mailto:xmdial@icloud.com).
+
+[Source code for this release](https://github.com/kennardy/xmdial/tree/v1.0.0)
 
 ## 0.7.0
 
-Подготовлена бета для WH-1000XM6 на Mac с Apple Silicon и macOS 14 или новее.
+This development build prepared XMDial for a public beta on Apple Silicon Macs running macOS 14 or later.
 
-- Подхват пропущенных жестов и автопаузы без переподключения Bluetooth.
-- Управление ANC, прозрачностью, режимами прослушивания, EQ, источниками и питанием.
-- Прогноз заряда и статистика прослушивания по каждой паре.
-- Русский и английский интерфейс, диагностика с предпросмотром, ручная проверка GitHub Releases.
-- Профиль устройства, тестовые записи протокола и режим диагностики для неизвестных моделей.
+- Recover missed playback gestures and automatic pauses without reconnecting Bluetooth.
+- Manage noise control, listening modes, EQ, audio sources and power.
+- Track listening time and estimate battery life for each pair of headphones.
+- Use the English or Russian interface, preview diagnostic reports and check GitHub Releases manually.
+- Test the device profile with protocol fixtures and use passive diagnostics for unknown models.
 
-Сборка подписана ad hoc, без нотарификации Apple. Сверьте SHA-256 и следуйте [инструкции Apple](https://support.apple.com/en-us/102445) при первом запуске. Пользователям локальной 0.6.0 нужно завершить старую версию перед запуском новой. Для нового идентификатора macOS может повторно запросить Bluetooth. Проверьте настройку автозапуска.
+The build used an ad hoc signature and was not notarized by Apple. Users upgrading from a local 0.6.0 build needed to quit the older version, verify the checksum and check Bluetooth permission and login items after the bundle identifier changed.

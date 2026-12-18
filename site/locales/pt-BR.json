@@ -62,12 +62,10 @@
     [
       "Funciona com outros modelos?",
       "Só o WH-1000XM6 tem um perfil de controle. Mantenha o nome Bluetooth de fábrica. Para outros dispositivos de áudio detectados, o XMDial só oferece diagnóstico passivo."
-    ],
-    [
-      "Quais dados ficam no meu Mac?",
-      "O XMDial lê alguns eventos Bluetooth e usa a API privada MediaRemote. As sessões dos últimos 30 dias ficam no Mac sem os nomes das músicas. Sem acesso ao microfone ou telemetria. O app só consulta atualizações no GitHub quando você pede."
     ]
   ],
+  "privacy_question": "Quais dados ficam no meu Mac?",
+  "privacy_answer": "O XMDial lê alguns eventos Bluetooth e usa a API privada MediaRemote. As sessões dos últimos 30 dias ficam no Mac sem os nomes das músicas. Sem acesso ao microfone ou telemetria. O app só consulta atualizações no GitHub quando você pede.",
   "join_title": "Ajude a melhorar o XMDial",
   "join_owner": "Usa outro modelo de fone de ouvido da Sony? Informe o modelo, a versão do firmware e os recursos que você pode testar. Não precisa saber programar.",
   "join_code": "Aceitamos pull requests para incluir outros modelos, corrigir erros e melhorar a interface, as traduções ou a documentação.",

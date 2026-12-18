@@ -42,7 +42,13 @@ XMDial erkennt Gesten über einen separaten Sony-Kanal. Gibt es Hinweise darauf,
 - Ändere Bass und zehn EQ-Bänder. Beim Speichern wird der gewählte benutzerdefinierte Speicherplatz im Kopfhörer überschrieben.
 - Für einen eigenen Abschaltzeitraum nach dem Absetzen (1–1440 Minuten) müssen Mac und XMDial aktiv bleiben. Die 15 Minuten von Sony funktionieren unabhängig davon. ∞ deaktiviert das Abschalten dauerhaft am Kopfhörer, bis du es wieder einschaltest.
 
+<a name="privacy"></a>
+
+## Berechtigungen und Datenschutz
+
 Die Akkuprognose passt sich deinem Verbrauch an. Die Hörzeit auf diesem Mac zählt nur bei aufgesetztem Kopfhörer. Sitzungen der letzten 30 Tage bleiben lokal, ohne Titelnamen. XMDial liest gefilterte Bluetooth-Ereignisse und nutzt die private MediaRemote-API. Unter **Einstellungen → Diagnose** kannst du den Bericht vor dem Teilen prüfen. Die Updateprüfung bei GitHub erfolgt nur auf Wunsch.
+
+Um doppelte Befehle zu vermeiden, liest XMDial die Bluetooth-Ereignisse der letzten sechs Stunden und danach laufend neue Ereignisse. Es greift weder auf das Mikrofon zu noch zeichnet es Ton auf. Es sendet keine Telemetrie oder Diagnoseberichte. Bei der Updateprüfung kann GitHub deine IP-Adresse sehen. Updates werden nicht automatisch heruntergeladen oder installiert.
 
 ## Hilf mit bei XMDial
 
@@ -52,7 +58,7 @@ Wir freuen uns über Pull Requests für weitere Modelle, Fehlerbehebungen und Ve
 
 Bevor wir deinen Beitrag übernehmen, musst du der kommerziellen Nutzung ohne Umsatzbeteiligung zustimmen. [CLA 1.0 (EN)](CLA.md)
 
-[Modell vorschlagen](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Geräteprofil hinzufügen (RU)](docs/adding-device-support.md) · [So kannst du mithelfen (RU)](CONTRIBUTING.md)
+[Modell vorschlagen](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Geräteprofil hinzufügen (RU)](docs/adding-device-support.md) · [So kannst du mithelfen (EN)](.github/CONTRIBUTING.md)
 
 ## Selbst kompilieren mit den Xcode Command Line Tools, Swift 6.1+ und Python 3
 

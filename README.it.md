@@ -42,7 +42,13 @@ Apri **Gesti** e tocca due volte il padiglione. **Tramite macOS** indica che è 
 - Regola i bassi e le dieci bande dell’equalizzatore. Il salvataggio sovrascrive il profilo personalizzato selezionato sulle cuffie.
 - Per spegnere le cuffie dopo un intervallo personalizzato da 1 a 1440 minuti, lascia XMDial connesso e il Mac attivo. Il timer Sony da 15 minuti funziona anche senza Mac. Il pulsante ∞ disattiva lo spegnimento automatico direttamente sulle cuffie.
 
+<a name="privacy"></a>
+
+## Autorizzazioni e privacy
+
 La stima dell’autonomia si adatta ai consumi. XMDial conta l’ascolto su questo Mac mentre indossi le cuffie. Conserva in locale 30 giorni di sessioni senza titoli dei brani. Legge eventi Bluetooth filtrati e usa l’API privata MediaRemote. Controlla il rapporto in **Impostazioni → Diagnostica** prima di condividerlo. La verifica degli aggiornamenti su GitHub è manuale.
+
+Per evitare comandi duplicati, XMDial legge gli eventi Bluetooth delle ultime sei ore e poi quelli nuovi in tempo reale. Non usa il microfono, non registra audio e non invia dati di telemetria o rapporti diagnostici. Quando verifichi la disponibilità di aggiornamenti, GitHub può vedere il tuo indirizzo IP. Gli aggiornamenti non vengono scaricati né installati automaticamente.
 
 ## Aiutaci a migliorare XMDial
 
@@ -52,7 +58,7 @@ Accogliamo volentieri le pull request per aggiungere il supporto ad altri modell
 
 Per integrare le tue modifiche serve il tuo consenso all’uso commerciale senza partecipazione ai ricavi. [CLA 1.0 (EN)](CLA.md)
 
-[Proponi un modello](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Aggiungere un profilo dispositivo (RU)](docs/adding-device-support.md) · [Come contribuire (RU)](CONTRIBUTING.md)
+[Proponi un modello](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Aggiungere un profilo dispositivo (RU)](docs/adding-device-support.md) · [Come contribuire (EN)](.github/CONTRIBUTING.md)
 
 ## Compilazione con Xcode Command Line Tools, Swift 6.1 o successivo e Python 3
 

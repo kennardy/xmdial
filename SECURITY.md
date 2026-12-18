@@ -1,9 +1,11 @@
-# Сообщения о проблемах безопасности
+# Reporting a security issue
 
-Для сообщений об уязвимостях используйте [закрытый канал GitHub Security Advisories](https://github.com/kennardy/xmdial/security/advisories/new), если он доступен. Если кнопки закрытого отчёта нет, откройте Issue с просьбой организовать приватную связь без технических подробностей.
+[Русский](SECURITY.ru.md)
 
-Укажите затронутую версию, условия и возможные последствия. Не отправляйте адреса Bluetooth, данные учётных записей, полные журналы или содержимое личных файлов. Дождитесь согласования исправления перед публичным описанием уязвимости.
+Use [private vulnerability reporting on GitHub](https://github.com/kennardy/xmdial/security/advisories/new) if available. If you cannot open a private report, request a private contact channel in an issue. Keep technical details out of the public issue.
 
-В первую очередь рассматриваем сообщения о текущей стабильной версии. Для проверки сборки используйте SHA-256 из того же релиза и сопоставляйте исходники с тегом версии. Контрольная сумма позволяет проверить целостность скачанного файла. Подпись ad hoc не удостоверяет личность автора. Сборка не прошла нотарификацию Apple. При неожиданном предупреждении об угрозе остановите запуск.
+Include the affected version, conditions and potential impact. Omit Bluetooth addresses, account information, full logs and personal files. Coordinate a fix before publishing details.
 
-Приложение использует неофициальный канал Sony и частный API macOS. Сетевой запрос обновлений выполняется по нажатию. Отчёт диагностик не отправляется автоматически. Подробности приведены в [описании архитектуры](docs/architecture.md).
+Reports affecting the latest stable version take priority. Use the SHA-256 file from the same release to check the downloaded ZIP, and match the source code to the release tag. The ad hoc signature does not establish the author's identity. Apple has not notarized this build. Stop if macOS reports a threat.
+
+XMDial uses an unofficial Sony communication channel and a private macOS API. Update checks run on request. The app does not send diagnostic reports automatically. See [Permissions and privacy](README.md#permissions-and-privacy) and the [architecture notes in Russian](docs/architecture.md).

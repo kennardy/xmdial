@@ -55,7 +55,7 @@ Requires Apple Silicon and macOS 14 or newer. The device profile matches the ori
 
 ## Install
 
-Free for personal and work use. No account, ads, subscription or telemetry. You can [build from source](CONTRIBUTING.md).
+Free for personal and work use. No account, ads, subscription or telemetry. You can [build from source](.github/CONTRIBUTING.md).
 
 1. Download `XMDial-1.0.0-macOS-arm64.zip` and its `.sha256` file from [Releases](https://github.com/kennardy/xmdial/releases). In the download directory, run `shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256`. Stop if it fails.
 2. Unzip and move **XMDial.app** into Applications. Quit any earlier XMDial build before opening it.
@@ -63,6 +63,8 @@ Free for personal and work use. No account, ads, subscription or telemetry. You 
 4. Allow Bluetooth, connect the headphones normally and click the headphones icon in the menu bar. Choose **Gestures** to see how a command was handled.
 
 Upgrading from the local 0.6.0 build? The first recognized pair inherits unassigned local history and gesture preferences. Timer preferences keep their existing per-pair keys. The public bundle has a new identifier. Check login items and grant Bluetooth access again if prompted.
+
+<a name="privacy"></a>
 
 ## Permissions and privacy
 
@@ -104,7 +106,7 @@ We welcome pull requests for new headphone models, bug fixes and improvements to
 
 Before we merge your changes, you must agree to commercial use of your contribution without revenue sharing. [CLA 1.0 (EN)](CLA.md)
 
-[Suggest a model](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Add a device profile (RU)](docs/adding-device-support.md) · [How to contribute (RU)](CONTRIBUTING.md)
+[Suggest a model](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Add a device profile (RU)](docs/adding-device-support.md) · [How to contribute](.github/CONTRIBUTING.md)
 
 ## License and contribution terms
 

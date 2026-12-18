@@ -1,25 +1,28 @@
-name: Ошибка
-description: Сообщить о сбое XMDial
+name: Bug report / Ошибка
+description: Report a problem with XMDial / Сообщить о сбое XMDial
 body:
   - type: markdown
     attributes:
-      value: "Не прикладывайте адреса устройств, имена, системные логи или пути. Просмотрите диагностику перед публикацией."
+      value: |
+        Review diagnostics before sharing. Omit device addresses, names, system logs and paths.
+
+        Проверьте диагностику перед публикацией. Не прикладывайте адреса устройств, имена, системные логи или пути.
   - type: textarea
     id: steps
     attributes:
-      label: Как воспроизвести
-      description: Укажите действие, ожидаемое поведение и фактический результат.
+      label: Steps to reproduce / Как воспроизвести
+      description: What did you do, what did you expect and what happened? / Что вы сделали, чего ожидали и что произошло?
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
-      label: Окружение
-      description: Модель, прошивка, версии macOS и XMDial, плеер, режим Multipoint.
+      label: Environment / Окружение
+      description: Headphones, firmware, macOS and XMDial versions, player and Multipoint status. / Модель, прошивка, версии macOS и XMDial, плеер, режим Multipoint.
     validations:
       required: true
   - type: textarea
     id: diagnostic
     attributes:
-      label: Проверенный отчёт XMDial
+      label: Reviewed XMDial report / Проверенный отчёт XMDial
       render: text

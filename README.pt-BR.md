@@ -42,7 +42,13 @@ Abra **Gestos** e dê dois toques no fone direito. **Via macOS** indica que o XM
 - Ajuste os graves e as dez bandas do equalizador. Ao salvar, o app substitui o perfil personalizado selecionado nos fones.
 - Para desligar os fones de 1 a 1440 minutos após tirá-los, mantenha o Mac ativo e o XMDial conectado. O timer de 15 minutos da Sony funciona sem o Mac. O botão ∞ desativa o desligamento automático nos próprios fones até você reativá-lo.
 
+<a name="privacy"></a>
+
+## Permissões e privacidade
+
 A estimativa da autonomia se adapta ao consumo. O XMDial conta o tempo de reprodução no Mac enquanto você usa os fones. Os últimos 30 dias de sessões ficam no Mac, sem os títulos das faixas. O app lê eventos filtrados do Bluetooth e usa a API privada MediaRemote. Confira o relatório em **Ajustes → Diagnóstico** antes de compartilhá-lo. A busca de atualizações no GitHub é manual.
+
+Para evitar comandos duplicados, o XMDial lê os eventos de Bluetooth das últimas seis horas e, em seguida, acompanha os novos eventos em tempo real. O app não usa o microfone, não grava áudio nem envia telemetria ou relatórios de diagnóstico. Ao buscar atualizações, o GitHub pode ver seu endereço IP. O download e a instalação são manuais.
 
 ## Ajude a melhorar o XMDial
 
@@ -52,7 +58,7 @@ Aceitamos pull requests para incluir outros modelos, corrigir erros e melhorar a
 
 Antes de incorporarmos suas alterações, você precisa autorizar o uso comercial sem participação na receita. [CLA 1.0 (EN)](CLA.md)
 
-[Sugerir um modelo](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Adicionar um perfil de dispositivo (RU)](docs/adding-device-support.md) · [Como contribuir (RU)](CONTRIBUTING.md)
+[Sugerir um modelo](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Adicionar um perfil de dispositivo (RU)](docs/adding-device-support.md) · [Como contribuir (EN)](.github/CONTRIBUTING.md)
 
 ## Compilação com Xcode Command Line Tools, Swift 6.1 ou posterior e Python 3
 

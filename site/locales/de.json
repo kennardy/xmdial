@@ -59,12 +59,10 @@
     [
       "Funktioniert XMDial mit anderen Modellen?",
       "Nur das WH-1000XM6 hat ein Steuerprofil. Behalte den ursprünglichen Bluetooth-Namen bei. Für andere erkannte Audiogeräte gibt es nur eine passive Diagnose."
-    ],
-    [
-      "Was bleibt auf meinem Mac?",
-      "XMDial liest ausgewählte Bluetooth-Ereignisse und nutzt die private MediaRemote-API. Hörzeiten bleiben 30 Tage lokal gespeichert, ohne Songtitel. Kein Mikrofonzugriff, keine Telemetrie. XMDial sucht nur auf Wunsch bei GitHub nach Updates."
     ]
   ],
+  "privacy_question": "Was bleibt auf meinem Mac?",
+  "privacy_answer": "XMDial liest ausgewählte Bluetooth-Ereignisse und nutzt die private MediaRemote-API. Hörzeiten bleiben 30 Tage lokal gespeichert, ohne Songtitel. Kein Mikrofonzugriff, keine Telemetrie. XMDial sucht nur auf Wunsch bei GitHub nach Updates.",
   "manual": "Anleitung",
   "issues": "Problem melden",
   "notices": "Hinweise zu Drittanbietern",

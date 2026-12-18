@@ -59,12 +59,10 @@
     [
       "Puis-je utiliser un autre casque ?",
       "Seul le WH-1000XM6 possède un profil de commande. Conservez le nom Bluetooth d’origine. Les autres appareils audio détectés bénéficient uniquement du diagnostic passif."
-    ],
-    [
-      "Que conserve XMDial sur mon Mac ?",
-      "XMDial lit certains événements Bluetooth et utilise l’API privée MediaRemote. Il conserve 30 jours de sessions en local sans le titre des morceaux. Aucun accès au micro, aucune télémétrie. L’app consulte GitHub sur demande pour les mises à jour."
     ]
   ],
+  "privacy_question": "Que conserve XMDial sur mon Mac ?",
+  "privacy_answer": "XMDial lit certains événements Bluetooth et utilise l’API privée MediaRemote. Il conserve 30 jours de sessions en local sans le titre des morceaux. Aucun accès au micro, aucune télémétrie. L’app consulte GitHub sur demande pour les mises à jour.",
   "manual": "Guide d’utilisation",
   "issues": "Signaler un problème",
   "notices": "Mentions relatives aux tiers",

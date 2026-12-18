@@ -72,7 +72,13 @@
     </section>
     <section class="faq wrap" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">$faq</h2>
-      <div>$question_list</div>
+      <div>
+        $question_list
+        <details id="privacy">
+          <summary>$privacy_question {icon:plus}</summary>
+          <p>$privacy_answer <a href="${readme}#privacy">$manual</a></p>
+        </details>
+      </div>
     </section>
     <section class="contribute wrap" id="contribute" aria-labelledby="contribute-title">
       <div>
@@ -83,6 +89,6 @@
       </div>
       <nav aria-labelledby="contribute-title">
         <a class="button primary" href="$github/issues/new?template=device_support.yml">{icon:headphones}$join_request</a>
-        <a class="text-link" href="$github/blob/main/CONTRIBUTING.md" hreflang="ru">{icon:brand-github}$join_guide {icon:arrow-up-right}</a>
+        <a class="text-link" href="$github/blob/main/$contributing" hreflang="$contributing_lang">{icon:brand-github}$join_guide {icon:arrow-up-right}</a>
       </nav>
     </section>

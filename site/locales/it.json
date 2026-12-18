@@ -62,12 +62,10 @@
     [
       "Posso usare altre cuffie?",
       "Solo le WH-1000XM6 hanno un profilo di controllo. Mantieni il nome Bluetooth di fabbrica. Per gli altri dispositivi audio rilevati è disponibile solo la diagnostica passiva."
-    ],
-    [
-      "Quali dati restano sul Mac?",
-      "XMDial legge alcuni eventi Bluetooth e usa l’API privata MediaRemote. Conserva in locale le sessioni degli ultimi 30 giorni senza titoli dei brani. Non usa il microfono né invia telemetria. Verifica gli aggiornamenti su GitHub solo su richiesta."
     ]
   ],
+  "privacy_question": "Quali dati restano sul Mac?",
+  "privacy_answer": "XMDial legge alcuni eventi Bluetooth e usa l’API privata MediaRemote. Conserva in locale le sessioni degli ultimi 30 giorni senza titoli dei brani. Non usa il microfono né invia telemetria. Verifica gli aggiornamenti su GitHub solo su richiesta.",
   "join_title": "Aiutaci a migliorare XMDial",
   "join_owner": "Hai un altro modello di cuffie Sony? Indicaci il modello, la versione del firmware e le funzioni che puoi provare. Non serve saper programmare.",
   "join_code": "Accogliamo volentieri le pull request per aggiungere il supporto ad altri modelli, correggere errori e migliorare l’interfaccia, le traduzioni o la documentazione.",

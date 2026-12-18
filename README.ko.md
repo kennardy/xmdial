@@ -42,7 +42,13 @@ XMDial는 Sony의 별도 제어 채널로 제스처를 감지합니다. Mac에�
 - 저음과 이퀄라이저 10개 대역을 조절할 수 있습니다. 저장하면 헤드폰에서 선택한 사용자 설정을 덮어씁니다.
 - 헤드폰을 벗은 뒤 전원이 꺼질 때까지 1~1440분으로 시간을 지정할 수 있습니다. 직접 지정한 타이머를 쓰려면 Mac이 잠자기 상태로 전환되지 않도록 하고 XMDial 연결을 유지하세요. Sony 기본값인 15분은 Mac 없이도 작동합니다. ∞를 선택하면 Mac과 연결이 끊겨도 자동 전원 끄기가 비활성화된 상태로 유지됩니다.
 
-배터리 사용 시간은 실제 소모량에 따라 보정됩니다. 헤드폰을 착용하고 이 Mac에서 재생한 시간만 집계합니다. 최근 30일간의 기록은 곡 제목 없이 Mac에 저장됩니다. XMDial는 필터링된 Bluetooth 이벤트와 비공개 MediaRemote API를 사용합니다. 보고서를 공유하기 전에 **설정 → 진단**에서 내용을 확인하세요. GitHub 업데이트는 요청할 때만 확인합니다.
+<a name="privacy"></a>
+
+## 권한 및 개인정보 보호
+
+배터리 사용 시간은 실제 소모량에 따라 보정됩니다. 헤드폰을 착용하고 이 Mac에서 재생한 시간만 집계합니다. 최근 30일간의 기록은 곡 제목 없이 Mac에 저장됩니다. XMDial은 필터링된 Bluetooth 이벤트와 비공개 MediaRemote API를 사용합니다. 보고서를 공유하기 전에 **설정 → 진단**에서 내용을 확인하세요. GitHub 업데이트는 요청할 때만 확인합니다.
+
+명령이 중복되는 것을 막기 위해 XMDial은 지난 6시간의 Bluetooth 이벤트를 읽은 다음 새 이벤트를 실시간으로 확인합니다. 마이크를 사용하거나 소리를 녹음하지 않으며 사용 통계나 진단 보고서를 전송하지 않습니다. 업데이트를 확인하면 GitHub에서 IP 주소를 볼 수 있습니다. 업데이트는 자동으로 다운로드되거나 설치되지 않습니다.
 
 ## XMDial을 함께 개선해요
 
@@ -52,7 +58,7 @@ XMDial는 Sony의 별도 제어 채널로 제스처를 감지합니다. Mac에�
 
 변경 사항을 반영하려면 수익 배분 없이 기여 내용을 상업적으로 사용하는 데 동의해야 합니다. [CLA 1.0 (EN)](CLA.md)
 
-[모델 제안하기](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [기기 프로필 추가 방법 (RU)](docs/adding-device-support.md) · [참여 방법 (RU)](CONTRIBUTING.md)
+[모델 제안하기](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [기기 프로필 추가 방법 (RU)](docs/adding-device-support.md) · [참여 방법 (EN)](.github/CONTRIBUTING.md)
 
 ## 직접 빌드하기 · Xcode Command Line Tools, Swift 6.1 이상, Python 3
 

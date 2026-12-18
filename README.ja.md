@@ -42,7 +42,13 @@ XMDial はソニー独自の制御用チャンネルでジェスチャーを検�
 - 低音とイコライザーの 10 バンドを調整できます。保存するとヘッドホン側で選んだカスタム設定が上書きされます。
 - 外してから電源が切れるまでの時間を 1～1440 分に設定できます。独自のタイマーを使う間は Mac をスリープさせず、XMDial の接続を維持してください。ソニー標準の 15 分は単独で機能します。∞ を選ぶと Mac との接続を切った後も自動電源オフは無効のままです。
 
+<a name="privacy"></a>
+
+## アクセス権とプライバシー
+
 バッテリーの残り時間は実際の消費量に応じて補正されます。ヘッドホンを装着してこの Mac で再生した時間を数え、曲名を含まない直近 30 日分の履歴を Mac に保存します。XMDial は抽出した Bluetooth イベントと非公開の MediaRemote API を利用します。レポートは共有前に「**設定 → 診断**」で確認できます。GitHub での更新確認は手動です。
+
+操作の重複を防ぐため、XMDial は過去 6 時間分の Bluetooth イベントを読み取り、その後は新しいイベントをリアルタイムで確認します。マイクの使用や録音は行わず、利用状況や診断レポートも送信しません。更新を確認すると、GitHub に IP アドレスが伝わります。更新のダウンロードとインストールは手動です。
 
 ## XMDial の開発にご協力ください
 
@@ -52,7 +58,7 @@ XMDial はソニー独自の制御用チャンネルでジェスチャーを検�
 
 変更を取り込むには、収益の分配を伴わない商用利用への同意が必要です。 [CLA 1.0 (EN)](CLA.md)
 
-[機種を提案する](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [デバイスプロファイルの追加方法 (RU)](docs/adding-device-support.md) · [開発に参加するには (RU)](CONTRIBUTING.md)
+[機種を提案する](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [デバイスプロファイルの追加方法 (RU)](docs/adding-device-support.md) · [開発に参加するには (EN)](.github/CONTRIBUTING.md)
 
 ## ソースからのビルド（Xcode Command Line Tools、Swift 6.1 以降、Python 3）
 

@@ -42,7 +42,13 @@ XMDial 透過 Sony 獨立的控制通道接收手勢。當 Mac 疑似收不到�
 - 調整低音與十段等化器。儲存時會覆寫耳機上所選的自訂設定。
 - 可設定取下耳機後 1 至 1440 分鐘自動關機。使用自訂時間時，請讓 Mac 保持喚醒，並維持 XMDial 連線。Sony 預設的 15 分鐘計時器可獨立運作。按下 ∞ 會停用耳機本身的自動關機功能，與 Mac 中斷連線後設定仍會保留。
 
+<a name="privacy"></a>
+
+## 權限與隱私權
+
 剩餘播放時間會依實際耗電情形調整。XMDial 只計算戴著耳機在這台 Mac 上播放的時間。最近 30 天的紀錄儲存在本機，不會儲存曲名。App 會讀取篩選過的藍牙事件並使用非公開的 MediaRemote API。分享前可在「**設定 → 診斷**」預覽報告。只有手動檢查更新時才會向 GitHub 查詢版本。
+
+為了避免重複傳送指令，XMDial 會讀取過去 6 小時的藍牙事件，之後即時查看新事件。App 不會使用麥克風、錄音，或傳送遙測資料和診斷報告。檢查更新時，GitHub 可以看到你的 IP 位址。App 不會自動下載或安裝更新。
 
 ## 一起改善 XMDial
 
@@ -52,7 +58,7 @@ XMDial 透過 Sony 獨立的控制通道接收手勢。當 Mac 疑似收不到�
 
 合併前，你需要同意將貢獻用於商業用途，且不參與收益分配。 [CLA 1.0 (EN)](CLA.md)
 
-[建議支援新型號](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [新增裝置設定檔 (RU)](docs/adding-device-support.md) · [如何參與 (RU)](CONTRIBUTING.md)
+[建議支援新型號](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [新增裝置設定檔 (RU)](docs/adding-device-support.md) · [如何參與 (EN)](.github/CONTRIBUTING.md)
 
 ## 從原始碼建置（Xcode Command Line Tools、Swift 6.1 以上版本、Python 3）
 

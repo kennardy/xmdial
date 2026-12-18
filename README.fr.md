@@ -42,7 +42,13 @@ Ouvrez **Gestes** et touchez deux fois l’écouteur. **Via macOS** indique une 
 - Ajustez les basses et les dix bandes de l’égaliseur. L’enregistrement remplace le réglage personnalisé sélectionné dans le casque.
 - Un délai personnalisé de 1 à 1 440 minutes après le retrait nécessite que le Mac reste éveillé et XMDial connecté. Le délai Sony de 15 minutes fonctionne seul. Le bouton ∞ désactive l’arrêt automatique sur le casque, même sans Mac.
 
+<a name="privacy"></a>
+
+## Autorisations et confidentialité
+
 L’autonomie estimée s’affine selon votre usage. XMDial compte le temps d’écoute sur ce Mac lorsque vous portez le casque et conserve 30 jours de sessions en local, sans titre de morceau. L’app consulte les événements Bluetooth filtrés et utilise l’API privée MediaRemote. Vérifiez le rapport sous **Réglages → Diagnostic** avant de le partager. La recherche de mises à jour sur GitHub est manuelle.
+
+Pour éviter les commandes en double, XMDial lit les événements Bluetooth des six dernières heures, puis les nouveaux événements en temps réel. L’app n’utilise pas le micro, n’enregistre aucun son et n’envoie ni télémétrie ni rapport de diagnostic. GitHub peut voir votre adresse IP lors de la recherche de mises à jour. Le téléchargement et l’installation restent manuels.
 
 ## Contribuez à XMDial
 
@@ -52,7 +58,7 @@ Vos pull requests sont les bienvenues pour prendre en charge d’autres modèles
 
 Avant d’intégrer vos modifications, nous vous demandons d’accepter leur utilisation commerciale sans partage des revenus. [CLA 1.0 (EN)](CLA.md)
 
-[Proposer un modèle](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Ajouter un profil d’appareil (RU)](docs/adding-device-support.md) · [Comment contribuer (RU)](CONTRIBUTING.md)
+[Proposer un modèle](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Ajouter un profil d’appareil (RU)](docs/adding-device-support.md) · [Comment contribuer (EN)](.github/CONTRIBUTING.md)
 
 ## Compilation avec les Xcode Command Line Tools, Swift 6.1 ou ultérieur et Python 3
 

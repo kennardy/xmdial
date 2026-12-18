@@ -1,15 +1,15 @@
-name: Предложение
-description: Предложить изменение поведения или интерфейса
+name: Feature request / Предложение
+description: Suggest a feature or a change to the interface / Предложить изменение поведения или интерфейса
 body:
   - type: textarea
     id: use
     attributes:
-      label: В какой ситуации нужна функция
+      label: When would you use this feature? / В какой ситуации нужна функция?
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
-      label: Какой результат вы хотите получить
+      label: What would you like to happen? / Какой результат вы хотите получить?
     validations:
       required: true

@@ -218,6 +218,8 @@ def page(lang, raw, local, published=False, guide=False):
         disclaimer=strings["Independent software. Not affiliated with Sony."],
         toggle=strings["Play / Pause"],
         readme=GITHUB + "/blob/main/README" + ("" if lang == "en" else "." + lang) + ".md",
+        contributing="CONTRIBUTING.md" if lang == "ru" else ".github/CONTRIBUTING.md",
+        contributing_lang="ru" if lang == "ru" else "en",
     )
     if guide:
         image = f"{assets}screens/{lang}-gestures.webp"

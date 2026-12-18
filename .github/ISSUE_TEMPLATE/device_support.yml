@@ -1,16 +1,16 @@
-name: Поддержка модели / Device support
-description: Предложить модель или помочь с проверкой / Suggest a model or help test it
+name: Device support / Поддержка модели
+description: Suggest a model or help test it / Предложить модель или помочь с проверкой
 body:
   - type: input
     id: model
     attributes:
-      label: Заводская модель и версия прошивки / Model and firmware version
+      label: Model and firmware version / Модель и версия прошивки
     validations:
       required: true
   - type: textarea
     id: scope
     attributes:
-      label: Какие функции нужны и что вы готовы проверить? / Which features do you need or want to test?
-      description: Не добавляйте адреса, дампы Bluetooth и персональные имена устройств. Please omit addresses, Bluetooth dumps and personal device names.
+      label: Which features do you need or want to test? / Какие функции нужны и что вы готовы проверить?
+      description: Please omit addresses, Bluetooth dumps and personal device names. / Не добавляйте адреса, дампы Bluetooth и личные имена устройств.
     validations:
       required: true

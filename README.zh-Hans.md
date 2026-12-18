@@ -42,7 +42,13 @@ XMDial 通过索尼独立的控制通道接收手势。如果检测到 Mac 可�
 - 调整低音和十段均衡器。保存时会覆盖耳机中选定的自定义预设。
 - 可设定摘下耳机 1 到 1440 分钟后自动关机。使用自定义时间时，Mac 需保持唤醒，XMDial 也要保持连接。索尼默认的 15 分钟定时无需 Mac。点按 ∞ 会关闭耳机本身的自动关机功能，断开 Mac 后设置仍然有效。
 
+<a name="privacy"></a>
+
+## 权限与隐私
+
 剩余续航时间会根据实际耗电情况调整。XMDial 只统计戴着耳机在这台 Mac 上播放的时间，最近 30 天的记录保存在本机，不保存歌名。应用会读取筛选后的蓝牙事件并使用非公开的 MediaRemote API。分享前可在「**设置 → 诊断**」中预览报告。只有手动检查更新时才会向 GitHub 查询版本。
+
+为避免重复发送指令，XMDial 会读取过去 6 小时内的蓝牙事件，之后实时查看新事件。应用不会使用麦克风、录音或发送遥测数据和诊断报告。检查更新时，GitHub 可以看到你的 IP 地址。应用不会自动下载或安装更新。
 
 ## 一起改进 XMDial
 
@@ -52,7 +58,7 @@ XMDial 通过索尼独立的控制通道接收手势。如果检测到 Mac 可�
 
 合并前，你需要同意将贡献用于商业用途且不参与收入分成。 [CLA 1.0 (EN)](CLA.md)
 
-[建议支持新型号](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [添加设备配置文件 (RU)](docs/adding-device-support.md) · [如何参与 (RU)](CONTRIBUTING.md)
+[建议支持新型号](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [添加设备配置文件 (RU)](docs/adding-device-support.md) · [如何参与 (EN)](.github/CONTRIBUTING.md)
 
 ## 从源代码构建（Xcode Command Line Tools、Swift 6.1 或更高版本、Python 3）
 

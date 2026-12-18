@@ -59,12 +59,10 @@
     [
       "¿Sirve para otros modelos?",
       "Solo los WH-1000XM6 tienen un perfil de control. Conserva el nombre Bluetooth de fábrica. Para otros dispositivos de audio detectados solo hay diagnóstico pasivo."
-    ],
-    [
-      "¿Qué datos se guardan en mi Mac?",
-      "XMDial lee ciertos eventos Bluetooth y utiliza la API privada MediaRemote. Conserva localmente 30 días de sesiones sin títulos de canciones. No accede al micrófono ni envía telemetría. Solo busca actualizaciones en GitHub cuando lo solicitas."
     ]
   ],
+  "privacy_question": "¿Qué datos se guardan en mi Mac?",
+  "privacy_answer": "XMDial lee ciertos eventos Bluetooth y utiliza la API privada MediaRemote. Conserva localmente 30 días de sesiones sin títulos de canciones. No accede al micrófono ni envía telemetría. Solo busca actualizaciones en GitHub cuando lo solicitas.",
   "manual": "Guía de uso",
   "issues": "Informar de un problema",
   "notices": "Avisos de terceros",

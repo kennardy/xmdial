@@ -38,7 +38,7 @@ jobs:
       - name: Подготовка сайта и проверка локальных ссылок
         run: |
           python3 site/build.py --out .build/pages ${{ inputs.direct_downloads && '--published' || '' }}
-          python3 scripts/check-pages.py .build/pages
+          python3 scripts/check-pages.py .build/pages ${{ inputs.direct_downloads && '--published' || '' }}
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: .build/pages

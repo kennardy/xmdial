@@ -3,6 +3,8 @@
 
 import argparse
 import json
+import plistlib
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -10,6 +12,7 @@ from xml.etree import ElementTree
 
 PROJECT = Path(__file__).resolve().parents[1]
 BASE = "https://kennardy.github.io/xmdial/"
+GITHUB = "https://github.com/kennardy/xmdial"
 
 
 def require(condition, message):
@@ -82,14 +85,39 @@ class Page(HTMLParser):
         require(not missing, f"{self.path}: нет обычных ссылок на страницы {missing}")
 
 
-def check(root):
+def check_readmes(paths, version, package):
+    names = {code: "README.md" if code == "en" else f"README.{code}.md" for code in paths}
+    expected = set(names.values())
+    actual = {file.name for file in PROJECT.glob("README*.md")}
+    require(actual == expected, f"Набор README не совпадает с языками приложения: {sorted(actual ^ expected)}")
+    for code, name in names.items():
+        text = (PROJECT / name).read_text(encoding="utf-8")
+        links = set(re.findall(r"\]\(([^)\s]+)\)", text))
+        home = BASE + paths[code]
+        required = (expected - {name}) | {home, home + "#install", home + "touch-controls/"}
+        require(required <= links, f"{name}: отсутствуют ссылки {sorted(required - links)}")
+        require(text.count('<a name="privacy"></a>') == 1, f"{name}: проверьте якорь раздела #privacy")
+        require(f"`{package}`" in text and f"shasum -a 256 -c {package}.sha256" in text
+                and f"scripts/package.sh v{version}" in text.splitlines(),
+                f"{name}: сверьте имя архива, проверку SHA-256 и команду сборки с версией {version}")
+    return names
+
+
+def check(root, published=False):
     notices = root / "assets/notices"
-    for source, dest in (("LICENSE", "license.txt"), ("CLA.md", "cla.txt")):
+    for source, dest in (("LICENSE", "license.txt"), ("CLA.md", "cla.txt"),
+                         ("THIRD_PARTY_NOTICES.md", "notices.txt")):
         require((notices / dest).read_bytes() == (PROJECT / source).read_bytes(),
                 f"На сайте другая редакция документа {source}")
     locales = {path.stem for path in (PROJECT / "Sources/Resources").glob("*.lproj")}
     require("en" in locales, "Не найдены локализации приложения")
     paths = {code: ("" if code == "en" else f"{code}/") for code in sorted(locales)}
+    info = plistlib.loads((PROJECT / "Sources/Resources/Info.plist").read_bytes())
+    version = info["CFBundleShortVersionString"]
+    package = f"XMDial-{version}-macOS-arm64.zip"
+    archive = f"{GITHUB}/releases/download/v{version}/{package}"
+    source_url = f"{GITHUB}/archive/refs/tags/v{version}.zip"
+    readmes = check_readmes(paths, version, package)
     groups = {}
     files = {}
     for suffix in ("", "touch-controls/"):
@@ -114,6 +142,7 @@ def check(root):
         expected = groups[url]
         require(page.one("html").get("lang") == lang, f"{file}: неверный lang")
         page.one("h1")
+        page.one("a", href=f"{GITHUB}/blob/main/{readmes[lang]}")
         license_link = page.one("a", rel="license", hreflang="en")
         require((file.parent / license_link["href"]).resolve() == notices / "license.txt",
                 f"{file}: ссылка ведёт не к лицензии проекта")
@@ -143,12 +172,27 @@ def check(root):
         kind = "TechArticle" if url.endswith("/touch-controls/") else "SoftwareApplication"
         require(schema.get("@type") == kind and schema.get("url") == url and schema.get("description") == desc,
                 f"{file}: JSON-LD не совпадает со страницей")
+        if kind == "SoftwareApplication":
+            page.one("section", id="install")
+            page.one("section", id="faq")
+            page.one("details", id="privacy")
+            page.one("a", href=f"{GITHUB}/blob/main/{readmes[lang]}#privacy")
+            contributor = "CONTRIBUTING.md" if lang == "ru" else ".github/CONTRIBUTING.md"
+            page.one("a", href=f"{GITHUB}/blob/main/{contributor}", hreflang="ru" if lang == "ru" else "en")
+            require(schema.get("softwareVersion") == version, f"{file}: неверная версия приложения")
+            if published:
+                for href in (archive, archive + ".sha256", source_url):
+                    require("download" in page.one("a", href=href), f"{file}: нет загрузки {href}")
+                require(f"shasum -a 256 -c {package}.sha256" in file.read_text(encoding="utf-8"),
+                        f"{file}: устаревшая команда проверки SHA-256")
         related = {path for path, (code, _, _) in files.items() if code == lang}
         page.validate_links(root, translations | related, pages)
-    print(f"Проверено страниц: {len(files)}. Языки, ссылки, Open Graph и sitemap.xml согласованы.")
+    print(f"Проверено страниц: {len(files)}, README: {len(readmes)}. Языки, ссылки, Open Graph и sitemap.xml согласованы.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    check(parser.parse_args().directory.resolve())
+    parser.add_argument("--published", action="store_true", help="Проверить прямые ссылки на файлы релиза")
+    args = parser.parse_args()
+    check(args.directory.resolve(), args.published)

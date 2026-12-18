@@ -42,7 +42,13 @@ Abre **Gestos** y toca dos veces el auricular. **Vía macOS** indica que se ha d
 - Ajusta los graves y las diez bandas del ecualizador. Al guardar, se sobrescribe el perfil personalizado seleccionado en los auriculares.
 - Puedes programar el apagado entre 1 y 1440 minutos después de quitarte los auriculares. Un intervalo personalizado requiere que el Mac siga activo y XMDial conectado. Los 15 minutos de Sony funcionan sin el Mac. El botón ∞ desactiva el apagado automático en los propios auriculares.
 
+<a name="privacy"></a>
+
+## Permisos y privacidad
+
 La estimación de batería se adapta al consumo. XMDial cuenta el tiempo de escucha en este Mac mientras llevas los auriculares puestos. Guarda 30 días de sesiones en local, sin títulos de canciones. Lee eventos filtrados de Bluetooth y usa la API privada MediaRemote. Revisa el informe en **Ajustes → Diagnóstico** antes de compartirlo. La búsqueda de actualizaciones en GitHub es manual.
+
+Para evitar órdenes duplicadas, XMDial lee los eventos de Bluetooth de las últimas seis horas y los nuevos a medida que se producen. No accede al micrófono, no graba audio ni envía telemetría o informes de diagnóstico. Al buscar actualizaciones, GitHub puede ver tu dirección IP. Las actualizaciones no se descargan ni se instalan automáticamente.
 
 ## Ayuda a mejorar XMDial
 
@@ -52,7 +58,7 @@ Aceptamos pull requests para añadir compatibilidad con otros modelos, corregir 
 
 Para incorporar tus cambios necesitamos tu consentimiento para su uso comercial sin participación en los ingresos. [CLA 1.0 (EN)](CLA.md)
 
-[Proponer un modelo](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Añadir un perfil de dispositivo (RU)](docs/adding-device-support.md) · [Cómo colaborar (RU)](CONTRIBUTING.md)
+[Proponer un modelo](https://github.com/kennardy/xmdial/issues/new?template=device_support.yml) · [Añadir un perfil de dispositivo (RU)](docs/adding-device-support.md) · [Cómo colaborar (EN)](.github/CONTRIBUTING.md)
 
 ## Compilación con Xcode Command Line Tools, Swift 6.1 o posterior y Python 3
 

@@ -23,3 +23,5 @@ jobs:
         run: |
           python3 site/build.py --out .build/pages
           python3 scripts/check-pages.py .build/pages
+          python3 site/build.py --out .build/pages-release --published
+          python3 scripts/check-pages.py .build/pages-release --published
