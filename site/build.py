@@ -25,7 +25,6 @@ SOURCE = f"XMDial-{VERSION}-source.zip"
 HOST = "https://kennardy.github.io/xmdial/"
 GITHUB = "https://github.com/kennardy/xmdial"
 NOTICES = {"LICENSE": "license.txt", "CLA.md": "cla.txt", "THIRD_PARTY_NOTICES.md": "notices.txt"}
-GOOGLE_VERIFICATION = "google49cc33dc0e3bae69.html"
 LANGUAGES = {
     "en": ("English", "en_US", "EN"),
     "de": ("Deutsch", "de_DE", "DE"),
@@ -375,7 +374,6 @@ def build(out, downloads, published=False):
                     ignore=shutil.ignore_patterns(".*"))
     for src, name in NOTICES.items():
         shutil.copyfile(REPO / src, out / "assets" / "notices" / name)
-    shutil.copyfile(SITE / GOOGLE_VERIFICATION, out / GOOGLE_VERIFICATION)
     if files:
         (out / "downloads").mkdir(exist_ok=True)
         for name, data in files.items():
