@@ -25,6 +25,7 @@ struct Record: Identifiable {
 final class XMDialModel: ObservableObject {
     let sony = Sony()
     let monitor = Monitor()
+    let spatial = SpatialModel()
     private let preferences: Preferences
     private var pair: String?
     private var store: UsageStore
@@ -49,6 +50,15 @@ final class XMDialModel: ObservableObject {
         autoPause = preferences.flag("disableAutoPause",pair:key)
         resume = preferences.flag("disableResume",pair:key)
     }
+    @Published var equalizer = EqualizerDraft()
+    private var savingEQ: PlaybackChange?
+
+    func saveEqualizer() {
+        guard sony.canPlayChange, let write = equalizer.write(for:sony.playback) else { return }
+        sony.change(write)
+        if sony.playback.expected == write { savingEQ = write }
+    }
+
     @Published var history: [Record] = []
     @Published var route = false
     @Published var enabled = true {
@@ -116,7 +126,12 @@ final class XMDialModel: ObservableObject {
             self?.selectPair(Preferences.key(addr))
             self?.monitor.start(addr)
         }
-        sony.onClose = { [weak self] in self?.monitor.stop() }
+        sony.onClose = { [weak self] in
+            self?.spatial.disable()
+            self?.monitor.stop()
+            self?.savingEQ = nil
+            self?.equalizer = EqualizerDraft()
+        }
         sony.onState = { [weak self] in self?.refresh() }
         sony.onHeartbeat = { [weak self] in
             guard let self, self.monitor.state.playing == true, self.sony.sensor == 0,
@@ -133,8 +148,15 @@ final class XMDialModel: ObservableObject {
         sony.start()
     }
     func refresh() {
+        if case let .eq(slot,curve) = savingEQ, sony.playback.expected == nil {
+            savingEQ = nil
+            if sony.playback.error == nil, sony.playback.eq?.preset == slot, sony.playback.eq?.curve == curve {
+                equalizer = EqualizerDraft()
+            }
+        }
         if sony.otherPlayer || sony.playback.expected?.isSource == true { monitor.state.pausedByUs = nil }
         let onHeadset = sony.listening && Mac.using(sony.profile)
+        if !onHeadset || sony.otherPlayer { spatial.disable() }
         if route != onHeadset {
             route = onHeadset
             monitor.state.pausedByUs = nil

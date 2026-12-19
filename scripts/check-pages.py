@@ -100,6 +100,11 @@ def check_readmes(paths, version, package):
         required.update(home + section + "/" for section in ARTICLES)
         require(required <= links, f"{name}: отсутствуют ссылки {sorted(required - links)}")
         require(text.count('<a name="privacy"></a>') == 1, f"{name}: проверьте якорь раздела #privacy")
+        locale = json.loads((PROJECT / "site" / "locales" / f"{code}.json").read_text(encoding="utf-8"))
+        title = locale["whats_new"].replace("{version}", version)
+        require(f"<summary>{title}</summary>" in text and
+                all(f"- {item}" in text.splitlines() for item in locale["changes"]),
+                f"{name}: описание обновления {version} расходится с сайтом")
         require(f"`{package}`" in text and f"shasum -a 256 -c {package}.sha256" in text
                 and f"scripts/package.sh v{version}" in text.splitlines(),
                 f"{name}: сверьте имя архива, проверку SHA-256 и команду сборки с версией {version}")
@@ -179,6 +184,7 @@ def check(root, published=False):
                 f"{file}: JSON-LD не совпадает со страницей")
         if kind == "SoftwareApplication":
             page.one("section", id="install")
+            page.one("details", id="whats-new")
             page.one("section", id="faq")
             page.one("details", id="privacy")
             page.one("a", href=f"{GITHUB}/blob/main/{readmes[lang]}#privacy")

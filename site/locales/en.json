@@ -59,10 +59,14 @@
     [
       "Does it work with other headphones?",
       "Only the WH-1000XM6 has a control profile. Keep the original Bluetooth name. For other detected audio devices, XMDial offers passive diagnostics only."
+    ],
+    [
+      "How do I use head tracking with my player?",
+      "Select the XM6 as the stereo output and open Spatial Audio. Choose the apps first, then Head Tracked. Look straight ahead and click Recenter. Fixed works without a sensor. Choose Off to restore normal sound. Processing starts off. The app list and selection stay in memory until you quit. Selecting a browser includes its tabs. Some protected streams and separate audio processes may be unavailable. Drag Scene width to move L and R apart. The diagram shows the measured head angle. XMDial anticipates steady turns to reduce Bluetooth lag, but sudden changes can still lag behind. Fixed widens the stereo image while keeping centered vocals in place. Mono stays unchanged. Tracking now waits for a steady signal and keeps calibration through brief dropouts. Above 50%, increasing the width gives instruments more separation. In Audio calibration, measure the delay, adjust it manually or choose Use macOS to clear the saved value. Calibration helps predict head turns. It cannot reduce Bluetooth latency."
     ]
   ],
   "privacy_question": "What stays on my Mac?",
-  "privacy_answer": "XMDial reads selected Bluetooth events and uses the private MediaRemote API. It keeps 30 days of listening sessions locally without track titles. No microphone access or telemetry. Update checks contact GitHub only on request.",
+  "privacy_answer": "XMDial reads selected Bluetooth events and uses the private MediaRemote API. It keeps 30 days of listening sessions locally without track titles. No telemetry. Update checks contact GitHub only on request. Spatial Audio (macOS 14.2+) — Requires system audio access. Sound and motion stay in memory on this Mac. XMDial uses the built-in microphone for about four seconds only when you start an automatic measurement. It never saves or sends audio and never uses the camera. Processing starts off. The app list and selection stay in memory until you quit. Selecting a browser includes its tabs. Some protected streams and separate audio processes may be unavailable. If calibrated, the output delay is stored locally for that pair of headphones and sample rate.",
   "manual": "User guide",
   "issues": "Report an issue",
   "notices": "Third-party notices",
@@ -75,5 +79,14 @@
   "license_summary": "This version is free to use at home and at work. You may distribute free forks with complete corresponding source, credit and the same terms. Sales, paid access, embedding the code in other products and closed-source editions require separate written permission.",
   "license_contributions": "Under the CLA, contributors keep their copyright and allow the creator of XMDial to use their work in proprietary releases, paid features and subscriptions. The agreement provides no royalties or share of revenue.",
   "license_language": "This is a summary. The full English texts govern.",
-  "join_terms": "Before we merge your changes, you must agree to commercial use of your contribution without revenue sharing."
+  "join_terms": "Before we merge your changes, you must agree to commercial use of your contribution without revenue sharing.",
+  "whats_new": "What’s new in {version}",
+  "changes": [
+    "On macOS 14.2 or later, use your usual player. Choose all Mac audio or just the apps you want to hear in spatial audio.",
+    "Select the XM6 as the stereo output and open Spatial Audio. Choose the apps first, then Head Tracked. Look straight ahead and click Recenter. Fixed works without a sensor. Choose Off to restore normal sound.",
+    "Drag Scene width to move L and R apart. The diagram shows the measured head angle. XMDial anticipates steady turns to reduce Bluetooth lag, but sudden changes can still lag behind.",
+    "Fixed widens the stereo image while keeping centered vocals in place. Mono stays unchanged. Tracking now waits for a steady signal and keeps calibration through brief dropouts. Above 50%, increasing the width gives instruments more separation.",
+    "In Audio calibration, measure the delay, adjust it manually or choose Use macOS to clear the saved value. Calibration helps predict head turns. It cannot reduce Bluetooth latency."
+  ],
+  "spatial": "On macOS 14.2 or later, use your usual player. Choose all Mac audio or just the apps you want to hear in spatial audio."
 }

@@ -3,6 +3,8 @@ import AppKit
 import ServiceManagement
 
 enum AppPage: String {
+    case calibration = "Audio calibration"
+    case spatial = "Spatial Audio"
     case home = "XMDial", equalizer = "Equalizer", sources = "Sources"
     case gestures = "Gestures", power = "Power", settings = "XMDial Settings"
     case usage = "Statistics", diagnostics = "Diagnostics", about = "About"
@@ -35,8 +37,8 @@ struct Panel: View {
         let state = sony.power
         guard state.hardware != nil else { return "—" }
         if state.error != nil { return L("Check") }
-        if state.expected != nil { return L("Updating…") }
-        if state.plan.choice == .never { return L("Never ∞") }
+        if state.expected != nil || state.validDraft(sensor:sony.sensor) != nil { return L("Updating…") }
+        if state.unlimited { return L("Never ∞") }
         if let end = state.plan.deadline {
             let left = Int(ceil((end - ProcessInfo.processInfo.systemUptime)/60))
             return left > 0 ? L("{0} min left",left) : L("Checking sensor")
@@ -72,9 +74,14 @@ struct Panel: View {
             } else if !sony.listening {
                 VStack(alignment:.leading,spacing:9) {
                     Label(sony.status,systemImage:"headphones").font(.headline)
-                    Text(sony.unknown ? L("XMDial cannot control this device. Only passive Bluetooth diagnostics are available.") :
+                    Text(sony.canRetryChannel ? L("Connect your headphones and close any other apps using the Sony channel.") :
+                         sony.unknown ? L("XMDial cannot control this device. Only passive Bluetooth diagnostics are available.") :
                          L("Connect your headphones or check Bluetooth access in System Settings."))
                         .font(.system(size:12)).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                    if sony.canRetryChannel {
+                        Button(L("Reconnect Sony channel")) { sony.retry() }
+                            .buttonStyle(.borderedProminent).tint(tint)
+                    }
                     Button(L("Diagnostics")) { page = .diagnostics }.buttonStyle(.link)
                 }.frame(maxWidth:.infinity,alignment:.leading).padding(14)
                     .background(tint.opacity(0.08),in:RoundedRectangle(cornerRadius:13))
@@ -83,6 +90,14 @@ struct Panel: View {
                 case .home:
                     SoundPanel(model:model,tint:tint)
                     navigation
+                case .spatial:
+                    SpatialPanel(spatial:model.spatial, tint:tint, available:model.route && !sony.otherPlayer) {
+                        page = .calibration
+                    }
+                case .calibration:
+                    CalibrationPanel(calibration: model.spatial.calibration, tint: tint,
+                                     available: model.route && !sony.otherPlayer,
+                                     worn: sony.sensor == 0 || sony.sensor == 2 || sony.sensor == 3)
                 case .equalizer:
                     EqualizerPanel(model:model,tint:tint).id(sony.generation)
                 case .sources:
@@ -103,11 +118,11 @@ struct Panel: View {
         .padding(17).frame(width:354)
         .environment(\.locale,Locale(identifier:language.locale))
         .onChange(of:sony.generation) { _,_ in
-            if [.gestures,.sources,.power,.equalizer].contains(page) { page = .home }
+            if [.gestures,.sources,.power,.equalizer,.spatial,.calibration].contains(page) { page = .home }
         }
         .onAppear { model.refresh() }
         .onReceive(Timer.publish(every:2,on:.main,in:.default).autoconnect()) { _ in
-            if [.home,.usage,.gestures,.power,.diagnostics].contains(page) { model.refresh() }
+            if [.home,.usage,.gestures,.power,.diagnostics,.spatial,.calibration].contains(page) { model.refresh() }
         }
     }
 
@@ -120,7 +135,7 @@ struct Panel: View {
                     .background(LinearGradient(colors:[Color(red:0.21,green:0.36,blue:0.38),Color(red:0.06,green:0.1,blue:0.15)],startPoint:.topLeading,endPoint:.bottomTrailing),in:RoundedRectangle(cornerRadius:12))
                     .accessibilityHidden(true)
             } else {
-                Button { page = [.about,.diagnostics].contains(page) ? .settings : .home } label: {
+                Button { page = page == .calibration ? .spatial : ([.about,.diagnostics].contains(page) ? .settings : .home) } label: {
                     Image(systemName:"chevron.backward").font(.system(size:15,weight:.semibold))
                         .foregroundStyle(tint).frame(width:31,height:31).background(tint.opacity(0.11),in:Circle())
                         .contentShape(Rectangle())
@@ -181,7 +196,8 @@ struct Panel: View {
     }
     private var navigation: some View {
         let options: [(Feature,AppPage,String,String)] = [
-            (.equalizer,.equalizer,"slider.horizontal.3",sony.playback.eq?.preset?.title ?? "—"),
+            (.equalizer,.equalizer,"slider.horizontal.3",model.equalizer.pending ? L("Unsaved") : sony.playback.eq?.preset?.title ?? "—"),
+            (.spatial,.spatial,"person.wave.2",""),
             (.sources,.sources,sony.playback.sources?.first(where: { $0.active })?.icon ?? "laptopcomputer",source),
             (.gestures,.gestures,"hand.tap",gestures),
             (.power,.power,"timer",power)
@@ -190,7 +206,9 @@ struct Panel: View {
             ForEach(options.indices,id:\.self) { i in
                 let option = options[i]
                 if i > 0 { Divider().padding(.leading,42) }
-                link(option.1,option.2,option.3)
+                if option.1 == .spatial {
+                    SpatialSummary(spatial:model.spatial) { value in link(.spatial,option.2,value) }
+                } else { link(option.1,option.2,option.3) }
             }
         }.background(Color.primary.opacity(theme == .dark ? 0.065 : 0.045),in:RoundedRectangle(cornerRadius:12))
             .clipShape(RoundedRectangle(cornerRadius:12))
@@ -220,11 +238,21 @@ struct Panel: View {
             Text(sony.listening ? L("XMDial active") : sony.status)
                 .font(.system(size:11.5,weight:.medium)).foregroundStyle(.secondary).lineLimit(1).help(model.mode)
             Spacer(minLength:0)
-            if !sony.suspended {
-                control("pause",L("Pause XMDial")) { page = .home; sony.suspend() }.disabled(!sony.canPause)
-                control("arrow.clockwise",L("Check connection")) { sony.retry() }.disabled(!sony.canPause)
+            Menu {
+                if !sony.suspended {
+                    Button(L("Pause XMDial")) { page = .home; sony.suspend() }.disabled(!sony.canPause)
+                    if sony.listening {
+                        Button(L("Reconnect Sony channel")) { sony.retry() }.disabled(!sony.canPause)
+                    }
+                    Divider()
+                }
+                Button(L("Quit XMDial")) { NSApplication.shared.terminate(nil) }
+            } label: {
+                Image(systemName:"ellipsis.circle").font(.system(size:16,weight:.medium))
+                    .frame(width:26,height:22).contentShape(Rectangle())
             }
-            control("power",L("Quit XMDial")) { NSApplication.shared.terminate(nil) }
+            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            .accessibilityLabel(L("More actions")).help(L("More actions"))
         }
     }
 }
@@ -263,12 +291,18 @@ private struct GesturePanel: View {
             }.padding(13).frame(maxWidth:.infinity,alignment:.leading).background(ink.opacity(0.085),in:RoundedRectangle(cornerRadius:13))
             VStack(spacing:11) {
                 row(L("Recover missed gestures"),"hand.tap", $model.enabled)
-                row(L("Pause when removed"),"pause.circle", $model.autoPause).disabled(!model.enabled || model.sony.pauseEnabled == false)
-                row(L("Resume when worn"),"play.circle", $model.resume)
-                    .disabled(!model.enabled || !model.autoPause || model.sony.pauseEnabled == false)
-                    .help(L("Within two minutes, only if XMDial paused playback."))
-                if model.sony.pauseEnabled == false {
-                    Text(L("Enable pause on removal in Sony | Sound Connect to use auto-pause.")).font(.caption).foregroundStyle(.secondary)
+                if model.enabled {
+                    if model.sony.pauseEnabled == false {
+                        Text(L("Enable pause on removal in Sony | Sound Connect to use auto-pause."))
+                            .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                            .frame(maxWidth:.infinity,alignment:.leading)
+                    } else {
+                        row(L("Pause when removed"),"pause.circle", $model.autoPause)
+                        if model.autoPause {
+                            row(L("Resume when worn"),"play.circle", $model.resume)
+                                .help(L("Within two minutes, only if XMDial paused playback."))
+                        }
+                    }
                 }
             }.toggleStyle(.switch).controlSize(.small).tint(tint)
             Divider()
@@ -296,12 +330,14 @@ private struct GesturePanel: View {
     }
 
     private func row(_ title:String,_ symbol:String,_ binding:Binding<Bool>) -> some View {
-        HStack(spacing:10) {
-            Image(systemName:symbol).font(.system(size:15)).foregroundStyle(.secondary).frame(width:19)
-            Text(title).font(.system(size:13)).fixedSize(horizontal:false,vertical:true)
-            Spacer()
-            Toggle(title,isOn:binding).labelsHidden().accessibilityLabel(title)
-        }
+        Toggle(isOn:binding) {
+            HStack(spacing:10) {
+                Image(systemName:symbol).font(.system(size:15)).foregroundStyle(.secondary).frame(width:19)
+                    .accessibilityHidden(true)
+                Text(title).font(.system(size:13)).fixedSize(horizontal:false,vertical:true)
+                Spacer()
+            }.contentShape(Rectangle())
+        }.accessibilityLabel(title)
     }
 }
 
@@ -311,22 +347,29 @@ struct AppSettings: View {
     @State private var login = LoginItem()
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
-            Picker(L("Language"),selection:$language.selection) {
-                Text(L("System")).tag("system")
-                ForEach(I18n.supported,id:\.self) { code in
-                    Text(I18n.displayName(code)).tag(code)
-                }
-            }.pickerStyle(.menu)
-            Text(L("Permission prompts follow the macOS language.")).font(.caption).foregroundStyle(.secondary)
-                .fixedSize(horizontal:false,vertical:true)
+            HStack {
+                Text(L("Language"))
+                Spacer()
+                Picker(L("Language"),selection:$language.selection) {
+                    Text(L("System")).tag("system")
+                    ForEach(I18n.supported,id:\.self) { code in
+                        Text(I18n.displayName(code)).tag(code)
+                    }
+                }.pickerStyle(.menu).labelsHidden().fixedSize().accessibilityLabel(L("Language"))
+                    .help(L("Permission prompts follow the macOS language."))
+            }
             Divider()
-            Toggle(L("Open at login"),isOn:Binding(
+            Toggle(isOn:Binding(
                 get:{ login.status == .enabled },
                 set:{ on in
                     if on && login.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
                     else { login.set(on) }
                 }
-            )).toggleStyle(.checkbox).tint(tint)
+            )) {
+                Text(L("Open at login")).font(.system(size:13)).frame(maxWidth:.infinity,alignment:.leading)
+                    .contentShape(Rectangle())
+            }.toggleStyle(.switch).controlSize(.small).tint(tint)
+                .help(L("Show the headphones icon in the menu bar when you sign in."))
             if login.status == .requiresApproval || login.failed {
                 Text(login.status == .requiresApproval
                     ? L("Allow XMDial to open at login in System Settings.")
@@ -338,9 +381,6 @@ struct AppSettings: View {
                         Button(L("Cancel request")) { login.set(false) }
                     }
                 }.controlSize(.small)
-            } else {
-                Text(L("Show the headphones icon in the menu bar when you sign in."))
-                    .font(.system(size:12)).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             }
         }.frame(maxWidth:.infinity,alignment:.leading)
         .onAppear { login.refresh() }
@@ -351,34 +391,20 @@ struct AppSettings: View {
 struct PowerPanel: View {
     @ObservedObject var model: XMDialModel
     let tint: Color
-    @State private var draft: String?
     private var sony: Sony { model.sony }
     private var power: PowerState { sony.power }
     private var plan: PowerPlan { power.plan }
-    private var unlimited: Bool { power.hardware == .never && plan.choice == .never && power.expected == nil }
-    private var text: String { draft ?? String(plan.minutes) }
-    private var minutes: Int? { PowerPlan.parse(text) }
+    private var unlimited: Bool { power.unlimited && power.draft == nil }
     private var sensorReady: Bool { [0,2,3,4].contains(sony.sensor) }
-    private var canApply: Bool {
-        guard let minutes, sony.canSetPower, minutes == 15 || sensorReady else { return false }
-        return power.error != nil || unlimited || minutes != plan.minutes
-    }
+    private var invalid: Bool { power.draft != nil && power.draftMinutes == nil }
 
-    private func apply() {
-        guard let minutes, canApply else { return }
-        sony.setPower(.timer,minutes:minutes)
-        draft = nil
-    }
-    private func standard() {
-        sony.setPower(.standard,minutes:15)
-        draft = nil
-    }
     private var status: String {
         if !sony.listening { return sony.status }
         if power.error != nil { return L("Check power settings") }
         if power.hardware == nil { return L("Power status unavailable") }
         if power.expected != nil { return L("Waiting for confirmation") }
-        if unlimited { return L("Auto power off disabled") }
+        if power.validDraft(sensor:sony.sensor) != nil { return L("Updating…") }
+        if power.unlimited { return L("Auto power off disabled") }
         if plan.choice == .standard { return L("After 15 min · Sony") }
         if plan.sentAt != nil { return L("Power-off command sent") }
         if let end = plan.deadline {
@@ -395,18 +421,17 @@ struct PowerPanel: View {
                 Text(L("Power off after removal")).font(.system(size:13,weight:.semibold))
                 HStack(spacing:8) {
                     HStack(spacing:5) {
-                        TextField("15",text:Binding(get:{text},set:{ draft = $0 }))
+                        TextField("—",text:Binding(get:{power.minuteText},set:sony.editPowerMinutes))
                             .textFieldStyle(.plain).multilineTextAlignment(.trailing)
                             .font(.system(size:18,weight:.medium)).monospacedDigit()
                             .accessibilityLabel(L("Minutes until power off after removal"))
-                            .onSubmit { apply() }
+                            .onSubmit { sony.finishPowerEdit() }
                         Text(L("min")).foregroundStyle(.secondary).font(.system(size:12))
                     }.padding(.horizontal,10).frame(width:106,height:37)
                         .background(Color.primary.opacity(0.055),in:RoundedRectangle(cornerRadius:9))
-                        .overlay(RoundedRectangle(cornerRadius:9).stroke(minutes == nil ? Color.orange : Color.secondary.opacity(0.22)))
+                        .overlay(RoundedRectangle(cornerRadius:9).stroke(invalid ? Color.orange : Color.secondary.opacity(0.22)))
                     Button {
-                        if unlimited { standard() }
-                        else { sony.setPower(.never,minutes:plan.minutes) }
+                        if !unlimited { sony.setPower(.never) }
                     } label: {
                         Image(systemName:"infinity").font(.system(size:18,weight:.semibold))
                             .foregroundStyle(unlimited ? tint : Color.primary).frame(width:45,height:37)
@@ -414,15 +439,15 @@ struct PowerPanel: View {
                             .overlay(RoundedRectangle(cornerRadius:9).stroke(unlimited ? tint : .clear))
                             .contentShape(Rectangle())
                     }.buttonStyle(.plain)
-                        .accessibilityLabel(unlimited ? L("Restore 15 minutes") : L("Stay on after removal"))
+                        .accessibilityLabel(L("Stay on after removal"))
+                        .accessibilityAddTraits(unlimited ? .isSelected : [])
                         .accessibilityValue(unlimited ? L("Enabled") : L("Disabled"))
-                        .help(unlimited ? L("Restore the default 15 minutes") : L("Disable auto power off on the headphones"))
+                        .help(L("Disable auto power off on the headphones"))
                     Spacer(minLength:0)
-                    Button(L("Apply")) { apply() }.controlSize(.regular).disabled(!canApply)
                 }.disabled(!sony.canSetPower)
-                if minutes == nil {
+                if invalid {
                     Text(L("Enter a whole number from 1 to 1440.")).font(.caption).foregroundStyle(.orange)
-                } else if sony.listening && !sensorReady && minutes != 15 {
+                } else if !unlimited && !sensorReady && (power.draftMinutes ?? plan.minutes) != 15 {
                     Text(L("The timer requires wear sensor data.")).font(.caption).foregroundStyle(.orange)
                 }
             }
@@ -437,15 +462,20 @@ struct PowerPanel: View {
                 Text(L(error)).font(.caption).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
             }
             VStack(alignment:.leading,spacing:9) {
-                Label(L("Keep the Mac awake and XMDial connected. Put the headphones back on to cancel the timer."),systemImage:"laptopcomputer")
+                if !unlimited && (power.draftMinutes ?? plan.minutes) != 15 {
+                    Label(L("Keep the Mac awake and XMDial connected. Put the headphones back on to cancel the timer."),systemImage:"laptopcomputer")
+                }
                 Label(L("The ∞ button disables auto power off on the headphones, even without your Mac."),systemImage:"infinity")
                 if power.needsRestore {
                     Text(L("The Sony timer is temporarily disabled. If disconnected, check the setting after reconnecting.")).foregroundStyle(.orange)
                 }
             }.font(.system(size:12)).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
-            Button(L("Restore Sony’s 15 minutes")) { standard() }
-                .buttonStyle(.link).disabled(!sony.canSetPower || (plan.choice == .standard && power.error == nil && draft == nil))
+            if plan.choice != .standard || power.error != nil {
+                Button(L("Restore Sony’s 15 minutes")) { sony.setPower(.standard) }
+                    .buttonStyle(.link).disabled(!sony.canSetPower)
+            }
         }
+        .onDisappear { sony.finishPowerEdit() }
     }
 }
 
@@ -529,7 +559,7 @@ struct SoundPanel: View {
                     }
                 }
             }
-            if model.sony.features.contains(.modes) { ListeningPanel(model:model,tint:tint) }
+            if model.sony.features.contains(.modes) { ListeningPanel(model:model) }
             if model.sony.features.contains(.speech) || model.sony.features.contains(.dsee) {
                 HStack(spacing:14) {
                     if model.sony.features.contains(.speech) {
@@ -547,8 +577,7 @@ struct SoundPanel: View {
                 Text(model.sony.listening ? L("Some settings are unavailable on this device.") : model.mode).font(.caption).foregroundStyle(.secondary)
             }
         }
-        .disabled(!model.sony.listening)
-        .allowsHitTesting(state.expected == nil && model.sony.playback.expected == nil)
+        .disabled(!model.sony.listening || state.expected != nil || model.sony.playback.expected != nil)
         .onDisappear { applyLevel?.cancel(); dragged = nil }
     }
 }

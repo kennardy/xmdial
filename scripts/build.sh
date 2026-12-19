@@ -11,7 +11,9 @@ cp -R Sources/Resources/{*.lproj,*.icns,MenuTemplate.png} "$base/Resources/"
 cp LICENSE "$base/Resources/LICENSE.txt"
 cp CLA.md "$base/Resources/CLA.txt"
 cp THIRD_PARTY_NOTICES.md "$base/Resources/"
-swiftc -swift-version 5 -target arm64-apple-macos14.0 -O -warnings-as-errors -file-prefix-map "$PWD=." Sources/**/*.swift -o "$base/MacOS/XMDial"
+source scripts/native.sh
+swiftc "${nativeFlags[@]}" -swift-version 5 -target arm64-apple-macos14.0 -O -warnings-as-errors -file-prefix-map "$PWD=." Sources/**/*.swift -o "$base/MacOS/XMDial"
+rm -rf "$obj"
 codesign --force --sign - "$stage/XMDial.app"
 codesign --verify --strict "$stage/XMDial.app"
 if [[ -d "$app" ]]; then mv "$app" "$stage/previous.app"; fi

@@ -1,7 +1,7 @@
 import Foundation
 
 enum Feature: String, CaseIterable {
-    case gestures, sensor, noise, speech, dsee, modes, equalizer, sources, power, battery, statistics
+    case gestures, sensor, noise, speech, dsee, modes, equalizer, sources, power, battery, statistics, spatial
 }
 
 extension DeviceProfile {
@@ -9,6 +9,9 @@ extension DeviceProfile {
                    battery: BatteryReading?) -> Set<Feature> {
         features.filter { feature in
             switch feature {
+            case .spatial:
+                if #available(macOS 14.2, *) { return true }
+                return false
             case .sensor: return sensor != nil
             case .noise: return sound.noise != nil
             case .speech: return sound.speech != nil

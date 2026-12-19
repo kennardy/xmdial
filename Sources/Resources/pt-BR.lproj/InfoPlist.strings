@@ -1,1 +1,3 @@
 "NSBluetoothAlwaysUsageDescription" = "O XMDial usa o Bluetooth para detectar gestos e o uso dos fones, recuperar comandos de reprodução ignorados e aplicar os ajustes de áudio e energia que você escolher.";
+"NSAudioCaptureUsageDescription" = "Para o áudio espacial, o XMDial processa no Mac todo o áudio ou apenas o dos apps selecionados. O áudio não é salvo nem enviado.";
+"NSMicrophoneUsageDescription" = "O XMDial usa o microfone integrado por quatro segundos para medir a latência dos fones. Nenhum áudio é salvo ou enviado.";

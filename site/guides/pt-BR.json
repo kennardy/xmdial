@@ -22,10 +22,10 @@
     "steps": [
       "Abra “{Equalizer}” e anote o perfil atual. Compare “{Off}” com Clear sem alterar o volume.",
       "Clique em “{Customize}”. Aumente “{Bass}” em um ponto para ajustar 31, 63 e 125 Hz juntos. Use o gráfico para mudar uma banda de cada vez.",
-      "Em “{Save to}”, escolha um perfil que possa substituir, como Custom 2. Clique em “{Apply}” e ouça o trecho de novo. A curva anterior desse perfil será substituída."
+      "Em {Save as…}, escolha um perfil como Custom 2. Confira o nome no botão de salvar e clique nele para substituir a curva desse perfil nos fones."
     ],
     "question": "Como desfaço uma alteração?",
-    "answer": "Antes de salvar, clique em “{Cancel}” para descartar as mudanças. “{Reset}” zera a curva em edição. Depois de salvar, troque de perfil ou digite os valores anteriores manualmente. Faça uma captura de tela antes de editar."
+    "answer": "{Cancel} descarta as alterações. {Flatten} zera as dez bandas. Antes de substituir o perfil, faça uma captura de tela dos valores anteriores."
   },
   "noise-cancelling": {
     "link": "Cancelamento de ruído e som ambiente",
@@ -46,9 +46,9 @@
     "heading": "Como manter o XM6 ligado por mais tempo",
     "intro": "Por padrão, os fones desligam 15 minutos depois que você os tira. Com o XMDial, dá para escolher outro intervalo ou desativar o desligamento automático.",
     "steps": [
-      "Com o XM6 conectado, abra “{Power}”. Digite um número inteiro de minutos entre 1 e 1440, como 45, e clique em “{Apply}”.",
+      "Conecte os XM6 e abra {Power}. Digite um número inteiro de minutos de 1 a 1440, por exemplo, 45. O timer é salvo após uma breve pausa. Pressione Enter para salvar na hora.",
       "Tire os fones para iniciar a contagem. Coloque-os de volta para cancelá-la. Para usar um intervalo personalizado, mantenha o Mac fora do modo de repouso e o XMDial conectado.",
-      "Clique em ∞ para manter os fones ligados mesmo sem o Mac. Clique novamente em ∞ ou em “{Restore Sony’s 15 minutes}” para voltar ao padrão."
+      "Clique uma vez em ∞ e aguarde a mensagem “{Auto power off disabled}”. O ajuste funciona mesmo sem o Mac. Para restaurar o tempo padrão, escolha {Restore Sony’s 15 minutes}."
     ],
     "question": "E se o Mac entrar em repouso?",
     "answer": "Só o intervalo de 15 minutos da Sony e a opção ∞ funcionam sem o XMDial. Para intervalos maiores, o app desativa temporariamente o temporizador da Sony. Se a conexão cair, reconecte os fones e confira “{Power}” antes de guardá-los."
@@ -61,7 +61,7 @@
     "steps": [
       "No iPhone, abra o Sony | Sound Connect e ative a conexão simultânea com dois dispositivos. Conecte o WH-1000XM6 também pelos ajustes de Bluetooth do Mac.",
       "Abra “{Sources}”. O alto-falante indica a fonte ativa. Se aparecer só um aparelho, confira as duas conexões Bluetooth e clique na seta de atualização.",
-      "Pause a música no iPhone. Clique em “{Play here}” ao lado do Mac e inicie a reprodução nele se necessário. Para voltar, selecione o iPhone."
+      "Pause a música no iPhone. Clique em “{Choose}” ao lado do Mac e inicie a reprodução nele se necessário. Para voltar, selecione o iPhone."
     ],
     "question": "Por que o Mac está conectado, mas sem som?",
     "answer": "Mudar a fonte não retoma uma música pausada. Escolha WH-1000XM6 em Som → Saída e dê play. Veja em “{Sources}” se o alto-falante aparece ao lado do Mac."

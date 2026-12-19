@@ -6,7 +6,7 @@ enum Mode: String, CaseIterable {
         switch self {
         case .anc: return "waveform.slash"
         case .ambient: return "waveform"
-        case .off: return "power"
+        case .off: return "circle.dashed"
         }
     }
 }

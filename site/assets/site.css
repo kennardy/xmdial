@@ -392,6 +392,22 @@ figcaption { font-size: 13px; text-align: center; color: var(--muted); margin-to
 .install-meta > p { align-self: center; }
 .install-meta > p a { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; color: var(--text); }
 .install-meta > p .icon { width: 1em; }
+.changes { grid-column: 1 / -1; color: var(--text); }
+.changes summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 720;
+  color: var(--ink);
+}
+.changes summary .icon { color: var(--accent); }
+.changes[open] summary .icon { transform: rotate(180deg); }
+.changes ul { margin: 4px 0 16px; padding-left: 1.25em; }
+.changes li { max-width: 80ch; text-wrap: pretty; }
+.changes li + li { margin-top: 8px; }
+.changes li::marker { color: var(--accent); }
 .verification { min-width: 0; }
 .verification summary {
   display: flex;
@@ -491,7 +507,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 42px; }
 @media (hover:hover) {
   .primary:hover { color: #0a2726; background: var(--edge); transform: translateY(-2px); }
   .desktop a:hover, .know:hover, .tools summary:hover, .resources a:hover, .terms summary:hover, .credits a:hover,
-  .terminal button:hover, .faq summary:hover, .verification summary:hover, .install-meta > p a:hover, .source:hover { color: var(--accent); }
+  .terminal button:hover, .faq summary:hover, .changes summary:hover, .verification summary:hover, .install-meta > p a:hover, .source:hover { color: var(--accent); }
   .know:hover svg { transform: translateX(5px); }
   .text-link:hover, .source:hover { text-decoration: underline; text-underline-offset: 4px; }
   .github:hover, .feature:not([aria-current]):hover { background: var(--back); }

@@ -41,6 +41,25 @@
 
 </details>
 
+<details>
+<summary>Wie nutze ich Kopftracking mit meinem Player?</summary>
+
+Ab macOS 14.2 kannst du mit deinem gewohnten Player hören. Aktiviere 3D-Audio für den ganzen Mac oder für einzelne Apps. Wähle die XM6 als Stereoausgabe und öffne „3D-Audio“. Wähle zuerst die Apps und dann „Mit Kopftracking“. Schau geradeaus und klicke auf „Neu zentrieren“. „Statisch“ funktioniert ohne Sensor. Schalte 3D-Audio für normalen Ton aus.
+
+Ziehe „Bühnenbreite“ nach rechts, um L und R weiter auseinanderzurücken. Die Grafik zeigt den gemessenen Kopfwinkel. XMDial berechnet gleichmäßige Drehungen voraus, um die Bluetooth-Verzögerung zu verringern. Bei schnellen Richtungswechseln kann der Ton nachlaufen.
+
+„Statisch“ verbreitert das Stereobild. Gesang in der Mitte bleibt an seinem Platz. Mono bleibt unverändert. Die Kopfverfolgung beginnt jetzt bei stabilem Signal. Bei kurzen Aussetzern bleibt die Kalibrierung erhalten. Über 50 % rücken die Instrumente im Stereobild deutlicher auseinander.
+
+Unter „Audiokalibrierung“ kannst du die Verzögerung messen, manuell anpassen oder mit „macOS-Wert nutzen“ den gespeicherten Wert löschen. Die Kalibrierung hilft, Kopfbewegungen vorherzusagen. Die Bluetooth-Latenz bleibt gleich.
+
+Auch Hinweise und Anrufe, die über die XM6 ausgegeben werden. Alle Töne der ausgewählten Apps werden verarbeitet.
+
+<p align="center">
+  <img src="site/assets/screens/de-spatial.webp" width="328" alt="XMDial · 3D-Audio">
+</p>
+
+</details>
+
 Wenn dir XMDial hilft, freuen wir uns über einen Stern auf [GitHub](https://github.com/kennardy/xmdial).
 
 ## Was du vor der Installation prüfen kannst
@@ -55,10 +74,21 @@ XMDial erkennt Gesten über einen separaten Sony-Kanal. Gibt es Hinweise darauf,
 
 ## Installation auf einem Mac mit Apple Silicon und macOS 14 oder neuer
 
-1. Lade `XMDial-1.0.0-macOS-arm64.zip` und die zugehörige Datei `.sha256` aus den [Releases](https://github.com/kennardy/xmdial/releases) herunter. Prüfe beide im Downloadordner. Brich bei einem Fehler ab.
+<details>
+<summary>Neu in 1.1.0</summary>
+
+- Ab macOS 14.2 kannst du mit deinem gewohnten Player hören. Aktiviere 3D-Audio für den ganzen Mac oder für einzelne Apps.
+- Wähle die XM6 als Stereoausgabe und öffne „3D-Audio“. Wähle zuerst die Apps und dann „Mit Kopftracking“. Schau geradeaus und klicke auf „Neu zentrieren“. „Statisch“ funktioniert ohne Sensor. Schalte 3D-Audio für normalen Ton aus.
+- Ziehe „Bühnenbreite“ nach rechts, um L und R weiter auseinanderzurücken. Die Grafik zeigt den gemessenen Kopfwinkel. XMDial berechnet gleichmäßige Drehungen voraus, um die Bluetooth-Verzögerung zu verringern. Bei schnellen Richtungswechseln kann der Ton nachlaufen.
+- „Statisch“ verbreitert das Stereobild. Gesang in der Mitte bleibt an seinem Platz. Mono bleibt unverändert. Die Kopfverfolgung beginnt jetzt bei stabilem Signal. Bei kurzen Aussetzern bleibt die Kalibrierung erhalten. Über 50 % rücken die Instrumente im Stereobild deutlicher auseinander.
+- Unter „Audiokalibrierung“ kannst du die Verzögerung messen, manuell anpassen oder mit „macOS-Wert nutzen“ den gespeicherten Wert löschen. Die Kalibrierung hilft, Kopfbewegungen vorherzusagen. Die Bluetooth-Latenz bleibt gleich.
+
+</details>
+
+1. Lade `XMDial-1.1.0-macOS-arm64.zip` und die zugehörige Datei `.sha256` aus den [Releases](https://github.com/kennardy/xmdial/releases) herunter. Prüfe beide im Downloadordner. Brich bei einem Fehler ab.
 
    ```sh
-   shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256
+   shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256
    ```
 
 2. Beende ältere Versionen. Entpacke die App und lege sie in „Programme“. Die App ist ad hoc signiert und von Apple nicht notarisiert. Beachte die [Hinweise von Apple](https://support.apple.com/en-us/102445). Umgehe keine Warnung vor Schadsoftware oder beschädigten Dateien.
@@ -82,9 +112,11 @@ XMDial erkennt Gesten über einen separaten Sony-Kanal. Gibt es Hinweise darauf,
 
 ## Berechtigungen und Datenschutz
 
+**3D-Audio** — Zugriff auf Systemaudio erforderlich. Ton und Bewegungsdaten bleiben im Arbeitsspeicher des Mac. Nur wenn du die automatische Messung startest, nutzt XMDial das integrierte Mikrofon etwa vier Sekunden lang. Es werden weder Audiodaten gespeichert oder übertragen noch wird die Kamera verwendet. Beim Start ist die Verarbeitung aus. App-Liste und Auswahl bleiben bis zum Beenden im Arbeitsspeicher. Die Auswahl eines Browsers umfasst alle Tabs. Geschützte Inhalte und separate Audioprozesse sind teils nicht verfügbar. Nach der Kalibrierung wird die Ausgabeverzögerung für jeden Kopfhörer und jede Abtastrate separat auf diesem Mac gespeichert.
+
 Die Akkuprognose passt sich deinem Verbrauch an. Die Hörzeit auf diesem Mac zählt nur bei aufgesetztem Kopfhörer. Sitzungen der letzten 30 Tage bleiben lokal, ohne Titelnamen. XMDial liest gefilterte Bluetooth-Ereignisse und nutzt die private MediaRemote-API. Unter **Einstellungen → Diagnose** kannst du den Bericht vor dem Teilen prüfen. Die Updateprüfung bei GitHub erfolgt nur auf Wunsch.
 
-Um doppelte Befehle zu vermeiden, liest XMDial die Bluetooth-Ereignisse der letzten sechs Stunden und danach laufend neue Ereignisse. Es greift weder auf das Mikrofon zu noch zeichnet es Ton auf. Es sendet keine Telemetrie oder Diagnoseberichte. Bei der Updateprüfung kann GitHub deine IP-Adresse sehen. Updates werden nicht automatisch heruntergeladen oder installiert.
+Um doppelte Befehle zu vermeiden, liest XMDial die Bluetooth-Ereignisse der letzten sechs Stunden und danach laufend neue Ereignisse. XMDial speichert kein Audio. Es sendet keine Telemetrie oder Diagnoseberichte. Bei der Updateprüfung kann GitHub deine IP-Adresse sehen. Updates werden nicht automatisch heruntergeladen oder installiert.
 
 ## Hilf mit bei XMDial
 
@@ -101,7 +133,7 @@ Bevor wir deinen Beitrag übernehmen, musst du der kommerziellen Nutzung ohne Um
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.0.0
+scripts/package.sh v1.1.0
 ```
 
 Kostenlos für den privaten und beruflichen Gebrauch, unabhängig von Sony. Die

@@ -62,10 +62,14 @@
     [
       "Posso usare altre cuffie?",
       "Solo le WH-1000XM6 hanno un profilo di controllo. Mantieni il nome Bluetooth di fabbrica. Per gli altri dispositivi audio rilevati è disponibile solo la diagnostica passiva."
+    ],
+    [
+      "Come uso il rilevamento della testa con il mio lettore?",
+      "Scegli le XM6 come uscita stereo e apri Audio spaziale. Seleziona prima le app, poi Segui la testa. Guarda davanti a te e fai clic su Ricentra. La modalità Fisso funziona senza sensore. Disattiva l’audio spaziale per tornare al suono normale. All’avvio l’elaborazione è disattivata. L’elenco delle app e la selezione restano in memoria fino alla chiusura. Se scegli un browser, includi le sue schede. Alcuni flussi protetti e processi audio separati potrebbero non essere disponibili. Trascina Ampiezza della scena verso destra per distanziare L e R. Il grafico mostra l’angolo misurato della testa. XMDial anticipa le rotazioni regolari per ridurre il ritardo Bluetooth. I movimenti bruschi possono ancora causare un ritardo. La modalità Fisso amplia il panorama stereo senza spostare le voci al centro. Il suono mono rimane invariato. Il rilevamento dei movimenti della testa inizia quando il segnale è stabile e mantiene la calibrazione durante le brevi interruzioni. Oltre il 50%, la separazione tra gli strumenti diventa più evidente. In «Calibrazione audio» puoi misurare la latenza, regolarla manualmente o selezionare «Usa valore macOS» per cancellare il valore salvato. La calibrazione aiuta a prevedere i movimenti della testa. La latenza Bluetooth resta invariata."
     ]
   ],
   "privacy_question": "Quali dati restano sul Mac?",
-  "privacy_answer": "XMDial legge alcuni eventi Bluetooth e usa l’API privata MediaRemote. Conserva in locale le sessioni degli ultimi 30 giorni senza titoli dei brani. Non usa il microfono né invia telemetria. Verifica gli aggiornamenti su GitHub solo su richiesta.",
+  "privacy_answer": "XMDial legge alcuni eventi Bluetooth e usa l’API privata MediaRemote. Conserva in locale le sessioni degli ultimi 30 giorni senza titoli dei brani. Non invia telemetria. Verifica gli aggiornamenti su GitHub solo su richiesta. Audio spaziale (macOS 14.2+) — Serve l’accesso all’audio di sistema. Audio e dati di movimento restano nella memoria RAM del Mac. Il microfono integrato viene usato per circa quattro secondi solo quando avvii la misurazione automatica. XMDial non salva né invia audio e non usa mai la fotocamera. All’avvio l’elaborazione è disattivata. L’elenco delle app e la selezione restano in memoria fino alla chiusura. Se scegli un browser, includi le sue schede. Alcuni flussi protetti e processi audio separati potrebbero non essere disponibili. Dopo la calibrazione, il ritardo in uscita viene salvato su questo Mac per ciascun paio di cuffie e per ogni frequenza di campionamento.",
   "join_title": "Aiutaci a migliorare XMDial",
   "join_owner": "Hai un altro modello di cuffie Sony? Indicaci il modello, la versione del firmware e le funzioni che puoi provare. Non serve saper programmare.",
   "join_code": "Accogliamo volentieri le pull request per aggiungere il supporto ad altri modelli, correggere errori e migliorare l’interfaccia, le traduzioni o la documentazione.",
@@ -75,5 +79,14 @@
   "license_summary": "Questa versione è gratuita per uso personale e professionale. Puoi distribuire gratuitamente versioni modificate alle stesse condizioni, con il codice sorgente completo e l’indicazione degli autori. La vendita, l’accesso a pagamento, l’integrazione in altri prodotti e le versioni a codice chiuso richiedono un’autorizzazione scritta separata.",
   "license_contributions": "Con il CLA conservi i diritti d’autore e consenti al creatore di XMDial di usare i tuoi contributi in versioni proprietarie, funzionalità a pagamento e abbonamenti. L’accordo non prevede royalties né una quota dei ricavi.",
   "license_language": "Questo testo è una sintesi. Fanno fede i testi integrali in inglese.",
-  "join_terms": "Per integrare le tue modifiche serve il tuo consenso all’uso commerciale senza partecipazione ai ricavi."
+  "join_terms": "Per integrare le tue modifiche serve il tuo consenso all’uso commerciale senza partecipazione ai ricavi.",
+  "whats_new": "Novità della versione {version}",
+  "changes": [
+    "Da macOS 14.2 puoi usare il tuo lettore abituale. Attiva l’audio spaziale per tutto il Mac o solo per alcune app.",
+    "Scegli le XM6 come uscita stereo e apri Audio spaziale. Seleziona prima le app, poi Segui la testa. Guarda davanti a te e fai clic su Ricentra. La modalità Fisso funziona senza sensore. Disattiva l’audio spaziale per tornare al suono normale.",
+    "Trascina Ampiezza della scena verso destra per distanziare L e R. Il grafico mostra l’angolo misurato della testa. XMDial anticipa le rotazioni regolari per ridurre il ritardo Bluetooth. I movimenti bruschi possono ancora causare un ritardo.",
+    "La modalità Fisso amplia il panorama stereo senza spostare le voci al centro. Il suono mono rimane invariato. Il rilevamento dei movimenti della testa inizia quando il segnale è stabile e mantiene la calibrazione durante le brevi interruzioni. Oltre il 50%, la separazione tra gli strumenti diventa più evidente.",
+    "In «Calibrazione audio» puoi misurare la latenza, regolarla manualmente o selezionare «Usa valore macOS» per cancellare il valore salvato. La calibrazione aiuta a prevedere i movimenti della testa. La latenza Bluetooth resta invariata."
+  ],
+  "spatial": "Da macOS 14.2 puoi usare il tuo lettore abituale. Attiva l’audio spaziale per tutto il Mac o solo per alcune app."
 }

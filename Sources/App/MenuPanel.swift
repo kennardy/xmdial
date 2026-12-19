@@ -8,6 +8,8 @@ final class MenuPanel: NSObject, NSPopoverDelegate {
     private var local: Any?
     private var outside: Any?
     private var menus = Set<ObjectIdentifier>()
+    var requestingPermission: () -> Bool = { false }
+    var onDismiss: (() -> Void)?
     private var shownAt: TimeInterval = 0
     var isShown: Bool { popover.isShown }
 
@@ -37,7 +39,7 @@ final class MenuPanel: NSObject, NSPopoverDelegate {
         return rect.contains(NSEvent.mouseLocation)
     }
     @objc private func deactivated(_ note: Notification) {
-        guard isShown, !overButton, menus.isEmpty else { return }
+        guard isShown, !requestingPermission(), !overButton, menus.isEmpty else { return }
         dismiss()
     }
     @objc private func hide(_ note: Notification) { dismiss() }
@@ -53,7 +55,7 @@ final class MenuPanel: NSObject, NSPopoverDelegate {
         let clicks: NSEvent.EventTypeMask = [.leftMouseDown,.rightMouseDown,.otherMouseDown]
         outside = NSEvent.addGlobalMonitorForEvents(matching:clicks) { [weak self] event in
             guard let self, self.shownAt == opened, event.timestamp >= opened,
-                  self.menus.isEmpty, !self.overButton else { return }
+                  self.menus.isEmpty, !self.overButton, !self.requestingPermission() else { return }
             self.dismiss()
         }
         local = NSEvent.addLocalMonitorForEvents(matching:clicks.union(.keyDown)) { [weak self] event in
@@ -74,10 +76,10 @@ final class MenuPanel: NSObject, NSPopoverDelegate {
 
     func dismiss() {
         stopWatching()
-        if isShown { popover.close() }
+        if isShown { onDismiss?(); popover.close() }
     }
     func popoverDidClose(_ notification: Notification) {
-        if !isShown { stopWatching() }
+        if !isShown { stopWatching(); onDismiss?() }
     }
     private func stopWatching() {
         shownAt = 0

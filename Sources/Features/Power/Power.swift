@@ -109,6 +109,46 @@ struct PowerState {
     private(set) var startedAt: TimeInterval?
     private(set) var remembered: Int?
     var readingBack = false
+    var unlimited: Bool { hardware == .never && plan.choice == .never && expected == nil }
+
+    // Ввод отделён от подтверждённого режима. Без явного ввода даже Return
+    // не должен превращать ∞ в сохранённое ранее число минут.
+    static let editDelay: TimeInterval = 1
+    private(set) var draft: String?
+    private var saveAt: TimeInterval?
+    var minuteText: String { draft ?? (unlimited ? "" : String(plan.minutes)) }
+    var draftMinutes: Int? { draft.flatMap(PowerPlan.parse) }
+    func validDraft(sensor: UInt8?) -> Int? {
+        guard let minutes = draftMinutes, minutes == 15 || [0,2,3,4].contains(sensor) else { return nil }
+        return minutes
+    }
+
+    @discardableResult
+    mutating func editMinutes(_ text: String, now: TimeInterval) -> Bool {
+        // При смене фокуса SwiftUI возвращает в Binding и программные
+        // изменения поля. Не запускаем таймер в ответ на такое обновление.
+        guard expected == nil, plan.sentAt == nil, text != minuteText else { return false }
+        draft = text
+        saveAt = now + Self.editDelay
+        return true
+    }
+
+    mutating func discardDraft() {
+        draft = nil
+        saveAt = nil
+    }
+
+    mutating func saveDraft(sensor: UInt8?, now: TimeInterval, immediately: Bool = false) -> Bool {
+        guard let saveAt, immediately || now >= saveAt, let minutes = validDraft(sensor:sensor),
+              hardware != nil, expected == nil, plan.sentAt == nil else { return false }
+        // Повторный ввод действующего интервала не перезапускает отсчёт.
+        if error == nil && plan.choice != .never && plan.minutes == minutes {
+            discardDraft()
+        } else {
+            select(.timer, minutes:minutes, sensor:sensor, now:now)
+        }
+        return true
+    }
 
     mutating func load(minutes: Int) {
         if PowerPlan.range.contains(minutes) && minutes != 15 { remembered = minutes }
@@ -116,6 +156,7 @@ struct PowerState {
 
     mutating func select(_ mode: OffChoice, minutes: Int, sensor: UInt8?, now: TimeInterval) {
         guard hardware != nil, expected == nil, PowerPlan.range.contains(minutes) else { return }
+        discardDraft()
         error = nil
         plan.select(mode, minutes:minutes, sensor:sensor, now:now)
         if hardware == plan.wanted { remember() }
@@ -145,6 +186,7 @@ struct PowerState {
             }
         } else if value == hardware { return }
         // Внешнее изменение, например в Sound Connect, имеет приоритет.
+        discardDraft()
         hardware = value
         plan.select(value == .never ? .never : .standard, minutes:plan.minutes, sensor:sensor, now:now)
         remember()
@@ -167,10 +209,12 @@ struct PowerState {
     }
 
     mutating func fail(_ message: String) {
+        discardDraft()
         error = message; startedAt = nil; expected = nil; readingBack = false
         plan.cancel()
     }
     mutating func stopAfterTimeout() {
+        discardDraft()
         plan.cancel()
         error = K("Timer stopped. Check the connection and power settings.")
     }

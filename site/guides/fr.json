@@ -22,10 +22,10 @@
     "steps": [
       "Ouvrez « {Equalizer} » et notez le préréglage actif. Comparez « {Off} » et Clear sans changer le volume.",
       "Cliquez sur « {Customize} ». Montez « {Bass} » d’un cran pour agir sur 31, 63 et 125 Hz à la fois. Le graphique permet de régler chaque bande séparément.",
-      "Dans « {Save to} », choisissez un profil que vous pouvez écraser, par exemple Custom 2. Cliquez sur « {Apply} », puis réécoutez le passage. La nouvelle courbe remplace la précédente."
+      "Dans {Save as…}, choisissez un profil tel que Custom 2. Vérifiez le nom sur le bouton d’enregistrement, puis cliquez dessus pour remplacer la courbe de ce profil dans le casque."
     ],
     "question": "Comment annuler un réglage ?",
-    "answer": "Avant l’enregistrement, cliquez sur « {Cancel} » pour abandonner vos modifications. « {Reset} » remet la courbe en cours à plat. Après l’enregistrement, changez de profil ou ressaisissez les anciennes valeurs. Pensez à faire une capture avant de commencer."
+    "answer": "{Cancel} annule vos modifications. {Flatten} remet les dix bandes à zéro. Faites une capture des anciennes valeurs avant de remplacer le profil."
   },
   "noise-cancelling": {
     "link": "Réduction de bruit et son ambiant",
@@ -46,9 +46,9 @@
     "heading": "Comment garder le XM6 allumé plus longtemps ?",
     "intro": "Par défaut, le casque s’éteint 15 minutes après avoir été retiré. Dans XMDial, vous pouvez modifier ce délai ou désactiver l’arrêt automatique.",
     "steps": [
-      "Connectez le XM6 et ouvrez « {Power} ». Saisissez un nombre entier de minutes entre 1 et 1440, par exemple 45, puis cliquez sur « {Apply} ».",
+      "Connectez le XM6 et ouvrez « {Power} ». Saisissez un nombre entier de minutes entre 1 et 1440, par exemple 45. Le délai s’enregistre après une courte pause. Appuyez sur Entrée pour l’enregistrer immédiatement.",
       "Retirez le casque pour lancer le décompte. Remettez-le pour l’annuler. Pour un délai personnalisé, gardez le Mac éveillé et XMDial connecté.",
-      "Cliquez sur ∞ pour désactiver l’arrêt automatique, même loin du Mac. Cliquez à nouveau sur ∞ ou sur « {Restore Sony’s 15 minutes} » pour revenir au délai initial."
+      "Cliquez une fois sur ∞ et attendez que « {Auto power off disabled} » s’affiche. Ce réglage reste actif sans le Mac. Pour rétablir le délai initial, choisissez {Restore Sony’s 15 minutes}."
     ],
     "question": "Et si le Mac se met en veille ?",
     "answer": "Seuls le délai de 15 minutes de Sony et le mode ∞ fonctionnent sans XMDial. Pour un délai plus long, l’app désactive temporairement la minuterie Sony. Après une déconnexion imprévue, reconnectez le casque et vérifiez « {Power} » avant de le ranger."
@@ -61,7 +61,7 @@
     "steps": [
       "Dans Sony | Sound Connect sur l’iPhone, activez la connexion simultanée à deux appareils. Connectez aussi le WH-1000XM6 dans les réglages Bluetooth du Mac.",
       "Ouvrez « {Sources} ». Le haut-parleur indique la source active. Si un seul appareil apparaît, vérifiez les deux connexions Bluetooth et cliquez sur la flèche d’actualisation.",
-      "Mettez la lecture en pause sur l’iPhone. Cliquez sur « {Play here} » à côté du Mac et lancez la lecture sur le Mac si nécessaire. Pour revenir à l’iPhone, sélectionnez-le."
+      "Mettez la lecture en pause sur l’iPhone. Cliquez sur « {Choose} » à côté du Mac et lancez la lecture sur le Mac si nécessaire. Pour revenir à l’iPhone, sélectionnez-le."
     ],
     "question": "Pourquoi le Mac est-il connecté mais silencieux ?",
     "answer": "Changer de source ne relance pas un lecteur en pause. Choisissez WH-1000XM6 dans Son → Sortie et lancez un morceau. Dans « {Sources} », vérifiez que le haut-parleur apparaît à côté du Mac."

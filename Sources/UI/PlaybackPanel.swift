@@ -21,35 +21,41 @@ private struct ChoiceTile<Content:View>: View {
 
 struct ListeningPanel: View {
     @ObservedObject var model: XMDialModel
-    let tint: Color
     private var state: Playback { model.sony.playback }
     var body: some View {
         let (mode,room) = state.displayedMode
         VStack(alignment:.leading,spacing:6) {
             HStack(spacing:6) {
                 Text(L("Listening mode")).font(.system(size:12,weight:.semibold)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
-                Spacer(minLength:0)
-                if state.modesReady && mode == .bgm {
-                    Picker(L("BGM room"),selection:Binding(
-                        get:{ room },set:{ model.sony.change(.mode(.bgm,$0)) }
-                    )) {
-                        ForEach(Room.allCases,id:\.self) { item in
-                            Label(item.title,systemImage:item.icon).tag(item)
-                        }
-                    }.labelsHidden().pickerStyle(.menu).controlSize(.small).fixedSize()
-                        .accessibilityLabel(L("BGM room"))
+                if state.expected != nil || model.sony.sound.expected != nil {
+                    ProgressView().controlSize(.mini).accessibilityLabel(L("Updating…"))
                 }
-            }.frame(height:22)
+                Spacer(minLength:0)
+            }.frame(height:18)
             if state.modesReady {
                 Picker(L("Listening mode"),selection:Binding(
                     get:{ mode },set:{ model.sony.change(.mode($0,room)) }
                 )) {
                     ForEach(ListeningMode.allCases,id:\.self) { item in Text(L(item.rawValue)).tag(item) }
                 }.pickerStyle(.segmented).labelsHidden()
+                if mode == .bgm {
+                    HStack {
+                        Text(L("BGM room")).font(.system(size:12.5,weight:.medium))
+                        Spacer(minLength:4)
+                        Picker(L("BGM room"),selection:Binding(
+                            get:{ room },set:{ model.sony.change(.mode(.bgm,$0)) }
+                        )) {
+                            ForEach(Room.allCases,id:\.self) { item in
+                                Label(item.title,systemImage:item.icon).tag(item)
+                            }
+                        }.labelsHidden().pickerStyle(.menu).fixedSize()
+                            .accessibilityLabel(L("BGM room"))
+                    }.padding(.horizontal,2)
+                }
             } else {
                 Text(L("Waiting for listening modes.")).font(.caption).foregroundStyle(.secondary)
             }
-        }.allowsHitTesting(model.sony.canPlayChange)
+        }.disabled(!model.sony.canPlayChange)
     }
 }
 
@@ -100,9 +106,9 @@ struct SourcesPanel: View {
             if selected {
                 Image(systemName:"speaker.wave.2.fill").foregroundStyle(tint)
             } else if switchable {
-                Button(L("Play here")) { sony.change(.source(source.id)) }
+                Button(L("Choose")) { sony.change(.source(source.id)) }
                     .controlSize(.small).disabled(!sony.canPlayChange)
-                    .accessibilityLabel(L("Play from {0}",source.name))
+                    .accessibilityLabel(L("Choose {0}",source.name))
             }
         }.padding(.vertical,13)
     }
@@ -185,24 +191,44 @@ struct EqualizerPanel: View {
     @ObservedObject var model: XMDialModel
     let tint: Color
     @State private var editing = false
-    @State private var draft: Curve?
-    @State private var bassBase: Curve?
-    @State private var destination: Preset?
-    @State private var submitted: PlaybackChange?
     private var sony: Sony { model.sony }
     private var state: Playback { sony.playback }
     private var slots: [Preset] { state.presets.filter(\.editable) }
-    private var selected: Preset? { state.eq?.preset }
-    private var target: Preset {
-        if let destination, slots.contains(destination) { return destination }
-        if let selected, slots.contains(selected) { return selected }
-        return slots.first ?? .custom
+    private var selected: Preset? { (model.equalizer.original ?? state.eq)?.preset }
+    private var curve: Curve? { model.equalizer.curve ?? state.eq?.curve }
+
+    private func setBass(_ value:Int) {
+        if let current = state.eq { model.equalizer.setBass(value,from:current) }
     }
-    private var curve: Curve? { draft ?? state.eq?.curve }
-    private func clear() { draft = nil; bassBase = nil; destination = nil; submitted = nil }
-    private func setBass(_ n:Int, curve:Curve) {
-        if bassBase == nil { bassBase = curve }
-        draft = (bassBase ?? curve).changingBass(to:n)
+
+    private func saveControls(_ current: Equalizer) -> some View {
+        VStack(alignment:.leading,spacing:9) {
+            HStack {
+                Menu(L("Save as…")) {
+                    ForEach(slots,id:\.self) { slot in
+                        Button(slot.title) { model.equalizer.choose(slot,from:current) }
+                            .disabled(slot == selected && model.equalizer.curve == nil)
+                    }
+                }.fixedSize()
+                Spacer()
+                Button(L("Flatten")) { model.equalizer.edit(.flat,from:current) }
+                    .disabled(curve == .flat)
+            }
+            if model.equalizer.pending {
+                HStack(spacing:8) {
+                    Button(L("Cancel")) { model.equalizer = EqualizerDraft() }
+                    Spacer(minLength:0)
+                    if let target = model.equalizer.target, slots.contains(target) {
+                        Button(L("Save to {0}",target.title)) { model.saveEqualizer() }
+                            .buttonStyle(.borderedProminent).tint(tint)
+                            .help(L("This changes the preset on the headphones."))
+                    } else {
+                        Text(L("Choose a preset to save your changes."))
+                            .foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                    }
+                }
+            }
+        }.controlSize(.small)
     }
 
     var body: some View {
@@ -220,7 +246,7 @@ struct EqualizerPanel: View {
             }
             if let curve {
                 ResponseGraph(curve:curve,tint:tint,editing:editing) { i,n in
-                    bassBase = nil; draft = curve.changing(i,to:n)
+                    if let current = state.eq { model.equalizer.edit(curve.changing(i,to:n),from:current) }
                 }
             }
             if state.eq != nil && !state.presets.isEmpty {
@@ -234,7 +260,7 @@ struct EqualizerPanel: View {
                                 .padding(.vertical,8)
                         }
                     }
-                }.disabled(draft != nil)
+                }.disabled(model.equalizer.pending)
                 if let curve, !slots.isEmpty {
                     VStack(spacing:5) {
                         HStack {
@@ -243,51 +269,27 @@ struct EqualizerPanel: View {
                             Text(gain(curve.bass)).monospacedDigit().foregroundStyle(tint)
                         }
                         HStack(spacing:9) {
-                            Button { setBass(curve.bass-1,curve:curve) } label: {Image(systemName:"minus")}
+                            Button { setBass(curve.bass-1) } label: {Image(systemName:"minus")}
                                 .accessibilityLabel(L("Decrease bass")).disabled(curve.bass <= -6)
-                            Slider(value:Binding(get:{ Double(curve.bass) },set:{setBass(Int($0.rounded()),curve:curve)}),in:-6...6,step:1)
+                            Slider(value:Binding(get:{ Double(curve.bass) },set:{setBass(Int($0.rounded()))}),in:-6...6,step:1)
                                 .accessibilityLabel(L("Bass")).tint(tint)
-                            Button { setBass(curve.bass+1,curve:curve) } label: {Image(systemName:"plus")}
+                            Button { setBass(curve.bass+1) } label: {Image(systemName:"plus")}
                                 .accessibilityLabel(L("Increase bass")).disabled(curve.bass >= 6)
                         }.buttonStyle(.plain)
                     }.help(L("The first band’s gain. Adjusts 31, 63 and 125 Hz together."))
-                    if editing || draft != nil {
+                    if let current = state.eq, editing || model.equalizer.pending {
                         Divider()
-                        HStack {
-                            Picker(L("Save to"),selection:Binding(get:{target},set:{destination=$0})) {
-                                ForEach(slots,id:\.self) { slot in Text(slot.title).tag(slot) }
-                            }.fixedSize()
-                            Spacer()
-                            Button(L("Reset")) { bassBase = nil; draft = .flat }
-                        }.controlSize(.small)
-                        HStack(spacing:8) {
-                            Text(L("This changes the preset on the headphones.")).font(.caption).foregroundStyle(.secondary)
-                                .fixedSize(horizontal:false,vertical:true)
-                            Spacer(minLength:0)
-                            Button(L("Cancel")) { clear(); editing = false }
-                            Button(L("Apply")) {
-                                let write = PlaybackChange.eq(target,curve)
-                                submitted = write; sony.change(write)
-                            }.buttonStyle(.borderedProminent).tint(tint)
-                                .disabled(curve == state.eq?.curve && selected == target)
-                        }.controlSize(.small)
+                        saveControls(current)
                     }
                 } else if curve == nil {
                     Text(L("The headphones did not return this preset’s band values.")).font(.caption).foregroundStyle(.secondary)
                 }
             } else {
-                Text(sony.listening ? L("No EQ data. Use the refresh button below.") : sony.status)
+                Text(sony.listening ? L("No EQ data. Reconnect the Sony channel from the More Actions menu.") : sony.status)
                     .foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             }
         }
         .disabled(!sony.canPlayChange)
-        .onChange(of:state.expected) { old,new in
-            if let submitted, submitted == old, new == nil {
-                if state.error == nil { clear() } else { self.submitted = nil }
-            }
-        }
-        .onChange(of:state.eq) { _,_ in
-            if submitted == nil { clear() }
-        }
+        .onAppear { if model.equalizer.pending { editing = true } }
     }
 }

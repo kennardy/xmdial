@@ -41,6 +41,25 @@
 
 </details>
 
+<details>
+<summary>Comment utiliser le suivi de la tête avec mon lecteur ?</summary>
+
+À partir de macOS 14.2, gardez votre lecteur habituel. Activez l’audio spatial pour tout le son du Mac ou pour certaines apps. Choisissez le XM6 comme sortie stéréo et ouvrez Audio spatial. Sélectionnez les apps, puis Suivi de la tête. Regardez droit devant vous et cliquez sur Recentrer. Le mode Fixe fonctionne sans capteur. Désactivez l’audio spatial pour retrouver le son habituel.
+
+Déplacez « Largeur de la scène » vers la droite pour écarter L et R. Le schéma indique l’angle mesuré de la tête. XMDial anticipe les rotations régulières pour réduire le décalage Bluetooth. Un mouvement brusque peut encore entraîner un retard.
+
+Le mode Fixe élargit l’image stéréo sans déplacer les voix placées au centre. Le son mono reste inchangé. Le suivi démarre dès que le signal est stable. Le calibrage est conservé en cas de brève coupure. Au-delà de 50 %, les instruments se détachent davantage les uns des autres dans l’image stéréo.
+
+Dans « Étalonnage audio », mesurez la latence, ajustez-la manuellement ou choisissez « Valeur de macOS » pour effacer la valeur enregistrée. L’étalonnage aide à anticiper les mouvements de tête. La latence Bluetooth reste inchangée.
+
+Inclut les alertes et les appels diffusés sur le XM6. Tous les sons des apps sélectionnées sont traités.
+
+<p align="center">
+  <img src="site/assets/screens/fr-spatial.webp" width="328" alt="XMDial · Audio spatial">
+</p>
+
+</details>
+
 Si XMDial vous est utile, vous pouvez lui donner une étoile sur [GitHub](https://github.com/kennardy/xmdial).
 
 ## Trois vérifications avant l’installation
@@ -55,10 +74,21 @@ Ouvrez **Gestes** et touchez deux fois l’écouteur. **Via macOS** indique une 
 
 ## Installation sur Mac avec puce Apple et macOS 14 ou version ultérieure
 
-1. Téléchargez `XMDial-1.0.0-macOS-arm64.zip` et le fichier `.sha256` associé dans [Releases](https://github.com/kennardy/xmdial/releases). Vérifiez la somme dans le dossier de téléchargement. En cas d’échec, arrêtez l’installation.
+<details>
+<summary>Nouveautés de la version 1.1.0</summary>
+
+- À partir de macOS 14.2, gardez votre lecteur habituel. Activez l’audio spatial pour tout le son du Mac ou pour certaines apps.
+- Choisissez le XM6 comme sortie stéréo et ouvrez Audio spatial. Sélectionnez les apps, puis Suivi de la tête. Regardez droit devant vous et cliquez sur Recentrer. Le mode Fixe fonctionne sans capteur. Désactivez l’audio spatial pour retrouver le son habituel.
+- Déplacez « Largeur de la scène » vers la droite pour écarter L et R. Le schéma indique l’angle mesuré de la tête. XMDial anticipe les rotations régulières pour réduire le décalage Bluetooth. Un mouvement brusque peut encore entraîner un retard.
+- Le mode Fixe élargit l’image stéréo sans déplacer les voix placées au centre. Le son mono reste inchangé. Le suivi démarre dès que le signal est stable. Le calibrage est conservé en cas de brève coupure. Au-delà de 50 %, les instruments se détachent davantage les uns des autres dans l’image stéréo.
+- Dans « Étalonnage audio », mesurez la latence, ajustez-la manuellement ou choisissez « Valeur de macOS » pour effacer la valeur enregistrée. L’étalonnage aide à anticiper les mouvements de tête. La latence Bluetooth reste inchangée.
+
+</details>
+
+1. Téléchargez `XMDial-1.1.0-macOS-arm64.zip` et le fichier `.sha256` associé dans [Releases](https://github.com/kennardy/xmdial/releases). Vérifiez la somme dans le dossier de téléchargement. En cas d’échec, arrêtez l’installation.
 
    ```sh
-   shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256
+   shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256
    ```
 
 2. Quittez la version précédente, décompressez l’archive et placez l’app dans Applications. La signature est de type ad hoc, sans notarisation Apple. Consultez les [conseils d’Apple](https://support.apple.com/en-us/102445). Ne contournez jamais une alerte de logiciel malveillant ou d’app endommagée.
@@ -82,9 +112,11 @@ Ouvrez **Gestes** et touchez deux fois l’écouteur. **Via macOS** indique une 
 
 ## Autorisations et confidentialité
 
+**Audio spatial** — L’accès à l’audio du système est requis. Le son et les données de mouvement restent en mémoire vive sur ce Mac. Le micro intégré n’est utilisé que si vous lancez une mesure automatique, pendant environ quatre secondes. XMDial n’enregistre ni ne transmet le son et n’utilise jamais la caméra. Le traitement est désactivé au démarrage. La liste des apps et votre sélection restent en mémoire jusqu’à la fermeture de XMDial. Sélectionner un navigateur inclut ses onglets. Certains flux protégés et processus audio distincts peuvent être indisponibles. Après étalonnage, le délai de sortie est enregistré sur ce Mac pour chaque casque et chaque fréquence d’échantillonnage.
+
 L’autonomie estimée s’affine selon votre usage. XMDial compte le temps d’écoute sur ce Mac lorsque vous portez le casque et conserve 30 jours de sessions en local, sans titre de morceau. L’app consulte les événements Bluetooth filtrés et utilise l’API privée MediaRemote. Vérifiez le rapport sous **Réglages → Diagnostic** avant de le partager. La recherche de mises à jour sur GitHub est manuelle.
 
-Pour éviter les commandes en double, XMDial lit les événements Bluetooth des six dernières heures, puis les nouveaux événements en temps réel. L’app n’utilise pas le micro, n’enregistre aucun son et n’envoie ni télémétrie ni rapport de diagnostic. GitHub peut voir votre adresse IP lors de la recherche de mises à jour. Le téléchargement et l’installation restent manuels.
+Pour éviter les commandes en double, XMDial lit les événements Bluetooth des six dernières heures, puis les nouveaux événements en temps réel. L’app ne conserve aucun fichier audio et n’envoie ni télémétrie ni rapport de diagnostic. GitHub peut voir votre adresse IP lors de la recherche de mises à jour. Le téléchargement et l’installation restent manuels.
 
 ## Contribuez à XMDial
 
@@ -101,7 +133,7 @@ Avant d’intégrer vos modifications, nous vous demandons d’accepter leur uti
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.0.0
+scripts/package.sh v1.1.0
 ```
 
 Projet indépendant de Sony, gratuit à la maison comme au travail. La

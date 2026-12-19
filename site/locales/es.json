@@ -59,10 +59,14 @@
     [
       "¿Sirve para otros modelos?",
       "Solo los WH-1000XM6 tienen un perfil de control. Conserva el nombre Bluetooth de fábrica. Para otros dispositivos de audio detectados solo hay diagnóstico pasivo."
+    ],
+    [
+      "¿Cómo uso el seguimiento de cabeza con mi reproductor?",
+      "Elige los XM6 como salida estéreo y abre Audio espacial. Selecciona las apps y después Seguimiento de cabeza. Mira al frente y pulsa Volver a centrar. El modo Fijo funciona sin sensor. Desactiva el audio espacial para volver al sonido normal. Al iniciar, el procesamiento está desactivado. La lista de apps y la selección se mantienen en memoria hasta salir. Si eliges un navegador, se incluyen sus pestañas. Algunos contenidos protegidos y procesos de audio independientes pueden no estar disponibles. Arrastra Anchura de la escena a la derecha para separar L y R. El gráfico muestra el ángulo medido de la cabeza. XMDial anticipa los giros uniformes para reducir el retardo de Bluetooth. Los movimientos bruscos aún pueden causar desfase. El modo Fijo amplía la imagen estéreo sin desplazar las voces centradas. El sonido mono no cambia. El seguimiento ahora empieza cuando la señal es estable y conserva la calibración durante los cortes breves. Por encima del 50 %, se percibe una mayor separación entre los instrumentos. En «Calibración de audio» puedes medir la latencia, ajustarla a mano o elegir «Usar valor de macOS» para borrar el valor guardado. La calibración ayuda a anticipar los giros de cabeza. La latencia Bluetooth no cambia."
     ]
   ],
   "privacy_question": "¿Qué datos se guardan en mi Mac?",
-  "privacy_answer": "XMDial lee ciertos eventos Bluetooth y utiliza la API privada MediaRemote. Conserva localmente 30 días de sesiones sin títulos de canciones. No accede al micrófono ni envía telemetría. Solo busca actualizaciones en GitHub cuando lo solicitas.",
+  "privacy_answer": "XMDial lee ciertos eventos Bluetooth y utiliza la API privada MediaRemote. Conserva localmente 30 días de sesiones sin títulos de canciones. No envía telemetría. Solo busca actualizaciones en GitHub cuando lo solicitas. Audio espacial (macOS 14.2+) — Requiere acceso al audio del sistema. El sonido y los datos de movimiento solo permanecen en la memoria del Mac. El micrófono integrado solo se usa durante unos cuatro segundos cuando inicias una medición automática. XMDial no guarda ni envía audio y nunca usa la cámara. Al iniciar, el procesamiento está desactivado. La lista de apps y la selección se mantienen en memoria hasta salir. Si eliges un navegador, se incluyen sus pestañas. Algunos contenidos protegidos y procesos de audio independientes pueden no estar disponibles. Tras la calibración, el retardo de salida se guarda en este Mac para cada par de auriculares y frecuencia de muestreo.",
   "manual": "Guía de uso",
   "issues": "Informar de un problema",
   "notices": "Avisos de terceros",
@@ -75,5 +79,14 @@
   "license_summary": "Esta versión es gratuita para uso personal y profesional. Puedes distribuir versiones modificadas sin cobrar, con el código fuente completo, los créditos y las mismas condiciones. La venta, el acceso de pago, la integración en otros productos y las versiones de código cerrado requieren autorización expresa por escrito.",
   "license_contributions": "Con el CLA conservas tus derechos de autor y permites al creador de XMDial usar tu trabajo en versiones de código cerrado, funciones de pago y suscripciones. El acuerdo no prevé regalías ni participación en los ingresos.",
   "license_language": "Este es un resumen. Prevalecen los textos íntegros en inglés.",
-  "join_terms": "Para incorporar tus cambios necesitamos tu consentimiento para su uso comercial sin participación en los ingresos."
+  "join_terms": "Para incorporar tus cambios necesitamos tu consentimiento para su uso comercial sin participación en los ingresos.",
+  "whats_new": "Novedades de {version}",
+  "changes": [
+    "Desde macOS 14.2 puedes seguir usando tu reproductor habitual. Activa el audio espacial para todo el Mac o solo para algunas apps.",
+    "Elige los XM6 como salida estéreo y abre Audio espacial. Selecciona las apps y después Seguimiento de cabeza. Mira al frente y pulsa Volver a centrar. El modo Fijo funciona sin sensor. Desactiva el audio espacial para volver al sonido normal.",
+    "Arrastra Anchura de la escena a la derecha para separar L y R. El gráfico muestra el ángulo medido de la cabeza. XMDial anticipa los giros uniformes para reducir el retardo de Bluetooth. Los movimientos bruscos aún pueden causar desfase.",
+    "El modo Fijo amplía la imagen estéreo sin desplazar las voces centradas. El sonido mono no cambia. El seguimiento ahora empieza cuando la señal es estable y conserva la calibración durante los cortes breves. Por encima del 50 %, se percibe una mayor separación entre los instrumentos.",
+    "En «Calibración de audio» puedes medir la latencia, ajustarla a mano o elegir «Usar valor de macOS» para borrar el valor guardado. La calibración ayuda a anticipar los giros de cabeza. La latencia Bluetooth no cambia."
+  ],
+  "spatial": "Desde macOS 14.2 puedes seguir usando tu reproductor habitual. Activa el audio espacial para todo el Mac o solo para algunas apps."
 }

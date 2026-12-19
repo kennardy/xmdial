@@ -22,10 +22,10 @@
     "steps": [
       "Open {Equalizer} in XMDial. Note the current preset. Compare {Off} with Clear at the same volume.",
       "Choose {Customize}. For a small lift in the low end, move {Bass} up one step. It adjusts 31, 63 and 125 Hz together. Use the graph to change a single band.",
-      "Under {Save to}, choose a slot you can overwrite, such as Custom 2. Click {Apply} and replay the passage. The previous curve in that slot is replaced."
+      "Use {Save as…} to choose a custom preset, such as Custom 2. Check the name on the save button, then click it to replace that preset’s curve on your headphones."
     ],
     "question": "How do I undo an edit?",
-    "answer": "Before applying, choose {Cancel} to discard your edits. {Reset} makes the draft flat. After saving, switch to another preset or re-enter your previous values. Take a screenshot first if you want to keep them."
+    "answer": "{Cancel} discards your edits. {Flatten} sets all ten bands to zero. Save a screenshot of the old values before overwriting a preset."
   },
   "noise-cancelling": {
     "link": "Noise cancelling and ambient sound",
@@ -46,9 +46,9 @@
     "heading": "How to keep your XM6 on for longer",
     "intro": "Sony’s default timer switches the headphones off after 15 minutes off your head. In XMDial you can set a different delay or disable automatic shutoff.",
     "steps": [
-      "With the XM6 connected, open {Power}. Enter a whole number from 1 to 1440 minutes, for example 45, then choose {Apply}.",
+      "Open {Power} with your XM6 connected. Enter a whole number from 1 to 1440, such as 45. The timer saves after a short pause. Press Return to save immediately.",
       "Take the headphones off to start the countdown. Put them back on to cancel it. For a custom delay, keep the Mac awake and XMDial connected.",
-      "For no time limit, click ∞. This setting stays on the headphones even without the Mac. Click ∞ again or choose {Restore Sony’s 15 minutes} to restore the default."
+      "Click ∞ once and wait for “{Auto power off disabled}”. The setting works without your Mac. To go back, choose {Restore Sony’s 15 minutes}."
     ],
     "question": "What if the Mac goes to sleep?",
     "answer": "Only Sony’s 15-minute setting and ∞ work independently of XMDial. For longer delays the app temporarily disables Sony’s timer. After an unexpected disconnect, reconnect and check {Power} before putting the headphones away."
@@ -61,7 +61,7 @@
     "steps": [
       "On the iPhone, open Sony | Sound Connect and enable simultaneous connection to two devices. Connect the WH-1000XM6 to the Mac in Bluetooth settings as well.",
       "Open {Sources} in XMDial. Look for the speaker icon next to the current source. If only one device appears, check both Bluetooth connections and click the refresh arrow.",
-      "Pause the iPhone. Click {Play here} next to your Mac and start playback on the Mac if necessary. To switch back, choose the iPhone instead."
+      "Pause the iPhone. Click {Choose} next to your Mac and start playback on the Mac if necessary. To switch back, choose the iPhone instead."
     ],
     "question": "Why is the Mac connected but silent?",
     "answer": "The source selection does not start a paused player. Choose WH-1000XM6 under Sound → Output in macOS and press play. Check that the speaker icon in {Sources} has moved to the Mac."

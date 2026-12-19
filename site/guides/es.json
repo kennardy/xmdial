@@ -22,10 +22,10 @@
     "steps": [
       "Abre «{Equalizer}» y anota el perfil actual. Compara «{Off}» y Clear sin cambiar el volumen.",
       "Pulsa «{Customize}». Sube «{Bass}» un punto para modificar a la vez 31, 63 y 125 Hz. Para cambiar una sola banda, usa la gráfica.",
-      "En «{Save to}», elige un perfil que puedas sobrescribir, por ejemplo Custom 2. Pulsa «{Apply}» y vuelve a escuchar el fragmento. La nueva curva sustituye a la anterior."
+      "En {Save as…}, elige un perfil como Custom 2. Comprueba el nombre en el botón de guardado y púlsalo para sustituir la curva de ese perfil en los auriculares."
     ],
     "question": "¿Cómo deshago un cambio?",
-    "answer": "Antes de guardar, pulsa «{Cancel}» para descartar los cambios. «{Reset}» deja plana la curva en edición. Después de guardar, cambia de perfil o introduce a mano los valores anteriores. Haz una captura antes de empezar."
+    "answer": "{Cancel} descarta los cambios. {Flatten} pone las diez bandas a cero. Haz una captura de los valores anteriores antes de sobrescribir el perfil."
   },
   "noise-cancelling": {
     "link": "Cancelación de ruido y sonido ambiente",
@@ -46,9 +46,9 @@
     "heading": "Cómo mantener encendidos los XM6 más tiempo",
     "intro": "De fábrica, los auriculares se apagan 15 minutos después de quitártelos. Con XMDial puedes cambiar el intervalo o desactivar el apagado automático.",
     "steps": [
-      "Conecta los XM6 y abre «{Power}». Introduce un número entero de minutos entre 1 y 1440, por ejemplo 45, y pulsa «{Apply}».",
+      "Conecta los XM6 y abre «{Power}». Introduce un número entero de minutos entre 1 y 1440, por ejemplo 45. El ajuste se guarda tras una breve pausa. Pulsa Intro para guardarlo al instante.",
       "Quítate los auriculares para iniciar la cuenta atrás. Si vuelves a ponértelos, se cancela. Con un intervalo personalizado, evita que el Mac entre en reposo y mantén XMDial conectado.",
-      "Pulsa ∞ para desactivar el apagado incluso sin el Mac. Vuelve a pulsar ∞ o selecciona «{Restore Sony’s 15 minutes}» para recuperar el ajuste original."
+      "Pulsa ∞ una vez y espera a que aparezca «{Auto power off disabled}». El ajuste funciona sin el Mac. Para volver al temporizador original, elige {Restore Sony’s 15 minutes}."
     ],
     "question": "¿Qué pasa si el Mac entra en reposo?",
     "answer": "Solo los 15 minutos de Sony y el modo ∞ funcionan sin XMDial. Para intervalos más largos, la app desactiva temporalmente el temporizador de Sony. Si se corta la conexión, vuelve a conectar los auriculares y comprueba «{Power}» antes de guardarlos."
@@ -61,7 +61,7 @@
     "steps": [
       "Abre Sony | Sound Connect en el iPhone y activa la conexión simultánea a dos dispositivos. Conecta los WH-1000XM6 también desde los ajustes de Bluetooth del Mac.",
       "Abre «{Sources}» en XMDial. El altavoz indica la fuente activa. Si solo aparece un dispositivo, comprueba ambas conexiones y pulsa la flecha de actualización.",
-      "Pausa la música en el iPhone. Pulsa «{Play here}» junto al Mac e inicia la reproducción en él si hace falta. Para volver al iPhone, selecciónalo en la lista."
+      "Pausa la música en el iPhone. Pulsa «{Choose}» junto al Mac e inicia la reproducción en él si hace falta. Para volver al iPhone, selecciónalo en la lista."
     ],
     "question": "¿Por qué no suena el Mac si está conectado?",
     "answer": "Cambiar de fuente no reanuda un reproductor en pausa. Selecciona WH-1000XM6 en Sonido → Salida y pulsa reproducir. Comprueba en «{Sources}» que el altavoz aparezca junto al Mac."

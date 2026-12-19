@@ -1,1 +1,3 @@
 "NSBluetoothAlwaysUsageDescription" = "XMDial utilise le Bluetooth pour détecter les gestes et le port du casque, récupérer les commandes de lecture manquées et appliquer vos réglages audio et d’alimentation.";
+"NSAudioCaptureUsageDescription" = "Pour l’audio spatial, XMDial traite sur ce Mac tout le son ou celui des apps sélectionnées. Aucun son n’est enregistré ni transmis.";
+"NSMicrophoneUsageDescription" = "XMDial utilise le micro intégré pendant quatre secondes pour mesurer la latence du casque. Aucun son n’est enregistré ni transmis.";

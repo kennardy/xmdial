@@ -41,6 +41,25 @@
 
 </details>
 
+<details>
+<summary>Come uso il rilevamento della testa con il mio lettore?</summary>
+
+Da macOS 14.2 puoi usare il tuo lettore abituale. Attiva l’audio spaziale per tutto il Mac o solo per alcune app. Scegli le XM6 come uscita stereo e apri Audio spaziale. Seleziona prima le app, poi Segui la testa. Guarda davanti a te e fai clic su Ricentra. La modalità Fisso funziona senza sensore. Disattiva l’audio spaziale per tornare al suono normale.
+
+Trascina Ampiezza della scena verso destra per distanziare L e R. Il grafico mostra l’angolo misurato della testa. XMDial anticipa le rotazioni regolari per ridurre il ritardo Bluetooth. I movimenti bruschi possono ancora causare un ritardo.
+
+La modalità Fisso amplia il panorama stereo senza spostare le voci al centro. Il suono mono rimane invariato. Il rilevamento dei movimenti della testa inizia quando il segnale è stabile e mantiene la calibrazione durante le brevi interruzioni. Oltre il 50%, la separazione tra gli strumenti diventa più evidente.
+
+In «Calibrazione audio» puoi misurare la latenza, regolarla manualmente o selezionare «Usa valore macOS» per cancellare il valore salvato. La calibrazione aiuta a prevedere i movimenti della testa. La latenza Bluetooth resta invariata.
+
+Include avvisi e chiamate riprodotti sulle XM6. Vengono elaborati tutti i suoni delle app selezionate.
+
+<p align="center">
+  <img src="site/assets/screens/it-spatial.webp" width="328" alt="XMDial · Audio spaziale">
+</p>
+
+</details>
+
 Se XMDial ti è utile, puoi lasciare una stella su [GitHub](https://github.com/kennardy/xmdial).
 
 ## Prima di installare l’app
@@ -55,10 +74,21 @@ Apri **Gesti** e tocca due volte il padiglione. **Tramite macOS** indica che è 
 
 ## Installazione su Mac con chip Apple e macOS 14 o successivo
 
-1. Scarica `XMDial-1.0.0-macOS-arm64.zip` e il relativo file `.sha256` da [Releases](https://github.com/kennardy/xmdial/releases). Esegui la verifica nella cartella dei download. Se fallisce, interrompi l’installazione.
+<details>
+<summary>Novità della versione 1.1.0</summary>
+
+- Da macOS 14.2 puoi usare il tuo lettore abituale. Attiva l’audio spaziale per tutto il Mac o solo per alcune app.
+- Scegli le XM6 come uscita stereo e apri Audio spaziale. Seleziona prima le app, poi Segui la testa. Guarda davanti a te e fai clic su Ricentra. La modalità Fisso funziona senza sensore. Disattiva l’audio spaziale per tornare al suono normale.
+- Trascina Ampiezza della scena verso destra per distanziare L e R. Il grafico mostra l’angolo misurato della testa. XMDial anticipa le rotazioni regolari per ridurre il ritardo Bluetooth. I movimenti bruschi possono ancora causare un ritardo.
+- La modalità Fisso amplia il panorama stereo senza spostare le voci al centro. Il suono mono rimane invariato. Il rilevamento dei movimenti della testa inizia quando il segnale è stabile e mantiene la calibrazione durante le brevi interruzioni. Oltre il 50%, la separazione tra gli strumenti diventa più evidente.
+- In «Calibrazione audio» puoi misurare la latenza, regolarla manualmente o selezionare «Usa valore macOS» per cancellare il valore salvato. La calibrazione aiuta a prevedere i movimenti della testa. La latenza Bluetooth resta invariata.
+
+</details>
+
+1. Scarica `XMDial-1.1.0-macOS-arm64.zip` e il relativo file `.sha256` da [Releases](https://github.com/kennardy/xmdial/releases). Esegui la verifica nella cartella dei download. Se fallisce, interrompi l’installazione.
 
    ```sh
-   shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256
+   shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256
    ```
 
 2. Chiudi la versione precedente, decomprimi l’archivio e sposta l’app in Applicazioni. L’app ha una firma ad hoc e non è stata autenticata da Apple. Leggi le [istruzioni di Apple](https://support.apple.com/en-us/102445). Non ignorare gli avvisi di software dannoso o file danneggiati.
@@ -82,9 +112,11 @@ Apri **Gesti** e tocca due volte il padiglione. **Tramite macOS** indica che è 
 
 ## Autorizzazioni e privacy
 
+**Audio spaziale** — Serve l’accesso all’audio di sistema. Audio e dati di movimento restano nella memoria RAM del Mac. Il microfono integrato viene usato per circa quattro secondi solo quando avvii la misurazione automatica. XMDial non salva né invia audio e non usa mai la fotocamera. All’avvio l’elaborazione è disattivata. L’elenco delle app e la selezione restano in memoria fino alla chiusura. Se scegli un browser, includi le sue schede. Alcuni flussi protetti e processi audio separati potrebbero non essere disponibili. Dopo la calibrazione, il ritardo in uscita viene salvato su questo Mac per ciascun paio di cuffie e per ogni frequenza di campionamento.
+
 La stima dell’autonomia si adatta ai consumi. XMDial conta l’ascolto su questo Mac mentre indossi le cuffie. Conserva in locale 30 giorni di sessioni senza titoli dei brani. Legge eventi Bluetooth filtrati e usa l’API privata MediaRemote. Controlla il rapporto in **Impostazioni → Diagnostica** prima di condividerlo. La verifica degli aggiornamenti su GitHub è manuale.
 
-Per evitare comandi duplicati, XMDial legge gli eventi Bluetooth delle ultime sei ore e poi quelli nuovi in tempo reale. Non usa il microfono, non registra audio e non invia dati di telemetria o rapporti diagnostici. Quando verifichi la disponibilità di aggiornamenti, GitHub può vedere il tuo indirizzo IP. Gli aggiornamenti non vengono scaricati né installati automaticamente.
+Per evitare comandi duplicati, XMDial legge gli eventi Bluetooth delle ultime sei ore e poi quelli nuovi in tempo reale. Non salva audio e non invia dati di telemetria o rapporti diagnostici. Quando verifichi la disponibilità di aggiornamenti, GitHub può vedere il tuo indirizzo IP. Gli aggiornamenti non vengono scaricati né installati automaticamente.
 
 ## Aiutaci a migliorare XMDial
 
@@ -101,7 +133,7 @@ Per integrare le tue modifiche serve il tuo consenso all’uso commerciale senza
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.0.0
+scripts/package.sh v1.1.0
 ```
 
 Progetto indipendente da Sony, gratuito per uso personale e professionale. La

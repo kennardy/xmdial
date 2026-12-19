@@ -1,1 +1,3 @@
 "NSBluetoothAlwaysUsageDescription" = "XMDial reads headphone gestures and wear status, recovers missed playback commands and applies the sound and power settings you choose.";
+"NSAudioCaptureUsageDescription" = "Spatial Audio processes sound from this Mac or selected apps locally. No audio is saved or sent.";
+"NSMicrophoneUsageDescription" = "XMDial uses the built-in microphone for four seconds to measure headphone delay. No audio is saved or sent.";

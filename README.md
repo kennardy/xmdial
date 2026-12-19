@@ -41,6 +41,25 @@
 
 </details>
 
+<details>
+<summary>How do I use head tracking with my player?</summary>
+
+On macOS 14.2 or later, use your usual player. Choose all Mac audio or just the apps you want to hear in spatial audio. Select the XM6 as the stereo output and open Spatial Audio. Choose the apps first, then Head Tracked. Look straight ahead and click Recenter. Fixed works without a sensor. Choose Off to restore normal sound.
+
+Drag Scene width to move L and R apart. The diagram shows the measured head angle. XMDial anticipates steady turns to reduce Bluetooth lag, but sudden changes can still lag behind.
+
+Fixed widens the stereo image while keeping centered vocals in place. Mono stays unchanged. Tracking now waits for a steady signal and keeps calibration through brief dropouts. Above 50%, increasing the width gives instruments more separation.
+
+In Audio calibration, measure the delay, adjust it manually or choose Use macOS to clear the saved value. Calibration helps predict head turns. It cannot reduce Bluetooth latency.
+
+Includes alerts and calls routed to XM6. All sounds from each selected app are included.
+
+<p align="center">
+  <img src="site/assets/screens/en-spatial.webp" width="328" alt="XMDial · Spatial Audio">
+</p>
+
+</details>
+
 If XMDial helps you, consider giving it a star on [GitHub](https://github.com/kennardy/xmdial).
 
 ## Before you install
@@ -60,7 +79,7 @@ XMDial uses a heuristic to detect missing commands. It cannot catch every Blueto
 | Open | What you can do |
 | --- | --- |
 | Main panel | Select ANC, Ambient or Off. Adjust ambient sound and voice focus. Switch Standard, BGM rooms or Cinema. Toggle Speak-to-Chat and DSEE Extreme. |
-| Equalizer | Choose an available preset, adjust ten bands or bass, then save to a custom slot. Applying changes overwrites that slot on the headphones. |
+| Equalizer | Choose an available preset, adjust ten bands or bass, then save to a custom slot. Check the destination before saving. This replaces the curve in that slot on the headphones. |
 | Sources | View connected devices and switch the playback source when Multipoint is active. |
 | Gestures | Inspect the last three actions. Enable play/pause, track skipping and wear detection recovery. |
 | Power | Set 1–1440 minutes after removal, restore Sony’s 15 minutes or use ∞ to disable automatic shutoff on the headphones. |
@@ -82,8 +101,19 @@ Requires Apple Silicon and macOS 14 or newer. The device profile matches the ori
 
 Free for personal and work use. No account, ads, subscription or telemetry. You can [build from source](.github/CONTRIBUTING.md).
 
-1. Download `XMDial-1.0.0-macOS-arm64.zip` and its `.sha256` file from [Releases](https://github.com/kennardy/xmdial/releases). In the download directory, run `shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256`. Stop if it fails.
-2. Unzip and move **XMDial.app** into Applications. Quit any earlier XMDial build before opening it.
+<details>
+<summary>What’s new in 1.1.0</summary>
+
+- On macOS 14.2 or later, use your usual player. Choose all Mac audio or just the apps you want to hear in spatial audio.
+- Select the XM6 as the stereo output and open Spatial Audio. Choose the apps first, then Head Tracked. Look straight ahead and click Recenter. Fixed works without a sensor. Choose Off to restore normal sound.
+- Drag Scene width to move L and R apart. The diagram shows the measured head angle. XMDial anticipates steady turns to reduce Bluetooth lag, but sudden changes can still lag behind.
+- Fixed widens the stereo image while keeping centered vocals in place. Mono stays unchanged. Tracking now waits for a steady signal and keeps calibration through brief dropouts. Above 50%, increasing the width gives instruments more separation.
+- In Audio calibration, measure the delay, adjust it manually or choose Use macOS to clear the saved value. Calibration helps predict head turns. It cannot reduce Bluetooth latency.
+
+</details>
+
+1. Download `XMDial-1.1.0-macOS-arm64.zip` and its `.sha256` file from [Releases](https://github.com/kennardy/xmdial/releases). In the download directory, run `shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256`. Stop if it fails.
+2. Quit the previous version, unzip the archive and move **XMDial.app** into Applications.
 3. The app is signed ad hoc and has no Apple notarization. If macOS cannot verify the developer, first try opening the app. If you trust the download, follow [Apple’s instructions](https://support.apple.com/en-us/102445) in **System Settings → Privacy & Security → Open Anyway**. Keep Gatekeeper enabled. Do not override malware or damage warnings.
 4. Allow Bluetooth, connect the headphones normally and click the headphones icon in the menu bar. Choose **Gestures** to see how a command was handled.
 
@@ -101,7 +131,9 @@ Upgrading from the local 0.6.0 build? The first recognized pair inherits unassig
 
 ## Permissions and privacy
 
-Bluetooth access lets XMDial use an already connected headset. To check for duplicate commands it reads filtered local Bluetooth events for the preceding six hours and then live events. It uses the private MediaRemote API to control the current player. macOS updates can affect both mechanisms. No microphone or audio recording is involved.
+**Spatial Audio** — Requires system audio access. Sound and motion stay in memory on this Mac. XMDial uses the built-in microphone for about four seconds only when you start an automatic measurement. It never saves or sends audio and never uses the camera. Processing starts off. The app list and selection stay in memory until you quit. Selecting a browser includes its tabs. Some protected streams and separate audio processes may be unavailable. If calibrated, the output delay is stored locally for that pair of headphones and sample rate.
+
+Bluetooth access lets XMDial use an already connected headset. To check for duplicate commands it reads filtered local Bluetooth events for the preceding six hours and then live events. It uses the private MediaRemote API to control the current player. macOS updates can affect both mechanisms.
 
 Listening time counts while the headphones are worn, the Mac is the stereo source and playback is reported. XMDial stores session intervals for the last 30 days and recent battery drain estimates locally per pair. It does not keep track titles. **Settings → Diagnostics** previews exactly what you can copy or save. It excludes device addresses, names of paired devices, serial numbers, personal paths and raw logs. Review any extra information before posting an issue.
 
@@ -114,14 +146,14 @@ Install Xcode Command Line Tools with Swift 6.1 or later and Python 3. Use an Ap
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.0.0
+scripts/package.sh v1.1.0
 ```
 
 The app, ZIP and checksum are in `.build/`. No external Swift packages are needed. Tests use synthetic frames and isolated preferences. To regenerate the original icons, run `swift scripts/Artwork.swift` and `iconutil -c icns .build/XMDial.iconset -o Sources/Resources/XMDial.icns`.
 
 ## FAQ
 
-**Why did the player ignore a swipe?** Check the stereo output, permissions, factory device name and active Multipoint source. Close competing Sony controllers and use the refresh arrow. During calls and uncertain player states XMDial skips commands to avoid duplicates.
+**Why did the player ignore a swipe?** Check the stereo output, permissions, factory device name and active Multipoint source. Close other Sony controllers. Choose **… → Reconnect Sony channel** in XMDial. During calls and uncertain player states XMDial skips commands to avoid duplicates.
 
 **Will playback resume when I put the headphones back on?** If enabled, XMDial only resumes playback within two minutes of a pause it issued itself.
 

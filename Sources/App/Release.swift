@@ -13,7 +13,7 @@ struct Version: Comparable {
 enum Release {
     static let repo = "kennardy/xmdial"
     static let home = URL(string:"https://github.com/" + repo)!
-    static let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "1.0.0"
+    static let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "1.1.0"
     struct Entry: Decodable {
         let tag_name: String
         let draft: Bool

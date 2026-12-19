@@ -2,7 +2,7 @@ import Foundation
 
 extension DeviceProfile {
     static let xm6 = DeviceProfile(model:"WH-1000XM6",support:.official,
-        features:[.gestures,.sensor,.noise,.speech,.dsee,.modes,.equalizer,.sources,.power,.battery,.statistics],
+        features:[.gestures,.sensor,.noise,.speech,.dsee,.modes,.equalizer,.sources,.power,.battery,.statistics,.spatial],
         adapter:XM6Protocol())
 }
 

@@ -67,7 +67,9 @@ extension Tests {
         precondition(DeviceProfile.choose(["unverified",nil]) == nil)
         precondition(DeviceProfile.choose([profile.model,profile.model]) == nil)
         precondition(DeviceProfile.choose([nil,profile.model]) == 1)
-        precondition(profile.supported(sound:Sound(),playback:Playback(),power:PowerState(),sensor:nil,battery:nil) == [.gestures,.statistics])
+        var baseline: Set<Feature> = [.gestures, .statistics]
+        if #available(macOS 14.2, *) { baseline.insert(.spatial) }
+        precondition(profile.supported(sound:Sound(),playback:Playback(),power:PowerState(),sensor:nil,battery:nil) == baseline)
         var gate = ConnectionGate()
         precondition(!gate.canOpen && !gate.canSend(profile,connected:true))
         gate.poweredOn = true

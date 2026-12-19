@@ -41,6 +41,25 @@
 
 </details>
 
+<details>
+<summary>¿Cómo uso el seguimiento de cabeza con mi reproductor?</summary>
+
+Desde macOS 14.2 puedes seguir usando tu reproductor habitual. Activa el audio espacial para todo el Mac o solo para algunas apps. Elige los XM6 como salida estéreo y abre Audio espacial. Selecciona las apps y después Seguimiento de cabeza. Mira al frente y pulsa Volver a centrar. El modo Fijo funciona sin sensor. Desactiva el audio espacial para volver al sonido normal.
+
+Arrastra Anchura de la escena a la derecha para separar L y R. El gráfico muestra el ángulo medido de la cabeza. XMDial anticipa los giros uniformes para reducir el retardo de Bluetooth. Los movimientos bruscos aún pueden causar desfase.
+
+El modo Fijo amplía la imagen estéreo sin desplazar las voces centradas. El sonido mono no cambia. El seguimiento ahora empieza cuando la señal es estable y conserva la calibración durante los cortes breves. Por encima del 50 %, se percibe una mayor separación entre los instrumentos.
+
+En «Calibración de audio» puedes medir la latencia, ajustarla a mano o elegir «Usar valor de macOS» para borrar el valor guardado. La calibración ayuda a anticipar los giros de cabeza. La latencia Bluetooth no cambia.
+
+Incluye avisos y llamadas que se oyen en los XM6. Se procesan todos los sonidos de las apps seleccionadas.
+
+<p align="center">
+  <img src="site/assets/screens/es-spatial.webp" width="328" alt="XMDial · Audio espacial">
+</p>
+
+</details>
+
 Si XMDial te resulta útil, puedes darle una estrella en [GitHub](https://github.com/kennardy/xmdial).
 
 ## Qué comprobar antes de instalar la app
@@ -55,10 +74,21 @@ Abre **Gestos** y toca dos veces el auricular. **Vía macOS** indica que se ha d
 
 ## Instalación en un Mac con chip de Apple y macOS 14 o posterior
 
-1. Descarga `XMDial-1.0.0-macOS-arm64.zip` y su archivo `.sha256` desde [Releases](https://github.com/kennardy/xmdial/releases). Comprueba la suma en la carpeta de descarga. Si falla, detén la instalación.
+<details>
+<summary>Novedades de 1.1.0</summary>
+
+- Desde macOS 14.2 puedes seguir usando tu reproductor habitual. Activa el audio espacial para todo el Mac o solo para algunas apps.
+- Elige los XM6 como salida estéreo y abre Audio espacial. Selecciona las apps y después Seguimiento de cabeza. Mira al frente y pulsa Volver a centrar. El modo Fijo funciona sin sensor. Desactiva el audio espacial para volver al sonido normal.
+- Arrastra Anchura de la escena a la derecha para separar L y R. El gráfico muestra el ángulo medido de la cabeza. XMDial anticipa los giros uniformes para reducir el retardo de Bluetooth. Los movimientos bruscos aún pueden causar desfase.
+- El modo Fijo amplía la imagen estéreo sin desplazar las voces centradas. El sonido mono no cambia. El seguimiento ahora empieza cuando la señal es estable y conserva la calibración durante los cortes breves. Por encima del 50 %, se percibe una mayor separación entre los instrumentos.
+- En «Calibración de audio» puedes medir la latencia, ajustarla a mano o elegir «Usar valor de macOS» para borrar el valor guardado. La calibración ayuda a anticipar los giros de cabeza. La latencia Bluetooth no cambia.
+
+</details>
+
+1. Descarga `XMDial-1.1.0-macOS-arm64.zip` y su archivo `.sha256` desde [Releases](https://github.com/kennardy/xmdial/releases). Comprueba la suma en la carpeta de descarga. Si falla, detén la instalación.
 
    ```sh
-   shasum -a 256 -c XMDial-1.0.0-macOS-arm64.zip.sha256
+   shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256
    ```
 
 2. Cierra la versión anterior, descomprime el ZIP y mueve la app a Aplicaciones. La firma es ad hoc y la app no está certificada por Apple. Consulta la [guía de Apple](https://support.apple.com/en-us/102445). No ignores avisos de software malicioso o archivos dañados.
@@ -82,9 +112,11 @@ Abre **Gestos** y toca dos veces el auricular. **Vía macOS** indica que se ha d
 
 ## Permisos y privacidad
 
+**Audio espacial** — Requiere acceso al audio del sistema. El sonido y los datos de movimiento solo permanecen en la memoria del Mac. El micrófono integrado solo se usa durante unos cuatro segundos cuando inicias una medición automática. XMDial no guarda ni envía audio y nunca usa la cámara. Al iniciar, el procesamiento está desactivado. La lista de apps y la selección se mantienen en memoria hasta salir. Si eliges un navegador, se incluyen sus pestañas. Algunos contenidos protegidos y procesos de audio independientes pueden no estar disponibles. Tras la calibración, el retardo de salida se guarda en este Mac para cada par de auriculares y frecuencia de muestreo.
+
 La estimación de batería se adapta al consumo. XMDial cuenta el tiempo de escucha en este Mac mientras llevas los auriculares puestos. Guarda 30 días de sesiones en local, sin títulos de canciones. Lee eventos filtrados de Bluetooth y usa la API privada MediaRemote. Revisa el informe en **Ajustes → Diagnóstico** antes de compartirlo. La búsqueda de actualizaciones en GitHub es manual.
 
-Para evitar órdenes duplicadas, XMDial lee los eventos de Bluetooth de las últimas seis horas y los nuevos a medida que se producen. No accede al micrófono, no graba audio ni envía telemetría o informes de diagnóstico. Al buscar actualizaciones, GitHub puede ver tu dirección IP. Las actualizaciones no se descargan ni se instalan automáticamente.
+Para evitar órdenes duplicadas, XMDial lee los eventos de Bluetooth de las últimas seis horas y los nuevos a medida que se producen. No guarda el audio ni envía telemetría o informes de diagnóstico. Al buscar actualizaciones, GitHub puede ver tu dirección IP. Las actualizaciones no se descargan ni se instalan automáticamente.
 
 ## Ayuda a mejorar XMDial
 
@@ -101,7 +133,7 @@ Para incorporar tus cambios necesitamos tu consentimiento para su uso comercial 
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.0.0
+scripts/package.sh v1.1.0
 ```
 
 Proyecto independiente de Sony, gratuito para uso personal y profesional. La

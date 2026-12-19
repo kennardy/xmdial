@@ -1,1 +1,3 @@
 "NSBluetoothAlwaysUsageDescription" = "XMDial nutzt Bluetooth, um Gesten und den Tragestatus zu erkennen, verpasste Wiedergabebefehle zu übernehmen und deine Klang- und Energieeinstellungen anzuwenden.";
+"NSAudioCaptureUsageDescription" = "Für 3D-Audio verarbeitet XMDial den gesamten Mac-Ton oder den Ton ausgewählter Apps lokal. Audio wird weder gespeichert noch übertragen.";
+"NSMicrophoneUsageDescription" = "XMDial nutzt das integrierte Mikrofon vier Sekunden lang, um die Verzögerung des Kopfhörers zu messen. Es wird kein Ton gespeichert oder übertragen.";

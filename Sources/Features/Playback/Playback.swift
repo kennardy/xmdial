@@ -95,6 +95,47 @@ struct Equalizer: Equatable {
     }
 }
 
+// Черновик живёт до подтверждения записи, отмены или закрытия канала Sony.
+// Из заводского профиля нельзя молча выбрать первый доступный слот.
+struct EqualizerDraft {
+    private(set) var original: Equalizer?
+    private(set) var curve: Curve?
+    private var bassBase: Curve?
+    private var destination: Preset?
+    var pending: Bool { curve != nil }
+    var target: Preset? {
+        guard pending else { return nil }
+        if let destination { return destination }
+        guard let preset = original?.preset, preset.editable else { return nil }
+        return preset
+    }
+
+    mutating func edit(_ value: Curve, from current: Equalizer, bass: Bool = false) {
+        if original == nil { original = current }
+        if !bass { bassBase = nil }
+        curve = value
+        if value == original?.curve && destination == nil { self = EqualizerDraft() }
+    }
+
+    mutating func setBass(_ n: Int, from current: Equalizer) {
+        guard let base = bassBase ?? curve ?? current.curve else { return }
+        bassBase = base
+        edit(base.changingBass(to:n),from:current,bass:true)
+    }
+
+    mutating func choose(_ slot: Preset, from current: Equalizer) {
+        guard slot.editable, let value = curve ?? current.curve else { return }
+        destination = slot == (original ?? current).preset ? nil : slot
+        edit(value,from:current)
+    }
+
+    func write(for playback: Playback) -> PlaybackChange? {
+        guard let target, let curve, playback.expected == nil, playback.eq != nil,
+              playback.presets.contains(target) else { return nil }
+        return .eq(target,curve)
+    }
+}
+
 struct Source: Identifiable, Equatable {
     let id: String
     let name: String

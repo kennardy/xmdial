@@ -1,1 +1,3 @@
 "NSBluetoothAlwaysUsageDescription" = "XMDial usa il Bluetooth per rilevare i gesti e quando indossi le cuffie, recuperare i comandi di riproduzione ignorati e applicare le impostazioni audio e di alimentazione che scegli.";
+"NSAudioCaptureUsageDescription" = "Per l’audio spaziale, XMDial elabora sul Mac tutto l’audio o quello delle app selezionate. L’audio non viene salvato né inviato.";
+"NSMicrophoneUsageDescription" = "XMDial usa il microfono integrato per quattro secondi per misurare la latenza delle cuffie. L’audio non viene salvato né inviato.";

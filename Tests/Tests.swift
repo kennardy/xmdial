@@ -3,6 +3,7 @@ import ServiceManagement
 @main struct Tests {
     static func main() throws {
         try releaseTests()
+        try spatialTests()
         powerTests()
         loginTests()
         playbackTests()
@@ -110,6 +111,54 @@ extension Tests {
         precondition(HardwareOff(reply:[0x27,4,0x11,0]) == nil)
         let normal: [UInt8] = [0x27,5,0x10,0]
         let never: [UInt8] = [0x27,5,0x11,0]
+        var editor = PowerState()
+        editor.receive(normal,sensor:4,now:0)
+        editor.editMinutes("4",now:1)
+        editor.editMinutes("45",now:1.8)
+        precondition(!editor.saveDraft(sensor:4,now:2.1) && editor.plan.choice == .standard)
+        precondition(editor.saveDraft(sensor:4,now:2.9) && editor.remembered == 45)
+        let originalDeadline = editor.plan.deadline
+        precondition(!editor.editMinutes("45",now:3))
+        editor.editMinutes("4",now:3)
+        editor.editMinutes("45",now:3)
+        precondition(editor.saveDraft(sensor:4,now:3,immediately:true) && editor.plan.deadline == originalDeadline)
+
+        // Снятые XM6: нажатие ∞ отменяет отложенную запись. Ни закрытие панели,
+        // ни Return, ни опоздавший обработчик не возвращают старый таймер.
+        editor.editMinutes("15",now:4)
+        editor.select(.never,minutes:45,sensor:4,now:4.1)
+        precondition(editor.beginWrite(now:4.1) == .never && !editor.unlimited)
+        precondition(!editor.editMinutes("45",now:4.2) && !editor.editMinutes("15",now:4.3))
+        editor.readingBack = true
+        editor.receive(never,sensor:4,now:4.4)
+        precondition(editor.minuteText.isEmpty && !editor.editMinutes("",now:4.4))
+        precondition(editor.unlimited && editor.remembered == nil && editor.draft == nil)
+        editor.select(.never,minutes:45,sensor:4,now:4.45)
+        precondition(editor.unlimited && editor.beginWrite(now:4.45) == nil)
+        precondition(!editor.saveDraft(sensor:4,now:4.5,immediately:true))
+        precondition(!editor.saveDraft(sensor:4,now:6) && editor.beginWrite(now:6) == nil)
+        precondition(!editor.beginCheck(now:1000) && editor.unlimited)
+        for invalid in ["", "0", "1441", "3.1", "45x"] {
+            editor.editMinutes("1",now:1001)
+            editor.editMinutes(invalid,now:1001.1)
+            precondition(!editor.saveDraft(sensor:4,now:1003) && editor.unlimited)
+        }
+        editor.editMinutes("120",now:1004)
+        precondition(!editor.saveDraft(sensor:nil,now:1006))
+        precondition(editor.saveDraft(sensor:0,now:1006) && editor.beginWrite(now:1006) == .standard)
+        precondition(editor.remembered == nil)
+        editor.readingBack = true
+        editor.receive(normal,sensor:0,now:1007)
+        precondition(editor.remembered == 120 && !editor.unlimited)
+        editor.editMinutes("25",now:1008)
+        editor.select(.standard,minutes:15,sensor:4,now:1008.1)
+        precondition(!editor.saveDraft(sensor:4,now:1010) && editor.plan.choice == .standard)
+        editor.editMinutes("25",now:1011)
+        editor.receive([0x29,5,0x11,0],sensor:4,now:1011.2)
+        precondition(!editor.saveDraft(sensor:4,now:1013) && editor.unlimited)
+        editor.editMinutes("15",now:1014)
+        precondition(editor.saveDraft(sensor:nil,now:1015) && editor.beginWrite(now:1015) == .standard)
+
         var p = PowerState()
         p.receive(normal,sensor:0,now:0)
         precondition(p.plan.choice == .standard && p.beginWrite(now:0) == nil)
@@ -239,6 +288,35 @@ extension Tests {
         precondition(curve.changingBass(to:6).values == [6,6,3,1,1,1,1,2,2,3])
         precondition(curve.changingBass(to:-6).values == [-6,-6,-3,1,1,1,1,2,2,3])
         precondition(curve.changing(7,to:30).values[7] == 6 && curve.changing(5,to:-18).values[5] == -6)
+        var draft = EqualizerDraft()
+        let current = p.eq!
+        draft.setBass(5,from:current)
+        precondition(draft.write(for:p) == .eq(.custom,curve.changingBass(to:5)))
+        draft.setBass(4,from:current)
+        precondition(!draft.pending && draft.write(for:p) == nil)
+        let changed = curve.changing(8,to:-2)
+        draft.edit(changed,from:current)
+        draft.setBass(6,from:current)
+        draft.setBass(4,from:current)
+        precondition(draft.curve == changed && draft.pending)
+        draft.edit(curve,from:current)
+        precondition(!draft.pending)
+        var heavy = custom
+        heavy[2] = Preset.heavy.rawValue
+        receive(heavy)
+        let factory = p.eq!
+        precondition(draft.write(for:p) == nil)
+        draft.edit(.flat,from:factory)
+        precondition(draft.pending && draft.write(for:p) == nil)
+        draft.edit(curve,from:factory)
+        draft.choose(.clear,from:factory)
+        precondition(!draft.pending)
+        draft.choose(.two,from:factory)
+        precondition(draft.write(for:p) == .eq(.two,curve))
+        draft.setBass(5,from:factory)
+        draft.setBass(4,from:factory)
+        precondition(draft.write(for:p) == .eq(.two,curve))
+        receive(custom)
         precondition(p.begin(.eq(.clear,curve)).isEmpty)
         let eqPackets = p.begin(.eq(.custom,curve))
         precondition(eqPackets.map{$0.1} == [[0x58]+custom.dropFirst(),[0x56,4]])

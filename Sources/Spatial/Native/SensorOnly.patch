@@ -1,0 +1,104 @@
+--- upstream.cpp
++++ sensor.cpp
+@@ -2,6 +2,7 @@
+ // macOS IOHID implementation. Task 5 starts with descriptor-driven discovery;
+ // report configuration and streaming are added in the following port tasks.
+ #include "sony_head_tracker/hid_backend.hpp"
++#include "Identity.hpp"
+ 
+ #include "sony_head_tracker/hid_descriptor.hpp"
+ #include "sony_head_tracker/hid_usages.hpp"
+@@ -176,7 +177,7 @@
+ }
+ 
+ CfObject matchingDictionary() {
+-    auto dictionary = CfObject(CFDictionaryCreateMutable(kCFAllocatorDefault, 2,
++    auto dictionary = CfObject(CFDictionaryCreateMutable(kCFAllocatorDefault, 4,
+                                                            &kCFTypeDictionaryKeyCallBacks,
+                                                            &kCFTypeDictionaryValueCallBacks));
+     const int page = kSensorPage;
+@@ -185,6 +186,12 @@
+     CfObject usageNumber(CFNumberCreate(kCFAllocatorDefault, kCFNumberIntType, &usage));
+     CFDictionarySetValue(dictionary.as<CFMutableDictionaryRef>(), CFSTR(kIOHIDDeviceUsagePageKey), pageNumber.get());
+     CFDictionarySetValue(dictionary.as<CFMutableDictionaryRef>(), CFSTR(kIOHIDDeviceUsageKey), usageNumber.get());
++    // Scope the IOHID manager to the XM6 sensor before opening it.
++    const int vendor = xm6::vendor, product = xm6::product;
++    CfObject vendorNumber(CFNumberCreate(nullptr, kCFNumberIntType, &vendor));
++    CfObject productNumber(CFNumberCreate(nullptr, kCFNumberIntType, &product));
++    CFDictionarySetValue(dictionary.as<CFMutableDictionaryRef>(), CFSTR(kIOHIDVendorIDKey), vendorNumber.get());
++    CFDictionarySetValue(dictionary.as<CFMutableDictionaryRef>(), CFSTR(kIOHIDProductIDKey), productNumber.get());
+     return dictionary;
+ }
+ 
+@@ -872,7 +879,24 @@
+     return false;
+ }
+ 
+-bool configureFeatures(HidBackend::Context& context) {
++// The XM6 packs power, reporting and interval into the same feature byte.
++// Setting the elements separately briefly powers down the sensor (01 00).
++// Use the descriptor-based read/modify/write and verify the entire result.
++// Do not check cached IOHID element values after a raw write.
++bool configureXM6(HidBackend::Context& context) {
++    if (!revalidateFeatureWriteTarget(context)) return false;
++    for (const auto& record : context.featureElements) {
++        const auto& field = record.field;
++        if (field.usagePage != kSensorPage || field.usage != kReportInterval) continue;
++        const auto choice = chooseReportInterval(field);
++        if (!choice) return false;
++        context.reportIntervalRaw = static_cast<CFIndex>(choice->raw);
++        return ensureRawFeatureConfiguration(context);
++    }
++    return false;
++}
++
++[[maybe_unused]] bool configureFeatures(HidBackend::Context& context) {
+     // ULT WEAR exposes no vendor-reserved LE transport selector, so there is no
+     // transport write to perform. If a future descriptor exposes one, add it by
+     // its actual element usage before power/reporting configuration.
+@@ -892,8 +916,8 @@
+                                       IOHIDManagerRef& retainedManager) {
+     CfObject manager(IOHIDManagerCreate(kCFAllocatorDefault, kIOHIDManagerOptionNone));
+     if (!manager.get()) return nullptr;
++    auto devices = copyMatchingDevices(manager.as<IOHIDManagerRef>());
+     if (IOHIDManagerOpen(manager.as<IOHIDManagerRef>(), kIOHIDManagerOptionNone) != kIOReturnSuccess) return nullptr;
+-    auto devices = copyMatchingDevices(manager.as<IOHIDManagerRef>());
+     IOHIDDeviceRef selected = nullptr;
+     if (devices.get()) {
+         const auto count = CFSetGetCount(devices.as<CFSetRef>());
+@@ -924,23 +948,16 @@
+ 
+ std::vector<DeviceInfo> HidBackend::enumerate(bool /*presentInterfacesOnly*/) {
+     std::vector<DeviceInfo> devices;
+-    const auto access = IOHIDCheckAccess(kIOHIDRequestTypeListenEvent);
+-    if (access == kIOHIDAccessTypeDenied) {
+-        Logger::instance().write(LogLevel::error, L"macOS denied IOHID listen access; enable Input Monitoring and retry");
+-        return devices;
+-    }
+-    if (access != kIOHIDAccessTypeGranted && !IOHIDRequestAccess(kIOHIDRequestTypeListenEvent)) {
+-        Logger::instance().write(LogLevel::error, L"macOS IOHID listen access was not granted");
+-        return devices;
+-    }
++    // This backend requests the named motion sensor through public IOHID APIs.
++    // It never requests global keyboard/mouse event listening.
+     CfObject manager(IOHIDManagerCreate(kCFAllocatorDefault, kIOHIDManagerOptionNone));
+     if (!manager.get()) return devices;
++    auto matchingDevices = copyMatchingDevices(manager.as<IOHIDManagerRef>());
+     const auto openResult = IOHIDManagerOpen(manager.as<IOHIDManagerRef>(), kIOHIDManagerOptionNone);
+     if (openResult != kIOReturnSuccess) {
+         Logger::instance().write(LogLevel::error, L"IOHIDManagerOpen failed");
+         return devices;
+     }
+-    auto matchingDevices = copyMatchingDevices(manager.as<IOHIDManagerRef>());
+     if (matchingDevices.get()) {
+         const auto count = CFSetGetCount(matchingDevices.as<CFSetRef>());
+         std::vector<const void*> values(static_cast<std::size_t>(count));
+@@ -1023,7 +1040,7 @@
+         running_ = false;
+     });
+     scheduledFuture.get();
+-    if (!configureFeatures(*context_)) {
++    if (!configureXM6(*context_)) {
+         Logger::instance().write(LogLevel::error, L"Head tracker feature configuration failed");
+         disconnect();
+         return false;

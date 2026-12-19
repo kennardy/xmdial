@@ -1,1 +1,3 @@
 "NSBluetoothAlwaysUsageDescription" = "XMDial 需要使用蓝牙来识别手势和耳机佩戴状态，补发遗漏的播放命令，并应用你选择的声音和电源设置。";
+"NSAudioCaptureUsageDescription" = "为实现空间音频，XMDial 会在这台 Mac 上处理所有声音或所选 App 的声音。不会保存或发送音频。";
+"NSMicrophoneUsageDescription" = "XMDial 需要使用内置麦克风 4 秒来测量耳机延迟。音频不会保存或发送。";

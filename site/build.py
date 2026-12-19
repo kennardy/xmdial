@@ -42,6 +42,7 @@ LANGUAGES = {
 PANELS = [
     ("home", "Noise control", "headphones"),
     ("eq", "Equalizer", "adjustments"),
+    ("spatial", "Spatial Audio", "player-play"),
     ("stats", "Battery", "battery-3"),
     ("gestures", "Gestures", "hand-click"),
 ]
@@ -100,7 +101,7 @@ def verify_downloads(folder):
         required = [*NOTICES, "CONTRIBUTING.md",
                     "scripts/Artwork.swift", "scripts/check-locales.py"]
         required += [str(p.relative_to(REPO)) for p in (REPO / "scripts").glob("*.sh")]
-        required += [str(p.relative_to(REPO)) for p in (REPO / "Sources").rglob("*")
+        required += [str(p.relative_to(REPO)) for tree in ("Sources", "Vendor/SonyHeadTracker") for p in (REPO / tree).rglob("*")
                      if p.is_file() and not p.name.startswith(".")]
         for path in required:
             if source.read("xmdial/" + path) != (REPO / path).read_bytes():
@@ -170,6 +171,7 @@ def metadata(lang, copy, slug):
         "url": URLS[lang],
         "inLanguage": list(LANGUAGES),
         "softwareVersion": VERSION,
+        "releaseNotes": "\n".join(copy["changes"]),
         "operatingSystem": f'macOS {PLIST["LSMinimumSystemVersion"]}+',
         "processorRequirements": "Apple Silicon (arm64)",
         "applicationCategory": "UtilitiesApplication",
@@ -314,6 +316,8 @@ def landing(lang, raw, strings, assets, base, copy, local, published):
         verification = ""
     return dict(
         version=VERSION, wave=waveform(), panel_links=links, slides=slides,
+        changes_title=copy["whats_new"].replace("{version}", VERSION),
+        change_items="\n".join(f"<li>{escape(item)}</li>" for item in raw["changes"]),
         question_list=faq, package=package, source_link=source,
         availability="" if local or published else f'<p class="availability">{copy["public"]}</p>',
         apple_url=f"https://support.apple.com/{APPLE[lang]}/102445",
@@ -347,6 +351,9 @@ def build(out, downloads, published=False):
     for lang, raw in texts.items():
         if raw.keys() != texts["en"].keys() or not all(raw.values()):
             raise ValueError(f"Не все строки заполнены в {lang}.json")
+        if (raw["whats_new"].count("{version}") != 1 or not isinstance(raw["changes"], list)
+                or not all(isinstance(item, str) and item.strip() for item in raw["changes"])):
+            raise ValueError(f"Проверьте описание обновления в {lang}.json")
         guides = read_guides(lang)
         notes = guides[TOUCH]
         if notes.keys() != guide_keys or not all(notes.values()):

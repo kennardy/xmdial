@@ -48,6 +48,9 @@ final class App: NSObject, NSApplicationDelegate {
         // Содержимое NSStatusItem неизменно. Ответы Sony обновляют только панель.
         item.button?.toolTip = "XMDial"
         panel = MenuPanel(button:button,content:NSHostingController(rootView:Panel(model:model)))
+        let calibration = model.spatial.calibration
+        panel?.requestingPermission = { calibration.phase == .permission }
+        panel?.onDismiss = { calibration.cancel() }
         model.start()
     }
     @objc func toggle() {
@@ -64,5 +67,5 @@ final class App: NSObject, NSApplicationDelegate {
         openPanel()
         return true
     }
-    func applicationWillTerminate(_ notification: Notification) { model.sony.stop(); model.monitor.stop() }
+    func applicationWillTerminate(_ notification: Notification) { model.spatial.shutdown(); model.sony.stop(); model.monitor.stop() }
 }

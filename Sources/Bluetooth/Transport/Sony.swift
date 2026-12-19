@@ -46,7 +46,8 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
     private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
     private var idle: Bool { !waiting && pending.isEmpty && channel?.isOpen() == true }
     var canSetPower: Bool { listening && idle && power.hardware != nil && power.expected == nil && power.plan.sentAt == nil }
-    var canPause: Bool { !listening || (idle && power.expected == nil && playback.expected == nil) }
+    var canPause: Bool { !listening || (idle && power.expected == nil && playback.expected == nil && sound.expected == nil) }
+    private(set) var canRetryChannel = false
     private(set) var playback = Playback()
     private(set) var localAddress: String?
     var otherPlayer: Bool { playback.otherPlayer(localAddress) }
@@ -119,8 +120,8 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
                 ((opening || waiting) && Date().timeIntervalSince(sentAt) > 7) {
                 if device?.isConnected() == true && (opening || waiting) {
                     timeouts += 1
-                    close(K("Sony channel timed out"))
-                } else { close(K("Sony channel closed")) }
+                    close(K("Sony channel timed out"),retryable:true)
+                } else { close(K("Sony channel closed"),retryable:true) }
             } else if listening {
                 tickPower()
                 onHeartbeat()
@@ -130,6 +131,7 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
         guard Date() >= nextCheck else { return }
         nextCheck = Date().addingTimeInterval(6)
         let devices = connectedDevices()
+        canRetryChannel = false
         let names = devices.map { $0.name }
         guard let index = DeviceProfile.choose(names), let selected = DeviceProfile.match(names[index]) else {
             let multiple = names.contains { DeviceProfile.match($0) != nil }
@@ -154,14 +156,14 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
         let uuid = bytes.withUnsafeBufferPointer { IOBluetoothSDPUUID(bytes:$0.baseAddress,length:$0.count) }
         var number: BluetoothRFCOMMChannelID = 0
         guard let service = d.getServiceRecord(for: uuid), service.getRFCOMMChannelID(&number) == 0,
-              number > 0, d.isConnected() else { close(K("Sony channel unavailable")); return }
+              number > 0, d.isConnected() else { close(K("Sony channel unavailable"),retryable:true); return }
         device = d
         localAddress = IOBluetoothHostController.default()?.addressAsString()?.replacingOccurrences(of:"-",with:":").uppercased()
         opening = true; sentAt = Date()
         statusKey = K("Opening Sony channel"); onState()
         var c: IOBluetoothRFCOMMChannel?
         let r = d.openRFCOMMChannelAsync(&c, withChannelID: number, delegate: self)
-        guard r == 0, let c else { close(K("Sony channel busy")); return }
+        guard r == 0, let c else { close(K("Sony channel busy"),retryable:true); return }
         channel = c
         let key = "offMinutes." + Preferences.key(addr)
         storageKey = key
@@ -171,7 +173,7 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
     }
     func rfcommChannelOpenComplete(_ c: IOBluetoothRFCOMMChannel, status r: IOReturn) {
         guard c == channel else { return }
-        if r == 0 { begin(c) } else { close(K("Could not open Sony channel")) }
+        if r == 0 { begin(c) } else { close(K("Could not open Sony channel"),retryable:true) }
     }
     private func begin(_ c: IOBluetoothRFCOMMChannel) {
         guard opening, gate.canOpen, profile != nil else { return }
@@ -216,10 +218,29 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
             self.onState()
         }
     }
-    func setPower(_ choice: OffChoice, minutes: Int) {
-        guard features.contains(.power), canSetPower, PowerPlan.range.contains(minutes) else { return }
-        if choice == .timer && minutes != 15 && ![0,2,3,4].contains(sensor) { return }
-        power.select(choice,minutes:minutes,sensor:sensor,now:now)
+    func editPowerMinutes(_ text: String) {
+        guard listening, power.hardware != nil, power.editMinutes(text,now:now) else { return }
+        onState()
+        guard power.draftMinutes != nil else { return }
+        // Ввод переживает закрытие меню, но не переподключение наушников.
+        let ticket = generation
+        DispatchQueue.main.asyncAfter(deadline:.now() + PowerState.editDelay) { [weak self] in
+            guard let self, self.generation == ticket, self.power.draft != nil else { return }
+            self.syncPower()
+        }
+    }
+    func finishPowerEdit() {
+        guard power.draft != nil else { return }
+        guard power.validDraft(sensor:sensor) != nil else {
+            power.discardDraft()
+            onState()
+            return
+        }
+        syncPower(immediately:true)
+    }
+    func setPower(_ choice: HardwareOff) {
+        guard features.contains(.power), canSetPower else { return }
+        power.select(choice == .never ? .never : .standard,minutes:power.plan.minutes,sensor:sensor,now:now)
         saveMinutes()
         syncPower()
         onState()
@@ -231,14 +252,18 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
             if defaults.integer(forKey:storageKey) != n { defaults.set(n,forKey:storageKey) }
         } else { defaults.removeObject(forKey:storageKey) }
     }
-    private func syncPower() {
-        guard listening, idle, let target = power.beginWrite(now:now) else { return }
+    private func syncPower(immediately: Bool = false) {
+        guard listening, idle else { return }
+        let edited = power.saveDraft(sensor:sensor,now:now,immediately:immediately)
+        if edited { saveMinutes() }
+        defer { if edited { onState() } }
+        guard let target = power.beginWrite(now:now) else { return }
         pending += [(12,target.write),(12,HardwareOff.read)]
         flush()
     }
     private func tickPower() {
         if let start = power.startedAt, now - start > 5 {
-            close(K("No response. Checking power settings again."))
+            close(K("No response. Checking power settings again."),retryable:true)
             return
         }
         guard power.error == nil, idle, power.expected == nil else { return }
@@ -287,7 +312,7 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
         let (kind, body) = pending.removeFirst()
         if kind == 12 && body == HardwareOff.read && power.expected != nil { power.readingBack = true }
         waiting = true; sentAt = Date()
-        if !write(Packet(kind:kind, seq:nextSeq, body:body), to:c) { close(K("No response from Sony")) }
+        if !write(Packet(kind:kind, seq:nextSeq, body:body), to:c) { close(K("No response from Sony"),retryable:true) }
     }
     private func write(_ p: Packet, to c: IOBluetoothRFCOMMChannel) -> Bool {
         var bytes = p.bytes
@@ -311,7 +336,7 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
             }
             return
         }
-        guard write(Packet(kind:1, seq:p.seq ^ 1, body:[]), to:c) else { close(K("No response from Sony")); return }
+        guard write(Packet(kind:1, seq:p.seq ^ 1, body:[]), to:c) else { close(K("No response from Sony"),retryable:true); return }
         guard lastSeq != p.seq else { return }
         lastSeq = p.seq
         let a = p.body
@@ -347,9 +372,10 @@ final class Sony: NSObject, CBCentralManagerDelegate, IOBluetoothRFCOMMChannelDe
         onState()
     }
     func rfcommChannelClosed(_ c: IOBluetoothRFCOMMChannel) {
-        if c == channel { close(K("Sony channel closed")) }
+        if c == channel { close(K("Sony channel closed"),retryable:true) }
     }
-    private func close(_ message: String) {
+    private func close(_ message: String, retryable: Bool = false) {
+        canRetryChannel = retryable
         let c = channel
         channel = nil
         generation += 1

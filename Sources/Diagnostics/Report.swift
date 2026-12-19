@@ -13,6 +13,7 @@ extension Feature {
         case .sources: return L("Sources")
         case .power: return L("Power")
         case .battery: return L("Battery")
+        case .spatial: return L("Spatial Audio")
         case .statistics: return L("Statistics")
         case .gestures: return L("Gestures")
         }

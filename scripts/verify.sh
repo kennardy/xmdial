@@ -7,6 +7,8 @@ codesign --verify --strict --verbose=2 "$1"
 [[ "$(plutil -extract CFBundleName raw "$base/Info.plist")" == XMDial ]]
 [[ "$(plutil -extract CFBundleExecutable raw "$base/Info.plist")" == XMDial ]]
 [[ "$(plutil -extract LSMinimumSystemVersion raw "$base/Info.plist")" == 14.0 ]]
+[[ -n "$(plutil -extract NSAudioCaptureUsageDescription raw "$base/Info.plist")" ]]
+[[ -n "$(plutil -extract NSMicrophoneUsageDescription raw "$base/Info.plist")" ]]
 bin="$base/MacOS/$(plutil -extract CFBundleExecutable raw "$base/Info.plist")"
 [[ -x "$bin" && "$(lipo -archs "$bin")" == arm64 ]]
 for item in XMDial.icns MenuTemplate.png LICENSE.txt CLA.txt THIRD_PARTY_NOTICES.md; do
