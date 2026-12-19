@@ -15,6 +15,7 @@ BASE = "https://kennardy.github.io/xmdial/"
 GITHUB = "https://github.com/kennardy/xmdial"
 ARTICLES = ("touch-controls", "sony-sound-connect-mac", "equalizer", "noise-cancelling",
             "auto-power-off", "multipoint")
+GOOGLE_VERIFICATION = "google49cc33dc0e3bae69.html"
 
 
 def require(condition, message):
@@ -135,7 +136,10 @@ def check(root, published=False):
         for lang, url in urls.items():
             groups[url] = expected
             files[targets[lang]] = (lang, url, set(targets.values()))
-    require(set(root.rglob("*.html")) == set(files), "Состав страниц не совпадает со списком разделов")
+    verification = root / GOOGLE_VERIFICATION
+    require(verification.is_file() and verification.read_bytes() == (PROJECT / "site" / GOOGLE_VERIFICATION).read_bytes(),
+            f"Отсутствует или повреждён файл подтверждения {GOOGLE_VERIFICATION}")
+    require(set(root.rglob("*.html")) == set(files) | {verification}, "Состав страниц не совпадает со списком разделов")
     entries = ElementTree.parse(root / "sitemap.xml").findall("{*}url")
     locations = [item.findtext("{*}loc") for item in entries]
     require(sorted(locations) == sorted(groups), "Карта сайта не совпадает с локализациями")
