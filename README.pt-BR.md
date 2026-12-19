@@ -75,20 +75,16 @@ Abra **Gestos** e dê dois toques no fone direito. **Via macOS** indica que o XM
 ## Instalação em um Mac com chip da Apple e macOS 14 ou posterior
 
 <details>
-<summary>Novidades da versão 1.1.0</summary>
+<summary>Novidades da versão 1.1.1</summary>
 
-- No macOS 14.2 ou posterior, continue usando seu player habitual. Ative o áudio espacial para todo o Mac ou apenas para alguns apps.
-- Escolha o XM6 como saída estéreo e abra Áudio espacial. Selecione os apps e depois Seguir a cabeça. Olhe para a frente e clique em Centralizar. O modo Fixo funciona sem sensor. Desative o áudio espacial para voltar ao som normal.
-- Arraste Largura do palco para a direita para afastar L e R. O gráfico mostra o ângulo medido da cabeça. O XMDial antecipa giros constantes para reduzir o atraso do Bluetooth. Ainda pode haver atraso em movimentos bruscos.
-- O modo Fixo amplia a imagem estéreo e mantém as vozes centralizadas no lugar. O som mono não muda. Agora o rastreamento começa quando o sinal se estabiliza e mantém a calibração em caso de interrupções breves. Acima de 50%, a separação entre os instrumentos fica mais perceptível.
-- Em “Calibração de áudio”, meça a latência, ajuste o valor manualmente ou escolha “Usar valor do macOS” para apagar o valor salvo. A calibração ajuda a prever os movimentos da cabeça. A latência do Bluetooth continua a mesma.
+- Corrigimos um erro que podia deixar o rastreamento da cabeça aguardando o sensor após reconectar os XM6, mesmo com o áudio estéreo funcionando.
 
 </details>
 
-1. Baixe `XMDial-1.1.0-macOS-arm64.zip` e o arquivo `.sha256` correspondente em [Releases](https://github.com/kennardy/xmdial/releases). Confira a soma de verificação na pasta de downloads. Se a verificação falhar, interrompa a instalação.
+1. Baixe `XMDial-1.1.1-macOS-arm64.zip` e o arquivo `.sha256` correspondente em [Releases](https://github.com/kennardy/xmdial/releases). Confira a soma de verificação na pasta de downloads. Se a verificação falhar, interrompa a instalação.
 
    ```sh
-   shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256
+   shasum -a 256 -c XMDial-1.1.1-macOS-arm64.zip.sha256
    ```
 
 2. Encerre a versão anterior, descompacte o ZIP e mova o app para Aplicativos. O app tem assinatura ad hoc e não foi autenticado pela Apple. Leia as [orientações da Apple](https://support.apple.com/en-us/102445). Respeite os alertas de software malicioso ou arquivo danificado.
@@ -133,7 +129,7 @@ Antes de incorporarmos suas alterações, você precisa autorizar o uso comercia
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.1.0
+scripts/package.sh v1.1.1
 ```
 
 Projeto independente da Sony, gratuito para uso pessoal e profissional. A

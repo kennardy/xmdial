@@ -1,8 +1,24 @@
+#include "FeatureReport.hpp"
 #include "HeadMotion.hpp"
 #include <cassert>
 #include <cstdio>
 
 int main() {
+    {
+        std::vector<std::uint8_t> padded(40, 0xff);
+        padded[0] = 1;
+        padded[1] = 0xa4;
+        assert(xm6::normalizeFeature(1, padded));
+        assert(padded.size() == 2 && padded[0] == 1 && padded[1] == 0xa4);
+        assert(xm6::normalizeFeature(1, padded));
+        std::vector<std::uint8_t> other(40, 2);
+        assert(!xm6::normalizeFeature(1, other));
+        assert(xm6::normalizeFeature(2, other) && other.size() == 40);
+        for (auto length : {0, 1, 3, 39, 41}) {
+            std::vector<std::uint8_t> invalid(length, 1);
+            assert(!xm6::normalizeFeature(1, invalid));
+        }
+    }
     xm6::SensorStartup startup;
     assert(!startup.receive(0));
     assert(!startup.receive(530));

@@ -81,12 +81,6 @@
   "license_language": "Ceci est un résumé. Les textes complets en anglais font foi.",
   "join_terms": "Avant d’intégrer vos modifications, nous vous demandons d’accepter leur utilisation commerciale sans partage des revenus.",
   "whats_new": "Nouveautés de la version {version}",
-  "changes": [
-    "À partir de macOS 14.2, gardez votre lecteur habituel. Activez l’audio spatial pour tout le son du Mac ou pour certaines apps.",
-    "Choisissez le XM6 comme sortie stéréo et ouvrez Audio spatial. Sélectionnez les apps, puis Suivi de la tête. Regardez droit devant vous et cliquez sur Recentrer. Le mode Fixe fonctionne sans capteur. Désactivez l’audio spatial pour retrouver le son habituel.",
-    "Déplacez « Largeur de la scène » vers la droite pour écarter L et R. Le schéma indique l’angle mesuré de la tête. XMDial anticipe les rotations régulières pour réduire le décalage Bluetooth. Un mouvement brusque peut encore entraîner un retard.",
-    "Le mode Fixe élargit l’image stéréo sans déplacer les voix placées au centre. Le son mono reste inchangé. Le suivi démarre dès que le signal est stable. Le calibrage est conservé en cas de brève coupure. Au-delà de 50 %, les instruments se détachent davantage les uns des autres dans l’image stéréo.",
-    "Dans « Étalonnage audio », mesurez la latence, ajustez-la manuellement ou choisissez « Valeur de macOS » pour effacer la valeur enregistrée. L’étalonnage aide à anticiper les mouvements de tête. La latence Bluetooth reste inchangée."
-  ],
+  "changes": ["Après la reconnexion des XM6, le suivi des mouvements de la tête pouvait rester en attente du capteur alors que le son stéréo fonctionnait. Ce problème est corrigé."],
   "spatial": "À partir de macOS 14.2, gardez votre lecteur habituel. Activez l’audio spatial pour tout le son du Mac ou pour certaines apps."
 }

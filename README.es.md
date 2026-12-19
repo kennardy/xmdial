@@ -75,20 +75,16 @@ Abre **Gestos** y toca dos veces el auricular. **Vía macOS** indica que se ha d
 ## Instalación en un Mac con chip de Apple y macOS 14 o posterior
 
 <details>
-<summary>Novedades de 1.1.0</summary>
+<summary>Novedades de 1.1.1</summary>
 
-- Desde macOS 14.2 puedes seguir usando tu reproductor habitual. Activa el audio espacial para todo el Mac o solo para algunas apps.
-- Elige los XM6 como salida estéreo y abre Audio espacial. Selecciona las apps y después Seguimiento de cabeza. Mira al frente y pulsa Volver a centrar. El modo Fijo funciona sin sensor. Desactiva el audio espacial para volver al sonido normal.
-- Arrastra Anchura de la escena a la derecha para separar L y R. El gráfico muestra el ángulo medido de la cabeza. XMDial anticipa los giros uniformes para reducir el retardo de Bluetooth. Los movimientos bruscos aún pueden causar desfase.
-- El modo Fijo amplía la imagen estéreo sin desplazar las voces centradas. El sonido mono no cambia. El seguimiento ahora empieza cuando la señal es estable y conserva la calibración durante los cortes breves. Por encima del 50 %, se percibe una mayor separación entre los instrumentos.
-- En «Calibración de audio» puedes medir la latencia, ajustarla a mano o elegir «Usar valor de macOS» para borrar el valor guardado. La calibración ayuda a anticipar los giros de cabeza. La latencia Bluetooth no cambia.
+- Se corrigió un error que, al volver a conectar los XM6, podía dejar el seguimiento de la cabeza a la espera del sensor aunque el audio estéreo funcionara.
 
 </details>
 
-1. Descarga `XMDial-1.1.0-macOS-arm64.zip` y su archivo `.sha256` desde [Releases](https://github.com/kennardy/xmdial/releases). Comprueba la suma en la carpeta de descarga. Si falla, detén la instalación.
+1. Descarga `XMDial-1.1.1-macOS-arm64.zip` y su archivo `.sha256` desde [Releases](https://github.com/kennardy/xmdial/releases). Comprueba la suma en la carpeta de descarga. Si falla, detén la instalación.
 
    ```sh
-   shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256
+   shasum -a 256 -c XMDial-1.1.1-macOS-arm64.zip.sha256
    ```
 
 2. Cierra la versión anterior, descomprime el ZIP y mueve la app a Aplicaciones. La firma es ad hoc y la app no está certificada por Apple. Consulta la [guía de Apple](https://support.apple.com/en-us/102445). No ignores avisos de software malicioso o archivos dañados.
@@ -133,7 +129,7 @@ Para incorporar tus cambios necesitamos tu consentimiento para su uso comercial 
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.1.0
+scripts/package.sh v1.1.1
 ```
 
 Proyecto independiente de Sony, gratuito para uso personal y profesional. La

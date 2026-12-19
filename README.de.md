@@ -75,20 +75,16 @@ XMDial erkennt Gesten über einen separaten Sony-Kanal. Gibt es Hinweise darauf,
 ## Installation auf einem Mac mit Apple Silicon und macOS 14 oder neuer
 
 <details>
-<summary>Neu in 1.1.0</summary>
+<summary>Neu in 1.1.1</summary>
 
-- Ab macOS 14.2 kannst du mit deinem gewohnten Player hören. Aktiviere 3D-Audio für den ganzen Mac oder für einzelne Apps.
-- Wähle die XM6 als Stereoausgabe und öffne „3D-Audio“. Wähle zuerst die Apps und dann „Mit Kopftracking“. Schau geradeaus und klicke auf „Neu zentrieren“. „Statisch“ funktioniert ohne Sensor. Schalte 3D-Audio für normalen Ton aus.
-- Ziehe „Bühnenbreite“ nach rechts, um L und R weiter auseinanderzurücken. Die Grafik zeigt den gemessenen Kopfwinkel. XMDial berechnet gleichmäßige Drehungen voraus, um die Bluetooth-Verzögerung zu verringern. Bei schnellen Richtungswechseln kann der Ton nachlaufen.
-- „Statisch“ verbreitert das Stereobild. Gesang in der Mitte bleibt an seinem Platz. Mono bleibt unverändert. Die Kopfverfolgung beginnt jetzt bei stabilem Signal. Bei kurzen Aussetzern bleibt die Kalibrierung erhalten. Über 50 % rücken die Instrumente im Stereobild deutlicher auseinander.
-- Unter „Audiokalibrierung“ kannst du die Verzögerung messen, manuell anpassen oder mit „macOS-Wert nutzen“ den gespeicherten Wert löschen. Die Kalibrierung hilft, Kopfbewegungen vorherzusagen. Die Bluetooth-Latenz bleibt gleich.
+- Nach dem erneuten Verbinden der XM6 konnte die App trotz funktionierender Stereowiedergabe vergeblich auf den Sensor für die Kopfbewegungen warten. Dieser Fehler wurde behoben.
 
 </details>
 
-1. Lade `XMDial-1.1.0-macOS-arm64.zip` und die zugehörige Datei `.sha256` aus den [Releases](https://github.com/kennardy/xmdial/releases) herunter. Prüfe beide im Downloadordner. Brich bei einem Fehler ab.
+1. Lade `XMDial-1.1.1-macOS-arm64.zip` und die zugehörige Datei `.sha256` aus den [Releases](https://github.com/kennardy/xmdial/releases) herunter. Prüfe beide im Downloadordner. Brich bei einem Fehler ab.
 
    ```sh
-   shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256
+   shasum -a 256 -c XMDial-1.1.1-macOS-arm64.zip.sha256
    ```
 
 2. Beende ältere Versionen. Entpacke die App und lege sie in „Programme“. Die App ist ad hoc signiert und von Apple nicht notarisiert. Beachte die [Hinweise von Apple](https://support.apple.com/en-us/102445). Umgehe keine Warnung vor Schadsoftware oder beschädigten Dateien.
@@ -133,7 +129,7 @@ Bevor wir deinen Beitrag übernehmen, musst du der kommerziellen Nutzung ohne Um
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.1.0
+scripts/package.sh v1.1.1
 ```
 
 Kostenlos für den privaten und beruflichen Gebrauch, unabhängig von Sony. Die

@@ -75,20 +75,16 @@ XMDial 透過 Sony 獨立的控制通道接收手勢。當 Mac 疑似收不到�
 ## 安裝方式（配備 Apple 晶片的 Mac，macOS 14 或以上版本）
 
 <details>
-<summary>1.1.0 版更新內容</summary>
+<summary>1.1.1 版更新內容</summary>
 
-- 在 macOS 14.2 或以上版本中，繼續使用你慣用的播放器。可以為整部 Mac 或指定的 App 開啟空間音訊。
-- 將 XM6 設為立體聲輸出，開啟「空間音訊」。先選擇 App，再選「頭部追蹤」。面向正前方，按一下「重設正前方」。「固定」模式不用感測器。關閉空間音訊即可恢復一般聲音。
-- 將「音場寬度」往右拖移，即可拉開 L 和 R 的距離。圖中顯示感測器量到的頭部轉角。XMDial 會預測等速轉頭的方向以減少藍牙延遲，突然轉頭時仍可能有延遲。
-- 「固定」模式可拓寬立體聲音場，置中的人聲仍在原位。單聲道聲音維持不變。訊號穩定後才會開始追蹤。訊號短暫中斷時，會保留校正結果。將寬度調至 50% 以上，樂器在左右兩側的分離感會更明顯。
-- 在「音訊校正」中，你可以測量延遲、手動調整，或選擇「還原 macOS 估計值」清除已儲存的值。校正有助於預測頭部轉動，藍牙延遲本身不變。
+- 修正了重新連接 XM6 後，立體聲播放正常，但頭部追蹤功能可能一直等待感測器回應的問題。
 
 </details>
 
-1. 請從 [Releases](https://github.com/kennardy/xmdial/releases) 下載 `XMDial-1.1.0-macOS-arm64.zip` 和對應的 `.sha256` 檔案。在下載項目所在的檔案夾中執行以下指令。如果驗證失敗，請停止安裝。
+1. 請從 [Releases](https://github.com/kennardy/xmdial/releases) 下載 `XMDial-1.1.1-macOS-arm64.zip` 和對應的 `.sha256` 檔案。在下載項目所在的檔案夾中執行以下指令。如果驗證失敗，請停止安裝。
 
    ```sh
-   shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256
+   shasum -a 256 -c XMDial-1.1.1-macOS-arm64.zip.sha256
    ```
 
 2. 結束舊版 App，解壓縮後將 App 移到「應用程式」檔案夾。此版本使用臨時簽署（ad hoc），未經 Apple 公證。請參閱 [Apple 的說明](https://support.apple.com/en-us/102445)。如果系統警告有惡意軟體或 App 已損毀，請勿強制開啟。
@@ -133,7 +129,7 @@ XMDial 透過 Sony 獨立的控制通道接收手勢。當 Mac 疑似收不到�
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.1.0
+scripts/package.sh v1.1.1
 ```
 
 本專案與 Sony 無隸屬關係，個人與工作用途皆可免費使用。

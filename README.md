@@ -102,17 +102,13 @@ Requires Apple Silicon and macOS 14 or newer. The device profile matches the ori
 Free for personal and work use. No account, ads, subscription or telemetry. You can [build from source](.github/CONTRIBUTING.md).
 
 <details>
-<summary>What’s new in 1.1.0</summary>
+<summary>What’s new in 1.1.1</summary>
 
-- On macOS 14.2 or later, use your usual player. Choose all Mac audio or just the apps you want to hear in spatial audio.
-- Select the XM6 as the stereo output and open Spatial Audio. Choose the apps first, then Head Tracked. Look straight ahead and click Recenter. Fixed works without a sensor. Choose Off to restore normal sound.
-- Drag Scene width to move L and R apart. The diagram shows the measured head angle. XMDial anticipates steady turns to reduce Bluetooth lag, but sudden changes can still lag behind.
-- Fixed widens the stereo image while keeping centered vocals in place. Mono stays unchanged. Tracking now waits for a steady signal and keeps calibration through brief dropouts. Above 50%, increasing the width gives instruments more separation.
-- In Audio calibration, measure the delay, adjust it manually or choose Use macOS to clear the saved value. Calibration helps predict head turns. It cannot reduce Bluetooth latency.
+- Fixed an issue that could leave Head Tracked mode waiting for the XM6 sensor after reconnecting, even when stereo audio worked.
 
 </details>
 
-1. Download `XMDial-1.1.0-macOS-arm64.zip` and its `.sha256` file from [Releases](https://github.com/kennardy/xmdial/releases). In the download directory, run `shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256`. Stop if it fails.
+1. Download `XMDial-1.1.1-macOS-arm64.zip` and its `.sha256` file from [Releases](https://github.com/kennardy/xmdial/releases). In the download directory, run `shasum -a 256 -c XMDial-1.1.1-macOS-arm64.zip.sha256`. Stop if it fails.
 2. Quit the previous version, unzip the archive and move **XMDial.app** into Applications.
 3. The app is signed ad hoc and has no Apple notarization. If macOS cannot verify the developer, first try opening the app. If you trust the download, follow [Apple’s instructions](https://support.apple.com/en-us/102445) in **System Settings → Privacy & Security → Open Anyway**. Keep Gatekeeper enabled. Do not override malware or damage warnings.
 4. Allow Bluetooth, connect the headphones normally and click the headphones icon in the menu bar. Choose **Gestures** to see how a command was handled.
@@ -146,7 +142,7 @@ Install Xcode Command Line Tools with Swift 6.1 or later and Python 3. Use an Ap
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.1.0
+scripts/package.sh v1.1.1
 ```
 
 The app, ZIP and checksum are in `.build/`. No external Swift packages are needed. Tests use synthetic frames and isolated preferences. To regenerate the original icons, run `swift scripts/Artwork.swift` and `iconutil -c icns .build/XMDial.iconset -o Sources/Resources/XMDial.icns`.

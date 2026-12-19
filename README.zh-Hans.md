@@ -75,20 +75,16 @@ XMDial 通过索尼独立的控制通道接收手势。如果检测到 Mac 可�
 ## 安装要求和步骤（搭载 Apple 芯片的 Mac，macOS 14 或更高版本）
 
 <details>
-<summary>1.1.0 版更新内容</summary>
+<summary>1.1.1 版更新内容</summary>
 
-- 在 macOS 14.2 或更高版本上，继续使用你常用的播放器。可以为整个 Mac 或指定的 App 开启空间音频。
-- 将 XM6 设为立体声输出，打开「空间音频」。先选择 App，再选「头部跟踪」。面向正前方，点按「重设正前方」。「固定」模式无需传感器。关闭空间音频即可恢复普通声音。
-- 向右拖动「声场宽度」可拉开 L 和 R 的距离。图中显示传感器测得的头部转角。XMDial 会预测匀速转头的方向以减轻蓝牙延迟，突然转头时仍可能有延迟。
-- 「固定」模式可拓宽立体声声场，居中的人声仍在原位。单声道声音保持不变。信号稳定后才会开始追踪。信号短暂中断时，校准结果会保留。将宽度调到 50% 以上，乐器在左右两侧的分离感会更明显。
-- 在“音频校准”中，你可以测量延迟、手动调整，或选择“恢复 macOS 估算值”清除已保存的值。校准有助于预测头部转动，蓝牙延迟本身不变。
+- 修复了重新连接 XM6 后，立体声播放正常，但头部跟踪功能可能一直等待传感器响应的问题。
 
 </details>
 
-1. 从 [Releases](https://github.com/kennardy/xmdial/releases) 下载 `XMDial-1.1.0-macOS-arm64.zip` 和对应的 `.sha256` 文件。在下载目录中运行以下命令。如果校验失败，请停止安装。
+1. 从 [Releases](https://github.com/kennardy/xmdial/releases) 下载 `XMDial-1.1.1-macOS-arm64.zip` 和对应的 `.sha256` 文件。在下载目录中运行以下命令。如果校验失败，请停止安装。
 
    ```sh
-   shasum -a 256 -c XMDial-1.1.0-macOS-arm64.zip.sha256
+   shasum -a 256 -c XMDial-1.1.1-macOS-arm64.zip.sha256
    ```
 
 2. 退出旧版本，解压后将应用移至「应用程序」文件夹。此版本使用临时签名（ad hoc），未经 Apple 公证。请阅读 [Apple 的说明](https://support.apple.com/en-us/102445)。如果系统提示存在恶意软件或应用已损坏，请勿强行打开。
@@ -133,7 +129,7 @@ XMDial 通过索尼独立的控制通道接收手势。如果检测到 Mac 可�
 ```sh
 scripts/test.sh
 scripts/build.sh
-scripts/package.sh v1.1.0
+scripts/package.sh v1.1.1
 ```
 
 本项目独立于索尼，个人和工作场景均可免费使用。

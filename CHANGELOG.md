@@ -2,6 +2,14 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## 1.1.1
+
+Fixed an issue that could leave Head Tracked mode waiting for the XM6 sensor after reconnecting, even when stereo audio worked.
+
+XMDial now sends only the two control bytes expected by the WH-1000XM6 when macOS returns a padded Bluetooth report. If the sensor is missing from macOS, reconnect the headphones once and select Head Tracked again.
+
+Build 25 for Apple Silicon requires macOS 14 or later. Spatial Audio requires macOS 14.2 or later. The app is signed ad hoc and has not been notarized by Apple.
+
 ## 1.1.0
 
 Spatial Audio works with your usual player on macOS 14.2 or later. Select the WH-1000XM6 as your stereo output, then open **Spatial Audio** in the menu bar.

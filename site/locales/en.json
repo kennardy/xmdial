@@ -81,12 +81,6 @@
   "license_language": "This is a summary. The full English texts govern.",
   "join_terms": "Before we merge your changes, you must agree to commercial use of your contribution without revenue sharing.",
   "whats_new": "What’s new in {version}",
-  "changes": [
-    "On macOS 14.2 or later, use your usual player. Choose all Mac audio or just the apps you want to hear in spatial audio.",
-    "Select the XM6 as the stereo output and open Spatial Audio. Choose the apps first, then Head Tracked. Look straight ahead and click Recenter. Fixed works without a sensor. Choose Off to restore normal sound.",
-    "Drag Scene width to move L and R apart. The diagram shows the measured head angle. XMDial anticipates steady turns to reduce Bluetooth lag, but sudden changes can still lag behind.",
-    "Fixed widens the stereo image while keeping centered vocals in place. Mono stays unchanged. Tracking now waits for a steady signal and keeps calibration through brief dropouts. Above 50%, increasing the width gives instruments more separation.",
-    "In Audio calibration, measure the delay, adjust it manually or choose Use macOS to clear the saved value. Calibration helps predict head turns. It cannot reduce Bluetooth latency."
-  ],
+  "changes": ["Fixed an issue that could leave Head Tracked mode waiting for the XM6 sensor after reconnecting, even when stereo audio worked."],
   "spatial": "On macOS 14.2 or later, use your usual player. Choose all Mac audio or just the apps you want to hear in spatial audio."
 }

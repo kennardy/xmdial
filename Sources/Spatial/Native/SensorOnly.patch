@@ -1,14 +1,15 @@
 --- upstream.cpp
 +++ sensor.cpp
-@@ -2,6 +2,7 @@
+@@ -2,6 +2,8 @@
  // macOS IOHID implementation. Task 5 starts with descriptor-driven discovery;
  // report configuration and streaming are added in the following port tasks.
  #include "sony_head_tracker/hid_backend.hpp"
 +#include "Identity.hpp"
++#include "FeatureReport.hpp"
  
  #include "sony_head_tracker/hid_descriptor.hpp"
  #include "sony_head_tracker/hid_usages.hpp"
-@@ -176,7 +177,7 @@
+@@ -176,7 +178,7 @@
  }
  
  CfObject matchingDictionary() {
@@ -17,7 +18,7 @@
                                                             &kCFTypeDictionaryKeyCallBacks,
                                                             &kCFTypeDictionaryValueCallBacks));
      const int page = kSensorPage;
-@@ -185,6 +186,12 @@
+@@ -185,6 +187,12 @@
      CfObject usageNumber(CFNumberCreate(kCFAllocatorDefault, kCFNumberIntType, &usage));
      CFDictionarySetValue(dictionary.as<CFMutableDictionaryRef>(), CFSTR(kIOHIDDeviceUsagePageKey), pageNumber.get());
      CFDictionarySetValue(dictionary.as<CFMutableDictionaryRef>(), CFSTR(kIOHIDDeviceUsageKey), usageNumber.get());
@@ -30,7 +31,12 @@
      return dictionary;
  }
  
-@@ -872,7 +879,24 @@
+@@ -664,3 +672,4 @@
+     report.resize(static_cast<std::size_t>(length));
++    if (!xm6::normalizeFeature(reportId, report)) return false;
+     return true;
+ }
+@@ -872,7 +881,24 @@
      return false;
  }
  
@@ -56,7 +62,7 @@
      // ULT WEAR exposes no vendor-reserved LE transport selector, so there is no
      // transport write to perform. If a future descriptor exposes one, add it by
      // its actual element usage before power/reporting configuration.
-@@ -892,8 +916,8 @@
+@@ -892,8 +918,8 @@
                                        IOHIDManagerRef& retainedManager) {
      CfObject manager(IOHIDManagerCreate(kCFAllocatorDefault, kIOHIDManagerOptionNone));
      if (!manager.get()) return nullptr;
@@ -66,7 +72,7 @@
      IOHIDDeviceRef selected = nullptr;
      if (devices.get()) {
          const auto count = CFSetGetCount(devices.as<CFSetRef>());
-@@ -924,23 +948,16 @@
+@@ -924,23 +950,16 @@
  
  std::vector<DeviceInfo> HidBackend::enumerate(bool /*presentInterfacesOnly*/) {
      std::vector<DeviceInfo> devices;
@@ -93,7 +99,7 @@
      if (matchingDevices.get()) {
          const auto count = CFSetGetCount(matchingDevices.as<CFSetRef>());
          std::vector<const void*> values(static_cast<std::size_t>(count));
-@@ -1023,7 +1040,7 @@
+@@ -1023,7 +1042,7 @@
          running_ = false;
      });
      scheduledFuture.get();
